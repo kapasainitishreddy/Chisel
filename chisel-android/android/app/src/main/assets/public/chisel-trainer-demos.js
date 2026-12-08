@@ -45,20 +45,14 @@
     const FS=typeof globalThis!=='undefined'&&globalThis.ChiselFaceStructure||(typeof require==='function'&&typeof module==='object'?(()=>{try{return require('./chisel-face-structure.js');}catch{return null;}})():null);
     const L=FS?FS.demoLayers(exercise,{reducedMotion:options.reducedMotion}):null;
     const structure={neck:L?'<g class="fs-neck"><path class="fs-neck-fill" d="M88 150 C92 176 90 192 82 204 L158 204 C150 192 148 176 152 150 Z"/><path class="fs-neck-line" d="M90 152 L110 204 M150 152 L130 204 M120 172 L120 204"/></g>':'',headAnim:L?L.headAnim:'',neckKind:!!(exercise&&exercise.kind==='neck'),region:L?L.regionMarkup:'',dots:L?L.dots:''};
-    return `<svg class="ctv2-demo-svg" viewBox="0 0 240 210" role="img" aria-label="${name} demonstration" data-motion="${esc(exercise&&exercise.animation)}" data-reduced-motion="${options.reducedMotion?'true':'false'}">
-      <defs><linearGradient id="ctDemoFace" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e7d8be" stop-opacity=".92"/><stop offset="1" stop-color="#a4c6b4" stop-opacity=".75"/></linearGradient></defs>
-      <path class="ct-demo-neck" d="M96 168 C96 188 89 194 82 202 M144 168 C144 188 151 194 158 202"/>
-      ${structure.neck}<g class="ct-demo-head">${structure.headAnim}
-      <ellipse class="ct-demo-face" cx="120" cy="102" rx="58" ry="73"/>
-      <path class="ct-demo-brow" d="M83 88 Q98 80 110 87 M130 87 Q143 80 157 88"/>
-      <path class="ct-demo-eye" d="M86 99 Q98 105 109 99 M131 99 Q142 105 154 99"/>
-      <path class="ct-demo-mouth" d="M105 137 Q120 145 135 137"/>
-      ${structure.neckKind?'':structure.region}${structure.dots}</g>${structure.neckKind?structure.region:''}
-      <path class="ct-demo-motion-halo" d="${path}"/>
-      <path class="ct-demo-motion" d="${path}"/>
-      ${hand?`<circle class="ct-demo-hand" r="7" cx="0" cy="0"><animateMotion dur="2.4s" repeatCount="indefinite" path="${path}" rotate="auto"/></circle>`:''}
+    const scene=L?L.scene:'';
+    const showPath=hand;
+    return `<svg class="ctv2-demo-svg ct-demo-svg" viewBox="0 0 240 210" role="img" aria-label="${name} demonstration" data-motion="${esc(exercise&&exercise.animation)}" data-reduced-motion="${options.reducedMotion?'true':'false'}">
+      ${scene}
+      ${showPath?`<path class="ct-demo-motion-halo" d="${path}"/><path class="ct-demo-motion" d="${path}"/>`:''}
+      ${hand?`<circle class="ct-demo-hand" r="6" cx="0" cy="0"><animateMotion dur="2.4s" repeatCount="indefinite" path="${path}" rotate="auto"/></circle>`:''}
       ${circle?'<circle class="ct-demo-orbit" cx="170" cy="64" r="23"/>':''}
-      <text class="ct-demo-label" x="120" y="204" text-anchor="middle">${esc(label)}</text>
+      <text class="ct-demo-label" x="120" y="207" text-anchor="middle">${esc(L?L.label:label)}</text>
     </svg>`;
   }
   function render(exercise,host,options){

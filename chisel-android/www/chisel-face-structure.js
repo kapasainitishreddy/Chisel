@@ -188,66 +188,77 @@
 
   /* ---------- Animated structure demo (SVG, no camera) ---------- */
   const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  // viewBox 240x210; face ellipse cx120 cy102 rx58 ry73.
-  const DEMO_REGION={
-    forehead:'<ellipse cx="120" cy="52" rx="38" ry="16"/>',
-    brow:'<path d="M80 88 Q98 78 114 86 M126 86 Q142 78 160 88" class="fs-stroke"/>',
-    temple:'<ellipse cx="70" cy="80" rx="9" ry="14"/><ellipse cx="170" cy="80" rx="9" ry="14"/>',
-    'eye-area':'<ellipse cx="98" cy="99" rx="17" ry="9"/><ellipse cx="142" cy="99" rx="17" ry="9"/>',
-    'under-eye':'<ellipse cx="98" cy="109" rx="15" ry="5"/><ellipse cx="142" cy="109" rx="15" ry="5"/>',
-    'brow-temple':'<path d="M78 86 Q120 70 166 80" class="fs-stroke"/>',
-    cheek:'<ellipse cx="86" cy="127" rx="19" ry="14"/><ellipse cx="154" cy="127" rx="19" ry="14"/>',
-    'mouth-side':'<path d="M92 118 Q96 132 104 140 M148 118 Q144 132 136 140" class="fs-stroke"/>',
-    masseter:'<ellipse cx="72" cy="140" rx="10" ry="17" transform="rotate(-18 72 140)"/><ellipse cx="168" cy="140" rx="10" ry="17" transform="rotate(18 168 140)"/>',
-    jawline:'<path d="M66 128 C72 156 96 172 120 174 C144 172 168 156 174 128" class="fs-stroke"/>',
-    jaw:'<path d="M66 128 C72 156 96 172 120 174 C144 172 168 156 174 128" class="fs-stroke"/>',
-    chin:'<ellipse cx="120" cy="162" rx="17" ry="9"/>',
-    'chin-jaw':'<path d="M70 138 C84 166 104 174 120 174 C136 174 156 166 170 138" class="fs-stroke"/>',
-    neck:'<path d="M90 150 L110 204 M150 150 L130 204" class="fs-stroke"/><path d="M92 168 L148 168" class="fs-stroke fs-soft"/>',
-    'jaw-neck':'<path d="M70 138 C84 166 104 174 120 174 C136 174 156 166 170 138" class="fs-stroke"/><path d="M92 176 L108 204 M148 176 L132 204" class="fs-stroke"/>',
-    face:'<ellipse cx="120" cy="102" rx="52" ry="66"/>'
+  // viewBox 240x210, head centered on x=120. Clean silhouette, soft filled muscle regions.
+  const HEAD='M120 20 C152 20 176 44 176 80 C176 104 172 124 162 142 C154 158 140 176 120 178 C100 176 86 158 78 142 C68 124 64 104 64 80 C64 44 88 20 120 20 Z';
+  const NECK='M97 150 L97 190 C97 197 91 200 82 204 L158 204 C149 200 143 197 143 190 L143 150 Z';
+  const SHOULDERS='M8 210 C28 204 56 204 82 204 L158 204 C184 204 212 204 232 210 Z';
+  const SCM_L='M86 150 C92 166 104 186 117 202 L123 200 C112 180 102 162 97 146 Z';
+  const SCM_R='M154 150 C148 166 136 186 123 202 L117 200 C128 180 138 162 143 146 Z';
+  const R={
+    forehead:['M84 54 C96 38 144 38 156 54 C160 64 157 72 149 73 C136 67 104 67 91 73 C83 72 80 64 84 54 Z'],
+    brow:['M80 87 C90 78 104 77 115 84 L113 91 C103 86 92 86 84 93 Z','M160 87 C150 78 136 77 125 84 L127 91 C137 86 148 86 156 93 Z'],
+    temple:['M66 78 C66 66 74 64 77 72 C80 82 78 92 72 94 C67 92 66 86 66 78 Z','M174 78 C174 66 166 64 163 72 C160 82 162 92 168 94 C173 92 174 86 174 78 Z'],
+    'eye-area':['M76 100 C80 88 108 86 116 100 C108 112 84 112 76 100 Z','M164 100 C160 88 132 86 124 100 C132 112 156 112 164 100 Z'],
+    'under-eye':['M80 108 C90 114 106 114 114 108 C106 118 88 118 80 108 Z','M160 108 C150 114 134 114 126 108 C134 118 152 118 160 108 Z'],
+    'brow-temple':['M70 90 C80 76 96 72 112 78 L110 84 C96 80 84 84 76 98 Z','M170 90 C160 76 144 72 128 78 L130 84 C144 80 156 84 164 98 Z'],
+    cheek:['M66 124 C66 112 80 108 94 114 C102 122 98 138 84 142 C74 140 66 134 66 124 Z','M174 124 C174 112 160 108 146 114 C138 122 142 138 156 142 C166 140 174 134 174 124 Z'],
+    'mouth-side':['M96 120 C101 126 102 134 98 144 C94 136 93 128 96 120 Z','M144 120 C139 126 138 134 142 144 C146 136 147 128 144 120 Z'],
+    masseter:['M68 134 C72 130 82 134 86 146 C88 156 82 162 76 158 C68 152 66 142 68 134 Z','M172 134 C168 130 158 134 154 146 C152 156 158 162 164 158 C172 152 174 142 172 134 Z'],
+    jawline:['M67 126 C71 152 94 176 120 178 C146 176 169 152 173 126 L165 128 C161 148 144 167 120 169 C96 167 79 148 75 128 Z'],
+    chin:['M102 164 C108 158 132 158 138 164 C134 174 106 174 102 164 Z'],
+    'chin-jaw':['M67 126 C71 152 94 176 120 178 C146 176 169 152 173 126 L165 128 C161 148 144 167 120 169 C96 167 79 148 75 128 Z','M102 164 C108 158 132 158 138 164 C134 174 106 174 102 164 Z'],
+    neck:[SCM_L,SCM_R],
+    'jaw-neck':['M67 126 C71 152 94 176 120 178 C146 176 169 152 173 126 L165 128 C161 148 144 167 120 169 C96 167 79 148 75 128 Z',SCM_L,SCM_R],
+    face:['M84 54 C96 38 144 38 156 54 C160 64 157 72 149 73 C136 67 104 67 91 73 C83 72 80 64 84 54 Z','M66 124 C66 112 80 108 94 114 C102 122 98 138 84 142 C74 140 66 134 66 124 Z','M174 124 C174 112 160 108 146 114 C138 122 142 138 156 142 C166 140 174 134 174 124 Z']
   };
-  // Dots: stylized landmark constellation (not the real mesh, a recognizable preview).
-  const DOTS=[[120,30],[96,36],[144,36],[74,56],[166,56],[63,86],[177,86],[62,112],[178,112],[68,140],[172,140],[84,160],[156,160],[104,172],[136,172],[120,176],
-    [86,86],[98,82],[110,86],[130,86],[142,82],[154,86],[88,99],[98,103],[108,99],[132,99],[142,103],[152,99],[120,92],[120,112],[114,122],[126,122],[120,128],
-    [104,140],[120,144],[136,140],[112,148],[128,148],[120,156],[96,122],[144,122]];
+  R.jaw=R.jawline;
+  const NECK_KEYS=['neck','jaw-neck'];
+  // Landmark constellation on the contours (mirrors where MediaPipe puts points).
+  const CONTOURS=[
+    [[120,20],[142,24],[162,38],[173,60],[176,82],[173,106],[166,128],[156,148],[142,166],[120,178],[98,166],[84,148],[74,128],[67,106],[64,82],[67,60],[78,38],[98,24]],
+    [[82,86],[92,80],[104,79],[115,85]],[[125,85],[136,79],[148,80],[158,86]],
+    [[86,100],[95,95],[106,98],[113,102],[104,106],[94,106]],[[154,100],[145,95],[134,98],[127,102],[136,106],[146,106]],
+    [[120,98],[119,112],[116,124],[124,124],[121,112]],
+    [[102,142],[111,138],[120,140],[129,138],[138,142],[129,149],[120,151],[111,149]]
+  ];
+  const poly=pts=>pts.map(p=>p.join(',')).join(' ');
   const POSE_ANIM={
-    'neck-turn-left':'rotate(0 120 168);rotate(-22 120 168);rotate(-22 120 168);rotate(0 120 168)',
-    'neck-turn-right':'rotate(0 120 168);rotate(22 120 168);rotate(22 120 168);rotate(0 120 168)',
-    'neck-tilt-left':'rotate(0 120 168);rotate(-18 120 168);rotate(-18 120 168);rotate(0 120 168)',
-    'neck-tilt-right':'rotate(0 120 168);rotate(18 120 168);rotate(18 120 168);rotate(0 120 168)',
-    'chin-tuck':'translate(0 0);translate(0 3);translate(0 3);translate(0 0)',
-    'neck-nod':'rotate(0 120 168);rotate(10 120 168);rotate(10 120 168);rotate(0 120 168)'
+    'neck-turn-left':{kind:'turn',dx:-9},'neck-turn-right':{kind:'turn',dx:9},
+    'neck-tilt-left':{kind:'tilt',deg:-10},'neck-tilt-right':{kind:'tilt',deg:10},
+    'chin-tuck':{kind:'tuck'},'deep-neck-nod':{kind:'tuck'}
   };
+  function animTag(type,values,dur,extra=''){
+    return `<animateTransform attributeName="transform" type="${type}" values="${values}" keyTimes="0;.3;.7;1" dur="${dur}" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"${extra}/>`;
+  }
   function demoLayers(exercise,options={}){
     const reduced=!!options.reducedMotion;
     const key=regionKey(exercise);
-    const region=DEMO_REGION[key]||DEMO_REGION.face;
-    const name=esc(exercise&&exercise.name||'Face structure demonstration');
-    const anim=exercise&&(exercise.poseAnimation||POSE_ANIM[exercise.animation]||POSE_ANIM[exercise.id]);
-    const headAnim=anim&&!reduced?`<animateTransform attributeName="transform" type="${anim.split(';')[0].startsWith('translate')?'translate':'rotate'}" values="${anim.split(';').map(v=>v.replace(/^(rotate|translate)\(|\)$/g,'')).join(';')}" keyTimes="0;.3;.7;1" dur="4.2s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .2 1;.4 0 .2 1;.4 0 .2 1"/>`:'';
-    const dots=DOTS.map(([x,y],i)=>`<circle class="fs-dot" cx="${x}" cy="${y}" r="1.5">${reduced?'':`<animate attributeName="opacity" values=".3;1;.3" dur="3s" begin="${(i%9)*.18}s" repeatCount="indefinite"/>`}</circle>`).join('');
-    const pulse=reduced?'':'<animate attributeName="opacity" values=".35;.95;.35" dur="2.4s" repeatCount="indefinite"/>';
-    const travel=exercise&&exercise.motionPath&&!reduced?`<circle class="fs-travel" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="${esc(exercise.motionPath)}"/></circle>`:'';
     const label=esc(REGION_LABEL[exercise&&exercise.faceRegion]||REGION_LABEL[key]||'Face structure');
-    return{key,label,headAnim,regionMarkup:`<g class="fs-region">${pulse}${region}</g>`,dots,travel,reduced};
+    const pose=exercise&&(POSE_ANIM[exercise.animation]||POSE_ANIM[exercise.id]);
+    let headAnim='',featAnim='';
+    if(pose&&!reduced){
+      if(pose.kind==='tilt')headAnim=animTag('rotate',`0 120 170;${pose.deg} 120 170;${pose.deg} 120 170;0 120 170`,'4.2s');
+      if(pose.kind==='tuck')headAnim=animTag('translate','0 0;0 4;0 4;0 0','3.6s');
+      if(pose.kind==='turn')featAnim=animTag('translate',`0 0;${pose.dx} 0;${pose.dx} 0;0 0`,'4.2s');
+    }
+    const pulse=reduced?'':'<animate attributeName="opacity" values=".45;1;.45" dur="2.4s" repeatCount="indefinite"/>';
+    const shapes=(R[key]||R.face).map(d=>`<path d="${d}"/>`).join('');
+    const regionMarkup=`<g class="fs-region">${pulse}${shapes}</g>`;
+    const meshOf=cs=>cs.map((c)=>`<polyline class="fs-line" points="${poly(c)}"/>`).join('');
+    const oval=`<polyline class="fs-line" points="${poly(CONTOURS[0].concat([CONTOURS[0][0]]))}"/>`;
+    const mesh=meshOf(CONTOURS.slice(1));
+    const dots=CONTOURS.slice(1).flat().map(([x,y],i)=>`<circle class="fs-dot" cx="${x}" cy="${y}" r="1.4">${reduced?'':`<animate attributeName="opacity" values=".35;1;.35" dur="3.2s" begin="${(i%10)*.2}s" repeatCount="indefinite"/>`}</circle>`).join('');
+    const isNeck=NECK_KEYS.includes(key)||key==='neck';
+    const neckLayer=`<g class="fs-body"><path class="fs-shoulders" d="${SHOULDERS}"/><path class="fs-neck-fill" d="${NECK}"/></g>`;
+    const innerFace=`<g class="fs-features">${featAnim}${isNeck?'':regionMarkup}<g class="fs-mesh">${mesh}${dots}</g></g>`;
+    const ovalDots=CONTOURS[0].map(([x,y])=>`<circle class="fs-dot" cx="${x}" cy="${y}" r="1.4"/>`).join('');
+    const head=`<g class="fs-head">${headAnim}<ellipse class="fs-ear" cx="63" cy="104" rx="5" ry="11"/><ellipse class="fs-ear" cx="177" cy="104" rx="5" ry="11"/><path class="fs-skull" d="${HEAD}"/>${oval}${ovalDots}${innerFace}</g>`;
+    const neckRegion=isNeck?regionMarkup:'';
+    return{key,label,headAnim,regionMarkup,dots,reduced,scene:`${neckLayer}${neckRegion}${head}`};
   }
   function demoSvg(exercise,options={}){
-    const L=demoLayers(exercise,options),{key,label,headAnim,dots,travel,reduced}=L,name=esc(exercise&&exercise.name||'Face structure demonstration'),region=L.regionMarkup;
-    return `<svg class="fs-demo" viewBox="0 0 240 210" role="img" aria-label="${name} face structure demonstration" data-region="${esc(key)}" data-reduced-motion="${reduced?'true':'false'}">
-      <defs><radialGradient id="fsSkin" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#e7d8be" stop-opacity=".22"/><stop offset="1" stop-color="#a4c6b4" stop-opacity=".05"/></radialGradient></defs>
-      <g class="fs-neck"><path class="fs-neck-fill" d="M88 150 C92 176 90 192 82 204 L158 204 C150 192 148 176 152 150 Z"/><path class="fs-neck-line" d="M90 152 L110 204 M150 152 L130 204 M120 172 L120 204"/></g>
-      <g class="fs-head">${headAnim}
-        <ellipse class="fs-skull" cx="120" cy="102" rx="58" ry="73" fill="url(#fsSkin)"/>
-        <path class="fs-bone" d="M72 104 C74 120 80 128 92 132 M168 104 C166 120 160 128 148 132"/>
-        <path class="fs-jaw" d="M64 118 C70 156 96 176 120 178 C144 176 170 156 176 118"/>
-        <path class="fs-feat" d="M83 88 Q98 80 110 87 M130 87 Q143 80 157 88 M86 99 Q98 105 109 99 M131 99 Q142 105 154 99 M105 137 Q120 145 135 137 M120 100 L116 124 Q120 127 124 124"/>
-        ${region}
-        ${dots}
-        ${travel}
-      </g>
-      <text class="fs-label" x="120" y="207" text-anchor="middle">${label}</text>
-    </svg>`;
+    const L=demoLayers(exercise,options),name=esc(exercise&&exercise.name||'Face structure demonstration');
+    return `<svg class="fs-demo" viewBox="0 0 240 210" role="img" aria-label="${name} face structure demonstration" data-region="${esc(L.key)}" data-reduced-motion="${L.reduced?'true':'false'}">${L.scene}<text class="fs-label" x="120" y="207" text-anchor="middle">${L.label}</text></svg>`;
   }
   return{GROUPS,REGION_GROUPS,REGION_LABEL,regionKey,groupsFor,neckGeometry,headPose,evaluateNeck,drawStructure,demoSvg,demoLayers,loadedCount};
 });
