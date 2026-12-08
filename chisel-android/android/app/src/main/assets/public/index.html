@@ -18,7 +18,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
 <script src="chisel-appearance.js"></script>
 <script>ChiselAppearance.init();</script>
 <link rel="stylesheet" href="chisel-studio-theme.css" />
-<style>
+<style>html{background:#0A060F}
   :root{
     --onyx:#0A0A0B;
     --graphite:#1A1A1D;
@@ -44,12 +44,13 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
   body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;background:radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.55) 100%)}
 
   /* Boot */
-  #boot{position:fixed;inset:0;z-index:10000;background:var(--onyx);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s var(--ease)}
+  @font-face{font-family:'Sora';src:url(fonts/sora-latin-wght-normal.woff2) format('woff2');font-weight:100 800;font-display:swap}
+  #boot{position:fixed;inset:0;z-index:10000;background:#0A060F;font-family:'Sora',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s var(--ease)}
   #boot.gone{opacity:0;pointer-events:none}
-  #boot .mark{font-family:var(--display);font-size:64px;font-weight:500;letter-spacing:.04em;background:linear-gradient(180deg,var(--ivory) 30%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  #boot .tag{margin-top:6px;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--ivory-dim)}
+  #boot .mark{font-family:var(--display);font-size:64px;font-weight:500;letter-spacing:.04em;background:linear-gradient(180deg,#F6ECE6 30%,#FF6A3D 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #boot .tag{margin-top:6px;font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--ivory-dim)}
   #boot .bar{margin-top:40px;width:200px;height:1px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
-  #boot .bar::after{content:"";position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:boot 1.4s var(--ease) forwards}
+  #boot .bar::after{content:"";position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,transparent,#FF6A3D,transparent);animation:boot 1.4s var(--ease) forwards}
   @keyframes boot{to{width:100%}}
 
   /* Camera consent (one-time prominent disclosure) */
@@ -2647,7 +2648,7 @@ function finalizeScan(){
   $('#camMeta').textContent='Scanned · '+new Date().toLocaleTimeString();
 }
 function renderResults(overall, areas, extra){
-  const evCss=`<style>
+  const evCss=`<style>html{background:#0A060F}
     #camSheet .ev{font-style:normal;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;margin-right:6px;white-space:nowrap;align-self:flex-start}
     #camSheet .ev-strong{background:rgba(62,107,90,.25);color:#7CC79A;border:1px solid rgba(124,199,154,.4)}
     #camSheet .ev-moderate{background:rgba(201,168,106,.18);color:var(--gold-bright);border:1px solid rgba(201,168,106,.4)}
