@@ -38,7 +38,7 @@ test('analyze and results explain trust instead of overclaiming accuracy', () =>
 
 test('visible copy is unisex and calmer', () => {
   const js = read('www/chisel-product-polish.js');
-  assert.match(js, /See who/);
+  assert.match(js, /Your photos/);
   assert.match(js, /appearance and grooming studio/i);
   assert.match(js, /Guided/);
   assert.doesNotMatch(js, /become more attractive|hotter|10\/10/i);
