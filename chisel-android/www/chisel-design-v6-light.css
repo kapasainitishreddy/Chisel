@@ -48,6 +48,8 @@ html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__):not(#___){--c
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .camwrap :is(h1,h2,h3,h4,h5,strong,b,summary){color:#F6ECE6!important}
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .camwrap :is(p,.lede,small,dd,li){color:#C7B4C4!important}
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .camwrap .eyebrow{color:#FF6A3D!important}
+/* Pressed trainer filter keeps dark text on its ember pill in light mode. */
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) #arCoachModal #csTrainerFilters button[aria-pressed="true"]{color:#101515!important}
 
 @media (prefers-color-scheme:light){
 /* Chisel light theme: generated from v5 with cream palette. Camera and trainer modal stay dark. Loaded after v5. */
@@ -100,4 +102,6 @@ html:not([data-theme])[data-chisel-design="v3"]:not(#_):not(#__):not(#___){--cs-
 html:not([data-theme])[data-chisel-design="v3"]:not(#_):not(#__) .camwrap :is(h1,h2,h3,h4,h5,strong,b,summary){color:#F6ECE6!important}
 html:not([data-theme])[data-chisel-design="v3"]:not(#_):not(#__) .camwrap :is(p,.lede,small,dd,li){color:#C7B4C4!important}
 html:not([data-theme])[data-chisel-design="v3"]:not(#_):not(#__) .camwrap .eyebrow{color:#FF6A3D!important}
+/* Pressed trainer filter keeps dark text on its ember pill in light mode. */
+html:not([data-theme])[data-chisel-design="v3"]:not(#_):not(#__) #arCoachModal #csTrainerFilters button[aria-pressed="true"]{color:#101515!important}
 }

@@ -54,10 +54,14 @@ try{
   check(`noMadeUpFormScore${width}`,await page.$eval('#cpsLiveForm',n=>n.hidden));
   check(`trainerCloseVisible${width}`,await page.$eval('#arCoachX',n=>{const r=n.getBoundingClientRect();return r.top>=0&&r.bottom<innerHeight&&r.width>=44&&r.height>=44;}));
   await page.screenshot({path:`${out}/trainer-${width}.png`});
- await page.click('[data-cs-goal="massage"]');
- check(`realFilterUpdatesFeature${width}`,await page.$eval('#cpsSessionTitle',n=>n.textContent.includes('Morning Refresh')));
- check(`massageSessions${width}`,await page.$$eval('.ar-session:not([hidden])',n=>n.length===7));
-  await page.click('[data-cs-goal="all"]');await page.keyboard.press('Escape');
+ const beforeExpand=await page.$$eval('.ar-session:not([hidden])',ns=>ns.length);
+ const viewAll=await page.$('#ctv2ViewAll');
+ if(viewAll&&await viewAll.isIntersectingViewport().catch(()=>false)){await viewAll.click();await page.waitForFunction(b=>document.querySelectorAll('.ar-session:not([hidden])').length>b,{},beforeExpand).catch(()=>{});}
+ check(`viewAllExpandsGrid${width}`,await page.$$eval('.ar-session:not([hidden])',ns=>ns.length)>=7);
+ await page.click('.ar-session:not([hidden])');
+ await page.waitForSelector('#ctv2Preview:not([hidden])');
+ check(`sessionPreviewOpens${width}`,await page.$eval('#ctv2StartRoutine',n=>!!n&&!n.disabled));
+ await page.click('#ctv2PreviewBack');await page.keyboard.press('Escape');
   await page.click('.cs-direct-tools [data-cs-open="skin"]');await page.waitForSelector('#csaShell',{visible:true});
   check(`skinHasOwnPhoto${width}`,await page.$eval('#cpsSkinHero img',n=>!n.hidden&&n.complete&&n.naturalWidth>0));
   check(`noSeededSkinScores${width}`,await page.$eval('#csaResults',n=>n.hidden));

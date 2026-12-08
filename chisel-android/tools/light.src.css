@@ -48,3 +48,5 @@ html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__):not(#___){--c
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .camwrap :is(h1,h2,h3,h4,h5,strong,b,summary){color:#F6ECE6!important}
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .camwrap :is(p,.lede,small,dd,li){color:#C7B4C4!important}
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .camwrap .eyebrow{color:#FF6A3D!important}
+/* Pressed trainer filter keeps dark text on its ember pill in light mode. */
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) #arCoachModal #csTrainerFilters button[aria-pressed="true"]{color:#101515!important}
