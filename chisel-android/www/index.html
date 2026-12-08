@@ -1313,7 +1313,7 @@ function closeARCoachPicker(){ $('#arCoachModal').classList.remove('on'); }
 async function startARCoach(sessionId){
   closeARCoachPicker();
   setCamMode('train');
-  _arState=AR_COACH.createState(sessionId,performance.now());
+  _arState=AR_COACH.createState(sessionId,performance.now()); _neckPitchSamples=[];
   _arForm={accepted:false,correction:'Center your face in the guide',tone:'find'};
   _arEvent='start'; _arPaused=false; _arDemoUntil=performance.now()+2600; _handTracker={}; _handPoint=null;
   if(window.ChiselTrainerV2){ window.ChiselTrainerV2.haptic('start'); window.ChiselTrainerV2.speakGuidance('Begin when you are ready. Relax your shoulders and follow the technique.'); }
@@ -1377,13 +1377,20 @@ function renderARCoachHud(now){
   $('#arCoachProgress').style.width=Math.round(arCoachProgress(ex,now)*100)+'%';
   $('#camMeta').textContent=`${ex.name} · AR coach`;
 }
+let _neckPitchSamples=[];
+function neckPitchBaseline(d){
+  /* Resting pitch depends on how the phone is held: use the median of the first neutral frames of the session. */
+  if(_neckPitchSamples.length<12&&window.ChiselFaceStructure){const p=window.ChiselFaceStructure.headPose(d.pts,{aspect:(cam&&cam.videoWidth>0)?cam.videoHeight/cam.videoWidth:1,mirrored:facing==='user'});if(p)_neckPitchSamples.push(p.pitch);}
+  if(_neckPitchSamples.length<8)return 0;
+  const a=_neckPitchSamples.slice().sort((x,y)=>x-y);return a[a.length>>1];
+}
 function trainStep(d){
   if(!_arState||!AR_COACH) return;
   const now=performance.now(), before=_arState;
   if(_arPaused){renderARCoachHud(now);return;}
   if(_arDemoUntil>now){renderARCoachHud(now);setGuideMsg('','WATCH THE TECHNIQUE');return;}
   const ex=AR_COACH.currentExercise(before);
-  const signals=AR_COACH.signalsFromLandmarks(d.pts,(cam&&cam.videoWidth>0)?{width:cam.videoWidth,height:cam.videoHeight}:undefined,{mirrored:facing==='user'});
+  const signals=AR_COACH.signalsFromLandmarks(d.pts,(cam&&cam.videoWidth>0)?{width:cam.videoWidth,height:cam.videoHeight}:undefined,{mirrored:facing==='user',pitchBaseline:neckPitchBaseline(d)});
   const pose=(ex&&ex.kind==='neck')?{frontal:true,msg:''}:quickPose(d); signals.frontal=pose.frontal;
   const hands=massageMode?readHands():null;
   if(ex&&ex.tracking==='hand-guided'){

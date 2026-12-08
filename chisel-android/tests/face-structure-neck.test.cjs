@@ -87,3 +87,20 @@ test('canvas overlay draws dots and neck guide without throwing', () => {
   assert.ok(calls.filter(c => c === 'arc').length > 100);
   assert.ok(calls.includes('lineTo'));
 });
+
+test('yaw uses cheek depth when z is present and does not saturate at 35 degrees of turn', () => {
+  const p = face();
+  const deg = 35, dx = 0.6, dz = dx * Math.tan(deg * Math.PI / 180);
+  p[234] = { x: 0.2, y: 0.5, z: -dz / 2 }; p[454] = { x: 0.8, y: 0.5, z: dz / 2 };
+  const raw = fs.headPose(p, { mirrored: false });
+  assert.ok(Math.abs(raw.yaw - 35) < 1, JSON.stringify(raw));
+  assert.ok(fs.headPose(p, { mirrored: true }).yaw < -30);
+});
+
+test('pitch baseline is subtracted so a phone held high or low still reads neutral', () => {
+  const p = face();
+  p[33].z = 0.01; p[263].z = 0.01; p[152].z = -0.05;
+  const raw = fs.headPose(p, { mirrored: false });
+  const adj = fs.headPose(p, { mirrored: false, pitchBaseline: raw.pitch });
+  assert.equal(adj.pitch, 0);
+});

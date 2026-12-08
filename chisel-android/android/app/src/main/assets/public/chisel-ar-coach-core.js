@@ -230,7 +230,7 @@
     const mouthWidth=distance(leftCorner,rightCorner)||.0001,faceWidth=distance(leftFace,rightFace)||.0001,mouthCenterY=(mouthTop.y+mouthBottom.y)/2;
     if(faceWidth<.01||mouthWidth<.005||distance(leftEye,rightEye)<.005||distance(points[10],points[152])<.01)return{valid:false,frontal:false};
     const leftLift=(mouthCenterY-leftCorner.y)/mouthWidth,rightLift=(mouthCenterY-rightCorner.y)/mouthWidth;
-    return{valid:true,frontal:true,eyeTilt:Math.abs(leftEye.y-rightEye.y)/(distance(leftEye,rightEye)||.0001),centered:Math.abs(points[1].x-((leftFace.x+rightFace.x)/2))/faceWidth,cornerLift:(leftLift+rightLift)/2,cornerAsymmetry:Math.abs(leftLift-rightLift),mouthOpen:distance(mouthTop,mouthBottom)/mouthWidth,faceWidth,faceHeight:distance(points[10],points[152]),pose:(()=>{const fs=faceStructure();return fs?fs.headPose(rawPoints,{aspect:dimensions&&dimensions.width>0?dimensions.height/dimensions.width:1,mirrored:!options||options.mirrored!==false}):null;})()};
+    return{valid:true,frontal:true,eyeTilt:Math.abs(leftEye.y-rightEye.y)/(distance(leftEye,rightEye)||.0001),centered:Math.abs(points[1].x-((leftFace.x+rightFace.x)/2))/faceWidth,cornerLift:(leftLift+rightLift)/2,cornerAsymmetry:Math.abs(leftLift-rightLift),mouthOpen:distance(mouthTop,mouthBottom)/mouthWidth,faceWidth,faceHeight:distance(points[10],points[152]),pose:(()=>{const fs=faceStructure();return fs?fs.headPose(rawPoints,{aspect:dimensions&&dimensions.width>0?dimensions.height/dimensions.width:1,mirrored:!options||options.mirrored!==false,pitchBaseline:options&&options.pitchBaseline}):null;})()};
   }
   function scoreForm(exercise,signals){
     if(!exercise||!validSignals(signals))return 0;
