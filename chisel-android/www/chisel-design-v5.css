@@ -82,3 +82,33 @@ html[data-chisel-design="v3"] .v3-guide-demo{position:relative!important;width:1
 html[data-chisel-design="v3"] .v3-guide-demo>*{opacity:0!important;pointer-events:none}
 html[data-chisel-design="v3"] .v3-guide-demo::before{content:none}
 html[data-chisel-design="v3"] .v3-guide-demo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,15,.15),rgba(10,6,15,0) 40%,rgba(10,6,15,.85));box-shadow:inset 0 0 0 1px #3A2646;border-radius:18px}
+/* v6 rich + layered: distinct portraits per screen, big type, ember-arc signature */
+@keyframes cpsArc{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes cpsBreath{0%,100%{opacity:.55}50%{opacity:.95}}
+html[data-chisel-design="v3"] [data-screen="analyze"]{--shot:url(img/shot-1.webp);--pos:50% 6%;--wash:rgba(214,140,50,.30)}
+html[data-chisel-design="v3"] [data-screen="groom"]{--shot:url(img/shot-4.webp);--pos:60% 6%;--wash:rgba(40,170,160,.28)}
+html[data-chisel-design="v3"] [data-screen="affirm"]{--shot:url(img/shot-3.webp);--pos:40% 4%;--wash:rgba(255,70,40,.30)}
+html[data-chisel-design="v3"] [data-screen="meditate"]{--shot:url(img/shot-4.webp);--pos:45% 10%;--wash:rgba(60,150,170,.3)}
+html[data-chisel-design="v3"] [data-screen="connect"]{--shot:url(img/shot-1.webp);--pos:45% 8%;--wash:rgba(214,140,50,.3)}
+html[data-chisel-design="v3"] :is([data-screen="analyze"],[data-screen="groom"],[data-screen="affirm"],[data-screen="meditate"],[data-screen="connect"]){position:relative!important;isolation:isolate;padding-top:250px!important}
+html[data-chisel-design="v3"] :is([data-screen="analyze"],[data-screen="groom"],[data-screen="affirm"],[data-screen="meditate"],[data-screen="connect"])::before{content:"";position:absolute;left:-16px;right:-16px;top:-120px;height:640px;z-index:-2;border:0;background:var(--shot) var(--pos)/cover no-repeat!important;filter:contrast(1.1) saturate(.95);-webkit-mask-image:linear-gradient(180deg,#000 0,#000 74%,transparent 97%);mask-image:linear-gradient(180deg,#000 0,#000 74%,transparent 97%)}
+html[data-chisel-design="v3"] :is([data-screen="analyze"],[data-screen="groom"],[data-screen="affirm"],[data-screen="meditate"],[data-screen="connect"])::after{content:"";position:absolute;left:-16px;right:-16px;top:-120px;height:640px;z-index:-1;pointer-events:none;background:radial-gradient(70% 50% at 85% 30%,var(--wash),transparent 70%),radial-gradient(60% 40% at 5% 70%,rgba(255,106,61,.12),transparent 70%),linear-gradient(180deg,#0A060F 0,rgba(10,6,15,0) 18%,rgba(10,6,15,.15) 55%,#0A060F 96%)!important;animation:cpsBreath 7s ease-in-out infinite}
+/* bolder type */
+html[data-chisel-design="v3"] :is([data-screen] h1,#cpsHomeHero h1){font-size:42px!important;line-height:1.02!important;letter-spacing:-.035em!important;font-weight:700!important}
+html[data-chisel-design="v3"] :is([data-screen] h2){font-size:28px!important;letter-spacing:-.025em!important;font-weight:650!important}
+/* signature: ember jaw arc over every headline, draws in */
+html[data-chisel-design="v3"] :is([data-screen] h1,#cpsHomeHero h1)::before{content:"";display:block;width:96px;height:22px;margin:0 0 14px;background:url(img/arc.svg) no-repeat;animation:cpsArc 1.2s cubic-bezier(.5,0,.2,1) .4s both}
+/* guides: a different portrait per movement */
+html[data-chisel-design="v3"] .v3-move:nth-of-type(4n+1) .v3-guide-demo{background-image:url(img/shot-1.webp)!important}
+html[data-chisel-design="v3"] .v3-move:nth-of-type(4n+2) .v3-guide-demo{background-image:url(img/shot-4.webp)!important;background-position:55% 18%!important}
+html[data-chisel-design="v3"] .v3-move:nth-of-type(4n+3) .v3-guide-demo{background-image:url(img/shot-3.webp)!important;background-position:50% 12%!important}
+html[data-chisel-design="v3"] .v3-move:nth-of-type(4n) .v3-guide-demo{background-image:url(img/hero-ember.webp)!important}
+html[data-chisel-design="v3"] .v3-guide-demo{background-size:cover!important}
+html[data-chisel-design="v3"] :is([data-screen="analyze"],[data-screen="groom"],[data-screen="affirm"],[data-screen="meditate"],[data-screen="connect"]){padding-top:330px!important}
+html[data-chisel-design="v3"] :is([data-screen="analyze"],[data-screen="groom"],[data-screen="affirm"],[data-screen="meditate"],[data-screen="connect"])::before,html[data-chisel-design="v3"] :is([data-screen="analyze"],[data-screen="groom"],[data-screen="affirm"],[data-screen="meditate"],[data-screen="connect"])::after{top:-100px!important}
+html[data-chisel-design="v3"] #cpsHomeHero h1{font-size:38px!important}
+html[data-chisel-design="v3"] #cpsHomeHero.cps-home-hero{margin-top:215px!important}
+html[data-chisel-design="v3"] [data-screen] :is(.eyebrow,.kicker,h1+h2){font-size:20px!important}
+html[data-chisel-design="v3"] #cpsHomeHero.cps-home-hero{margin-top:185px!important}
+html[data-chisel-design="v3"] #cpsHomeHero.cps-home-hero .cps-personal-image{top:-445px!important}
+html[data-chisel-design="v3"] [data-screen="home"]::before,html[data-chisel-design="v3"] [data-screen="home"]::after{top:-250px!important}

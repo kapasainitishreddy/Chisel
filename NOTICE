@@ -12,3 +12,5 @@ Typeface: Sora, SIL Open Font License 1.1, bundled at chisel-android/www/fonts (
 Placeholder hero photo (chisel-android/www/img/hero-ember.webp): free-to-use Pexels portrait (Pexels License, not open source). It is a stand-in for design review only. The app shows the user's own saved photo when there is one. Replace it with a licensed or commissioned image before any public release. The jaw overlay on it was drawn from MediaPipe Face Landmarker output.
 
 Motion and design references (no code copied): Anthropic frontend-design plugin (Apache-2.0) and Kokonut UI (MIT) were read for principles only. skiper-ui, animmasterlib and threeui were not used because no open licence could be confirmed.
+
+Portrait photos (img/shot-*.webp, hero-ember.webp): Pexels stock portraits, Pexels licence (free to use, not open source). Mockup placeholders; replace or get releases before public release.
