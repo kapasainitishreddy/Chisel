@@ -141,7 +141,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
   .ring-row small{color:var(--ivory-dim);font-size:11px;letter-spacing:.05em}
 
   /* Camera */
-  .camwrap{position:fixed;inset:0;background:#000;z-index:200;display:none}
+  .camwrap{position:fixed;inset:0;background:#000;z-index:200;display:none;--cs-bg:#0A060F;--cs-surface:#1C0F26;--cs-raised:#1C0F26;--cs-text:#F6ECE6;--cs-muted:#C7B4C4;--cs-accent:#FF6A3D;--cs-line:#3A2646;--ivory:#F6ECE6;--ivory-dim:#C7B4C4;--line:#3A2646;--gold:#FF6A3D;--gold-bright:#FF6A3D;--onyx:#0A060F;--graphite:#1C0F26;color-scheme:dark}
   .camwrap.on{display:flex;flex-direction:column}
   .camwrap video{flex:1;width:100%;height:100%;object-fit:cover;background:#000}
   .camwrap video.mirror{transform:scaleX(-1)}
@@ -149,7 +149,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
   .camwrap .hud{position:absolute;left:0;right:0;padding:20px;display:flex;justify-content:space-between;align-items:center;color:#fff;z-index:2}
   .camwrap .hud .back{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;cursor:pointer;color:#fff}
   .camwrap .hud .meta{font-size:10px;letter-spacing:.3em;text-transform:uppercase;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15);padding:8px 14px;border-radius:999px}
-  .camwrap .sheet{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow-y:auto;background:linear-gradient(180deg,rgba(10,10,11,.85),rgba(10,10,11,.98));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:20px;border-top-left-radius:24px;border-top-right-radius:24px}
+  .camwrap .sheet{position:absolute;left:0;right:0;bottom:0;max-height:55%;overflow-y:auto;background:linear-gradient(180deg,#17171C,#0B0B0E);border-top:1px solid var(--line);padding:20px;border-top-left-radius:24px;border-top-right-radius:24px}
   .camwrap .sheet h3{margin:0 0 4px;font-family:var(--display);font-size:22px;font-weight:500}
   .camwrap .sheet p{color:var(--ivory-dim);font-size:13px;line-height:1.5;margin:6px 0 0}
   .landmark-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
@@ -2644,7 +2644,7 @@ function finalizeScan(){
   renderHome(); bumpStreak(); renderTimeline();
   clearScanWatch();
   _burst=[];
-  $('#camSheet').style.display='block'; $('#camSheet').scrollTop=0;
+  $('#camSheet').style.display='block'; $('#camSheet').scrollTop=0; {const th=$('.tap-hint'); if(th) th.style.display='none';}
   $('#camMeta').textContent='Scanned · '+new Date().toLocaleTimeString();
 }
 function renderResults(overall, areas, extra){
@@ -3266,7 +3266,7 @@ function finalizePosture(){
   else { rating='Forward-head posture'; note='Your head sits forward of your shoulders, high-value to fix.'; }
   const s=store.get('posture',[]); s.push({t:Date.now(),cva}); while(s.length>60) s.shift(); store.set('posture',s);
   $('#scanGuide').style.display='none';
-  $('#camSheet').style.display='block'; $('#camSheet').scrollTop=0; $('#camMeta').textContent='Posture measured';
+  $('#camSheet').style.display='block'; $('#camSheet').scrollTop=0; {const th=$('.tap-hint'); if(th) th.style.display='none';} $('#camMeta').textContent='Posture measured';
   $('#camSheet').innerHTML=`
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px">
       <button class="btn ghost" style="min-height:36px;padding:8px 14px" onclick="startPosture()">Measure again</button>
@@ -3434,7 +3434,7 @@ function finalizeCoach(){
   const sh=(lastScan()||{}).shape;
   if(sh && MK_BLUSH_PLACE[sh]) tips.push(['Placement','For your '+(SHAPE_NAME[sh]||sh).toLowerCase()+' face, '+MK_BLUSH_PLACE[sh]]);
   $('#scanGuide').style.display='none';
-  $('#camSheet').style.display='block'; $('#camSheet').scrollTop=0; $('#camMeta').textContent='Makeup coach';
+  $('#camSheet').style.display='block'; $('#camSheet').scrollTop=0; {const th=$('.tap-hint'); if(th) th.style.display='none';} $('#camMeta').textContent='Makeup coach';
   $('#camSheet').innerHTML=`
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px">
       <button class="btn ghost" style="min-height:36px;padding:8px 14px" onclick="startCoach()">Check again</button>

@@ -44,3 +44,7 @@ html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .switch{backg
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .switch.on{background:#D43F12!important}
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .switch::after,html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .switch::before{background:#fff!important}
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__):not(#___){--cs-bg:#FBF3EC;--cs-surface:#FFFFFF;--cs-raised:#FFFFFF;--cs-text:#1B1117;--cs-muted:#5C4A55;--cs-accent:#D43F12;--cs-line:#E6D5CB}
+/* The camera surface stays dark in every theme: undo the light literals inside .camwrap. */
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .camwrap :is(h1,h2,h3,h4,h5,strong,b,summary){color:#F6ECE6!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .camwrap :is(p,.lede,small,dd,li){color:#C7B4C4!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .camwrap .eyebrow{color:#FF6A3D!important}

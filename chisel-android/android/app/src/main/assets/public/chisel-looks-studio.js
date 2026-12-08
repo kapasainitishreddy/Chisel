@@ -15,7 +15,7 @@ const glyph=name=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" s
 let editor,lookBrowser,library,editorReturn=null,browserReturn=null;
 
 const q=s=>root.document.querySelector(s),all=s=>Array.from(root.document.querySelectorAll(s));
-let installed=false,controller,store,category='hair',preset='crop',color='match',epoch=0,preparing=false,ready=false,source=null,result=null,sourceURL=null,resultURL=null,saveId=null,savedLook=null,sourceIdentity=null,photoURL=null;
+let installed=false,openedOnce=false,controller,store,category='hair',preset='crop',color='match',epoch=0,preparing=false,ready=false,source=null,result=null,sourceURL=null,resultURL=null,saveId=null,savedLook=null,sourceIdentity=null,photoURL=null;
 let previewController=null,consentDialog,consentResolve=null,consentReturn=null;const galleryURLs=new Set();
 const text=(selector,value)=>{const n=q(selector);if(n&&n.textContent!==value)n.textContent=value;};
 const show=(selector,value)=>{const n=q(selector);if(n)n.hidden=!value;};
@@ -82,7 +82,7 @@ function selectCategory(value){
  category=value;preset=root.ChiselLookCatalog.CATALOG[category][0].id;color='match';q('#clsColor').value=color;q('#clsSearch').value='';syncColor();renderPresets();
 }
 function openEditor(){
- if(!editor)return;if(!editor.open){editorReturn=root.document.activeElement;editor.showModal();}
+ if(!editor)return;openedOnce=true;refreshAvailability();if(!editor.open){editorReturn=root.document.activeElement;editor.showModal();}
  q('#clsPanel').open=true;syncPortrait(store.snapshot());q('#clsEditorClose').focus({preventScroll:true});
 }
 function closeEditor(){
@@ -203,8 +203,8 @@ function install(){
  controller=root.ChiselLooksCore.createController({request,persist});controller.subscribe(labels);renderPresets();
  q('#clsGenerate').addEventListener('click',generate);q('#clsCancel').addEventListener('click',cancel);q('#clsSave').addEventListener('click',save);q('#clsExport').addEventListener('click',download);q('#clsDismiss').addEventListener('click',()=>{epoch++;controller.clear();revoke();text('#clsStatus','');});q('#clsCompare').addEventListener('input',e=>q('#clsAfter').style.clipPath=`inset(0 ${100-Number(e.target.value)}% 0 0)`);q('.cls-saved').addEventListener('toggle',e=>{if(e.target.open)gallery();});
  store.subscribe(s=>{if(photoURL!==null&&s.url!==photoURL){cancel();revoke();controller.clear();sessionStorage.removeItem(PENDING);if(!s.hasPhoto)root.ChiselLooksGallery.clear().then(gallery).catch(()=>{});}photoURL=s.url;syncPortrait(s);labels();});
- request().then(s=>{ready=s.ready===true;text('#clsStatus',ready?'Upload only after confirmation':root.ChiselLooksCore.message(s.error));labels();}).catch(()=>{text('#clsStatus','Cloud service unavailable. Local camera guides still work.');});
- root.addEventListener('online',()=>request().then(s=>{ready=s.ready===true;labels();}).catch(()=>{}));
+ text('#clsStatus','Cloud preview availability is checked when you open the studio.');labels();
+ root.addEventListener('online',()=>{if(openedOnce)refreshAvailability();});
  // Pending entries contain a capability and hashes, not portrait pixels.
  if(savedText)try{const saved=JSON.parse(savedText);if(saved.createdAt>Date.now()-3600000){const resumedEpoch=epoch;store.load().then(async()=>{const original=await store.original();if(resumedEpoch!==epoch||!original||await fileDigest(original)!==saved.sourceIdentity){sessionStorage.removeItem(PENDING);return;}sourceIdentity=saved.sourceIdentity;controller.resume({...saved,status:'interrupted'}).then(async state=>{if(resumedEpoch===epoch&&state.status==='succeeded'){const prepared=await prepareOriginal(original);if(resumedEpoch!==epoch)return;source=prepared.blob;sourceURL=URL.createObjectURL(source);await loadResult(state,resumedEpoch);}}).catch(()=>text('#clsStatus','Check status to reopen this preview.'));}).catch(()=>text('#clsStatus','Could not restore this preview.'));}else sessionStorage.removeItem(PENDING);}catch{sessionStorage.removeItem(PENDING);}
  root.addEventListener('chisel:credits-change',labels);
