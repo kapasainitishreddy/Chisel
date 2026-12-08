@@ -1,0 +1,34 @@
+/* Chisel light theme: generated from v5 with cream palette. Camera and trainer modal stay dark. Loaded after v5. */
+html[data-theme="light"][data-chisel-design="v3"]:not(#_){--cs-bg:#FBF3EC;--cs-surface:#FFFFFF;--cs-raised:#FFFFFF;--cs-text:#1B1117;--cs-muted:#5C4A55;--cs-accent:#D43F12;--cs-line:#E6D5CB;--k-bg:#FBF3EC;--k-ink:#1B1117;--k-mute:#5C4A55;--k-line:#E6D5CB;--k-accent:#D43F12;--ivory:#1B1117;--ivory-dim:#5C4A55;--line:#E6D5CB;--gold:#D43F12;--gold-bright:#D43F12;--onyx:#FBF3EC;--graphite:#FFFFFF;color-scheme:dark}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) body,html[data-theme="light"][data-chisel-design="v3"]:not(#_) nav.tabs{background:#FBF3EC!important;color:#1B1117!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) :is(p,.lede,.eyebrow,small,dd,li,.ar-session>span,.cxp-title,.v3-hero-sub,.num){color:#5C4A55!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) :is(.btn:not(.solid):not(.ghost),.cx-studio-btn,.cs-secondary){color:#1B1117!important;border-color:#1B1117!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) .btn.ghost,html[data-theme="light"][data-chisel-design="v3"]:not(#_) #cxpHomeHub .cxp-done-btn,html[data-theme="light"][data-chisel-design="v3"]:not(#_) .cps-add-photo,html[data-theme="light"][data-chisel-design="v3"]:not(#_) .v3-hero-kicker,html[data-theme="light"][data-chisel-design="v3"]:not(#_) .cps-feature-kicker{color:#D43F12!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) nav.tabs{border-top-color:#E6D5CB!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) nav.tabs a{color:#5C4A55!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) nav.tabs a.active{color:#1B1117!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) nav.tabs a.active::before{background:#D43F12!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) .cps-style-tabs button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #D43F12!important;color:#1B1117!important}
+html[data-theme="light"][data-chisel-design="v3"] [data-screen="home"]:has(.cps-home-hero.has-photo)::before{background:#FBF3EC}
+html[data-theme="light"][data-chisel-design="v3"] [data-screen="home"]::after{content:"";position:absolute;left:-16px;right:-16px;top:-190px;height:670px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#FBF3EC 0,rgba(251,243,236,0) 22%,rgba(251,243,236,0) 40%,rgba(251,243,236,.85) 80%,#FBF3EC 100%)}
+html[data-theme="light"][data-chisel-design="v3"] [data-screen="analyze"]::after{content:"";position:absolute;left:-16px;right:-16px;top:-190px;height:630px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#FBF3EC 0,rgba(251,243,236,0) 20%,rgba(251,243,236,.2) 55%,#FBF3EC 96%)}
+html[data-theme="light"][data-chisel-design="v3"] [data-screen="home"]::after,html[data-theme="light"][data-chisel-design="v3"] [data-screen="analyze"]::after{background-image:radial-gradient(60% 45% at 92% 38%,rgba(255,106,61,.28),rgba(255,106,61,0) 70%),linear-gradient(180deg,#FBF3EC 0,rgba(251,243,236,0) 20%,rgba(251,243,236,.2) 55%,#FBF3EC 96%)!important}
+html[data-theme="light"][data-chisel-design="v3"] :is([data-screen="analyze"],[data-screen="groom"],[data-screen="affirm"],[data-screen="meditate"],[data-screen="connect"])::after{content:"";position:absolute;left:-16px;right:-16px;top:-120px;height:640px;z-index:-1;pointer-events:none;background:radial-gradient(70% 50% at 85% 30%,var(--wash),transparent 70%),radial-gradient(60% 40% at 5% 70%,rgba(255,106,61,.12),transparent 70%),linear-gradient(180deg,#FBF3EC 0,rgba(251,243,236,0) 18%,rgba(251,243,236,.15) 55%,#FBF3EC 96%)!important;animation:cpsBreath 7s ease-in-out infinite}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) .cps-card,html[data-theme="light"][data-chisel-design="v3"]:not(#_) .cps-card *{color:#F6ECE6!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_) .card,html[data-theme="light"][data-chisel-design="v3"]:not(#_) details.cs-disclosure{background:#fff!important;border-color:#E6D5CB!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) :is(h1,h2,h3,h4,h5,strong,b,summary,.name,.cps-start h2,.cxp-focus-copy b,.cs-tool-row,.cs-tool-row *,.cxp-action){color:#1B1117!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) :is(p,.lede,.eyebrow,small,dd,li,.cxp-title,.v3-hero-sub,.num){color:#5C4A55!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) :is(.btn.solid,.cps-primary,.cxp-focus-btn,#cpsStartSession,.ctv2-start-routine) *{color:#fff!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) :is(.btn.solid,.cps-primary,.cxp-focus-btn){color:#fff!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) :is(.btn:not(.solid):not(.ghost),.cx-studio-btn,.cs-secondary){color:#1B1117!important;border-color:#1B1117!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) nav.tabs a.active{color:#1B1117!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .cps-card :is(h1,h2,h3,h4,strong,b,span,p){color:#F6ECE6!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) :is(#arCoachModal,#arCoachHud) :is(h1,h2,h3,h4,strong,b,p,span,small,button,summary,dt,dd,li){color:#F6ECE6!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) #arCoachModal .panel{background:#0A060F!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) #arCoachModal :is(.btn.solid,#ctv2StartRoutine,#cpsStartSession) *{color:#1A0A0A!important}
+html[data-theme="light"][data-chisel-design="v3"] :is([data-screen="analyze"],[data-screen="groom"],[data-screen="affirm"],[data-screen="meditate"],[data-screen="connect"])::before{opacity:.9}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) :is(.cs-masthead,header) :is(b,strong,span,a,button,.brand,h1){color:#F6ECE6!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) [data-screen="analyze"] .card,html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) [data-screen="analyze"] section{background:transparent!important;border-color:transparent!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) :is(.cs-masthead,header) :is(button,.avatar,a[aria-label]){background:rgba(10,6,15,.65)!important;border-color:rgba(246,236,230,.4)!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) :is(.cs-masthead,header) svg{color:#F6ECE6!important;stroke:#F6ECE6!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .eyebrow{color:#1B1117!important;font-weight:700}

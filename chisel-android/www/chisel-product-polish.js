@@ -163,7 +163,7 @@
   function polishVisibleCopy(){
     const home=q('[data-screen="home"]'),homeLede=home&&q('.lede',home);if(homeLede)homeLede.textContent='A private appearance and grooming studio for repeatable scans, practical routines, realistic try-ons, and progress you can compare with context.';
     const heroTitle=home&&q('h1.display',home);if(heroTitle)heroTitle.innerHTML='Measure. <em>Act.</em><br/>Compare yourself to yourself.';
-    const meditate=q('[data-screen="meditate"]'),h=meditate&&q('h2.section',meditate);if(h)h.innerHTML='See who <span class="gold">you\'re becoming.</span>';
+    const meditate=q('[data-screen="meditate"]'),h=meditate&&q('h2.section',meditate);if(h)h.innerHTML='Your photos <span class="gold">over time</span>';
     const medLede=meditate&&q('.lede',meditate);if(medLede)medLede.textContent='Guided breathing and visualization for a calmer routine. Pick a duration, settle in, and use what feels useful.';
     if(meditate)meditate.querySelectorAll('[data-dur]').forEach(btn=>{if(/Lookmax/i.test(btn.textContent))btn.textContent=btn.textContent.replace(/Lookmax/ig,'Guided');});
     const affirm=q('[data-screen="affirm"]'),affirmLede=affirm&&q('.lede',affirm);if(affirmLede)affirmLede.textContent='Use affirmations as a short confidence and attention practice. Choose the lines that feel useful; there is no need to force repetition.';
