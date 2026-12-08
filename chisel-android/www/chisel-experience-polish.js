@@ -41,7 +41,7 @@
           ctx.translate(R.ox,R.oy);ctx.scale(R.s,R.s);
           const jawPath=()=>{ctx.beginPath();premiumJaw.forEach((i,n)=>{const p=P(i);n?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);});};
           jawPath();ctx.strokeStyle='rgba(0,0,0,.42)';ctx.lineWidth=5.2/R.s;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
-          jawPath();ctx.strokeStyle=main;ctx.lineWidth=1.9/R.s;ctx.stroke();
+          ctx.save();ctx.shadowColor='rgba(255,106,61,.9)';ctx.shadowBlur=14/R.s;jawPath();ctx.strokeStyle='#FF8A63';ctx.lineWidth=2.8/R.s;ctx.stroke();ctx.restore();
           ctx.shadowColor=glow;ctx.shadowBlur=16/R.s;ctx.fillStyle=main;
           [172,152,397].forEach(i=>{const p=P(i);ctx.beginPath();ctx.arc(p.x,p.y,3.4/R.s,0,Math.PI*2);ctx.fill();});
           const ex=(typeof AR_COACH!=='undefined'&&typeof _arState!=='undefined'&&_arState)?AR_COACH.currentExercise(_arState):null;
