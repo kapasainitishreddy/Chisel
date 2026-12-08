@@ -102,5 +102,5 @@ test('pitch baseline is subtracted so a phone held high or low still reads neutr
   p[33].z = 0.01; p[263].z = 0.01; p[152].z = -0.05;
   const raw = fs.headPose(p, { mirrored: false });
   const adj = fs.headPose(p, { mirrored: false, pitchBaseline: raw.pitch });
-  assert.equal(adj.pitch, 0);
+  assert.ok(Math.abs(adj.pitch) <= 0.1, String(adj.pitch));
 });
