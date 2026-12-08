@@ -70,3 +70,24 @@ html[data-chisel-design="v3"] #arCoachModal .cps-screen-head h3{text-shadow:none
 html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-footer{position:static!important;margin-top:12px}
 html[data-chisel-design="v3"] #arCoachModal #ctv2Preview{padding-bottom:24px!important}
 html[data-chisel-design="v3"] #arCoachModal .ar-session *{text-align:left!important;align-self:flex-start!important;margin-left:0!important;margin-right:auto!important}
+/* Today: real first-run hero, balanced focus card */
+html[data-chisel-design="v3"] .cps-home-hero{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px;min-height:0!important;height:auto!important;aspect-ratio:auto!important;padding:20px!important;background:#fff!important;border:1px solid #ded6ca!important;border-radius:16px!important}
+html[data-chisel-design="v3"] .cps-home-hero :is(.cps-photo-empty,.cps-edge-fade,.cps-personal-image[hidden]){display:none!important}
+html[data-chisel-design="v3"] .cps-home-hero h1{position:static!important;margin:0!important;font-size:26px!important;line-height:1.15!important;color:#1f1b16!important;text-shadow:none!important}
+html[data-chisel-design="v3"] .cps-home-hero .v3-hero-kicker{margin:0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a8321a}
+html[data-chisel-design="v3"] .cps-home-hero .v3-hero-sub{margin:0;font-size:14px;line-height:1.5;color:#5f564b}
+html[data-chisel-design="v3"] .cps-home-hero .cps-add-photo{position:static!important;order:5;transform:none!important;margin-top:4px;min-height:48px;padding:0 20px;border-radius:12px;background:#a8321a!important;color:#fff!important;border:0!important}
+html[data-chisel-design="v3"] .cps-home-hero .cps-edit-photo{position:absolute!important;top:12px;right:12px}
+html[data-chisel-design="v3"] .cps-home-hero{position:relative!important}
+html[data-chisel-design="v3"] .cxp-focus{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+html[data-chisel-design="v3"] .cxp-focus .cps-focus-photo{display:none!important}
+html[data-chisel-design="v3"] .cxp-focus-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+html[data-chisel-design="v3"] .cxp-focus-btn,html[data-chisel-design="v3"] .cxp-done-btn{width:100%!important;min-height:48px}
+/* back button sits above the title, not on it */
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{position:sticky!important;top:8px;z-index:3;display:inline-flex!important;margin:8px 0 10px!important;min-height:44px;outline:none!important;box-shadow:none!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-step{margin-top:4px}
+html[data-chisel-design="v3"] .cps-home-hero{padding-right:64px!important}
+html[data-chisel-design="v3"] .cps-home-hero .cps-add-photo{align-self:flex-start}
+html[data-chisel-design="v3"] :is(blockquote,.quote,[class*=quote],[class*=disclaimer]){font-style:normal!important}
+html[data-chisel-design="v3"] p[style*="italic"],html[data-chisel-design="v3"] [style*="italic"]{font-style:normal!important;color:#5f564b!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{background:#fbf8f3!important}
