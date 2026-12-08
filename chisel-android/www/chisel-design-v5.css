@@ -24,11 +24,11 @@ html[data-chisel-design="v3"]:not(#_) #arCoachModal :is(.ctv2-preview-stage,.ctv
 
 /* ---------- cinematic hero: full-bleed portrait under the Today content ---------- */
 html[data-chisel-design="v3"] [data-screen="home"]{position:relative!important;isolation:isolate}
-html[data-chisel-design="v3"] [data-screen="home"]::before{content:"";position:absolute;left:-16px;right:-16px;top:-20px;height:560px;z-index:-2;background:url(img/hero-ember.webp) 56% 0/cover no-repeat}
+html[data-chisel-design="v3"] [data-screen="home"]::before{content:"";position:absolute;left:-16px;right:-16px;top:-190px;height:670px;z-index:-2;background:url(img/hero-ember.webp) 56% 0/cover no-repeat}
 html[data-chisel-design="v3"] [data-screen="home"]:has(.cps-home-hero.has-photo)::before{background:#0A060F}
-html[data-chisel-design="v3"] [data-screen="home"]::after{content:"";position:absolute;left:-16px;right:-16px;top:-20px;height:560px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0A060F 0,rgba(10,6,15,0) 22%,rgba(10,6,15,0) 40%,rgba(10,6,15,.85) 80%,#0A060F 100%)}
+html[data-chisel-design="v3"] [data-screen="home"]::after{content:"";position:absolute;left:-16px;right:-16px;top:-190px;height:670px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0A060F 0,rgba(10,6,15,0) 22%,rgba(10,6,15,0) 40%,rgba(10,6,15,.85) 80%,#0A060F 100%)}
 html[data-chisel-design="v3"] #cpsHomeHero.cps-home-hero{position:static!important;background:transparent!important;height:auto!important;margin:230px 0 0!important;pointer-events:auto}
-html[data-chisel-design="v3"] #cpsHomeHero.cps-home-hero .cps-personal-image{position:absolute!important;left:-16px;right:-16px;top:-250px;width:calc(100% + 32px)!important;height:640px!important;object-fit:cover!important;z-index:-2}
+html[data-chisel-design="v3"] #cpsHomeHero.cps-home-hero .cps-personal-image{position:absolute!important;left:-16px;right:-16px;top:-420px;width:calc(100% + 32px)!important;height:670px!important;object-fit:cover!important;z-index:-2}
 html[data-chisel-design="v3"] .cps-home-hero .cps-photo-empty,html[data-chisel-design="v3"] .cps-home-hero .cps-edge-fade{display:none!important}
 html[data-chisel-design="v3"] .cps-home-hero .cps-edit-photo,html[data-chisel-design="v3"] .cps-home-hero .v3-hero-kicker{display:none!important}
 html[data-chisel-design="v3"] .cs-masthead,html[data-chisel-design="v3"] header.cs-masthead{position:relative;z-index:5}
@@ -42,5 +42,5 @@ html[data-chisel-design="v3"] #arCoachHud .ctv2-actions button{border-radius:28p
 html[data-chisel-design="v3"] #arCoachHud .ctv2-actions #arCoachStop{color:#FF8A63!important;border-color:#FF6A3D!important}
 /* Scan: same photo, jaw overlay, title over image */
 html[data-chisel-design="v3"] [data-screen="analyze"]{position:relative!important;isolation:isolate;padding-top:200px!important}
-html[data-chisel-design="v3"] [data-screen="analyze"]::before{content:"";position:absolute;left:-16px;right:-16px;top:-20px;height:520px;z-index:-2;background:url(img/hero-ember.webp) 56% 0/cover no-repeat}
-html[data-chisel-design="v3"] [data-screen="analyze"]::after{content:"";position:absolute;left:-16px;right:-16px;top:-20px;height:520px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0A060F 0,rgba(10,6,15,0) 20%,rgba(10,6,15,.2) 55%,#0A060F 96%)}
+html[data-chisel-design="v3"] [data-screen="analyze"]::before{content:"";position:absolute;left:-16px;right:-16px;top:-190px;height:630px;z-index:-2;background:url(img/hero-ember.webp) 56% 0/cover no-repeat}
+html[data-chisel-design="v3"] [data-screen="analyze"]::after{content:"";position:absolute;left:-16px;right:-16px;top:-190px;height:630px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0A060F 0,rgba(10,6,15,0) 20%,rgba(10,6,15,.2) 55%,#0A060F 96%)}
