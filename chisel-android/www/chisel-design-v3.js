@@ -73,12 +73,22 @@
     const anchor=preview.querySelector('.ctv2-preview-footer');
     if(anchor)anchor.insertAdjacentElement('beforebegin',wrap);else preview.appendChild(wrap);
   }
+  // Camera HUD: Pause, Skip, End in one row (handoff rule: camera screens get these three only).
+  function tuneHud(){
+    if(typeof document==='undefined')return;
+    const hud=document.getElementById('arCoachHud');if(!hud)return;
+    const actions=hud.querySelector('.ctv2-actions'),stop=document.getElementById('arCoachStop'),next=document.getElementById('ctv2Next');
+    if(actions&&stop&&stop.parentElement!==actions)actions.appendChild(stop);
+    if(stop&&stop.textContent!=='End')stop.textContent='End';
+    if(next&&next.textContent!=='Skip')next.textContent='Skip';
+    hud.querySelectorAll('.ctv2-voice-hud').forEach(v=>{v.hidden=true;});
+  }
   let queued=false;
   function install(){
     if(typeof document==='undefined')return;
     document.documentElement.setAttribute('data-chisel-design','v3');
-    sweep(document);
-    const mo=new MutationObserver(()=>{if(queued)return;queued=true;(root.requestAnimationFrame||setTimeout)(()=>{queued=false;sweep(document);});});
+    sweep(document);tuneHud();
+    const mo=new MutationObserver(()=>{if(queued)return;queued=true;(root.requestAnimationFrame||setTimeout)(()=>{queued=false;sweep(document);tuneHud();});});
     mo.observe(document.body,{childList:true,subtree:true,characterData:true});
     root.addEventListener('chisel:routine-preview',e=>appendGuide(e.detail&&e.detail.sessionId));
   }

@@ -160,4 +160,35 @@ html[data-chisel-design="v3"] .cps-home-hero .cps-add-photo{margin-top:-6px!impo
 html[data-chisel-design="v3"] .cps-home-hero{padding-left:0!important}
 html[data-chisel-design="v3"] .hero h3#cxpHomeHubTitle{margin-top:22px!important}
 html[data-chisel-design="v3"] #arCoachModal .x{outline:none!important;box-shadow:none!important}
-html[data-chisel-design="v3"] #arCoachModal .x:focus-visible{outline:2px solid var(--k-accent)!important}
+
+/* round 5: preview illustration blends, camera HUD in v4 */
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-demo,html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-demo *:not(svg *){background:transparent!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-demo svg,html[data-chisel-design="v3"] #arCoachModal .v3-guide-demo svg{background:transparent!important;mix-blend-mode:multiply}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-stage{background:transparent!important}
+html[data-chisel-design="v3"] #arCoachModal #arCoachX:focus,html[data-chisel-design="v3"] #arCoachModal #arCoachX:focus-visible{outline:none!important;box-shadow:none!important}
+html[data-chisel-design="v3"] #arCoachHud{background:rgba(20,17,14,.9)!important;border:0!important;border-radius:20px!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:18px 18px 14px!important;left:12px!important;right:12px!important}
+html[data-chisel-design="v3"] #arCoachHud .ar-hud-title{font-size:20px!important;font-weight:650!important;color:#f6f2ea!important}
+html[data-chisel-design="v3"] #arCoachHud .ar-hud-cue{font-size:15px!important;line-height:1.45!important;color:#e4ddd0!important;margin-top:8px!important}
+html[data-chisel-design="v3"] #arCoachHud .ar-hud-status{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#bdb4a5!important;margin-top:12px!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-live{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0!important;margin-top:10px!important;border-top:1px solid rgba(255,255,255,.16)}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-live-item{background:none!important;border:0!important;border-radius:0!important;padding:10px 0 4px!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-live-item small{font-size:11px!important;letter-spacing:.06em!important;color:#bdb4a5!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-live-item strong{font-size:15px!important;color:#f6f2ea!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-actions{display:grid!important;grid-template-columns:1.4fr 1fr 1fr!important;gap:8px!important;margin-top:12px!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-actions button{min-height:52px!important;width:100%!important;margin:0!important;border-radius:14px!important;font:600 15px "Public Sans",sans-serif!important;letter-spacing:0!important;text-transform:none!important;padding:0 8px!important;background:transparent!important;color:#f6f2ea!important;border:1.5px solid rgba(246,242,234,.45)!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-actions #ctv2Pause{background:#f6f2ea!important;color:#1a1713!important;border-color:#f6f2ea!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-actions #arCoachStop{color:#f0a58f!important;border-color:rgba(240,165,143,.6)!important}
+html[data-chisel-design="v3"] #arCoachHud :is(.ctv2-voice-hud,.ctv2-tracking){display:none!important}
+/* round 6: lower Today in the same system */
+html[data-chisel-design="v3"] .cxp-actions{gap:0!important;border-top:1px solid var(--k-line)}
+html[data-chisel-design="v3"] .cxp-action{border:0!important;border-bottom:1px solid var(--k-line)!important;border-radius:0!important;justify-content:flex-start!important;min-height:60px!important;padding:0 2px!important;gap:12px;text-align:left!important;font-size:17px!important}
+html[data-chisel-design="v3"] .cxp-action svg{width:22px;height:22px;flex:none}
+html[data-chisel-design="v3"] .cs-home-secondary .grid>.card,html[data-chisel-design="v3"] #milestones>.card{margin-top:0!important;padding:16px 0!important;border-top:0!important;border-bottom:1px solid var(--k-line)!important;text-align:left!important;display:block!important}
+html[data-chisel-design="v3"] .cs-home-secondary .grid{display:block!important}
+html[data-chisel-design="v3"] .cs-home-secondary .grid>.card :is(.ico,.icon,[class*=glyph]){font-size:18px!important;display:inline-block;margin:0 10px 0 0!important}
+html[data-chisel-design="v3"] .cs-home-secondary .grid>.card *{text-align:left!important}
+html[data-chisel-design="v3"] #milestones>.card{opacity:.85;display:flex!important;flex-direction:column;align-items:flex-start}
+html[data-chisel-design="v3"] .cs-home-secondary .btn-row .btn.ghost{border:1.5px solid var(--k-line)!important;color:var(--k-ink)!important;text-decoration:none!important;justify-content:center!important;width:100%!important;padding:0 20px!important}
+html[data-chisel-design="v3"] .cxp-actions button.cxp-action{border:0!important;border-bottom:1px solid var(--k-line)!important;border-radius:0!important;justify-content:flex-start!important;min-height:60px!important;padding:0 2px!important;width:100%!important;font-size:17px!important}
+html[data-chisel-design="v3"] .cxp-actions button.cxp-action *{text-align:left!important}
+html[data-chisel-design="v3"] .cs-home-secondary .grid>.card>:first-child:not(h3):not(p){font-size:16px!important;line-height:1!important;margin-bottom:6px!important;transform:scale(.7);transform-origin:left center}
