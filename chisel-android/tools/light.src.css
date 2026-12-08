@@ -43,3 +43,4 @@ html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) [data-screen]
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .switch{background:#E6D5CB!important;border-radius:99px!important}
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .switch.on{background:#D43F12!important}
 html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .switch::after,html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__) .switch::before{background:#fff!important}
+html[data-theme="light"][data-chisel-design="v3"]:not(#_):not(#__):not(#___){--cs-bg:#FBF3EC;--cs-surface:#FFFFFF;--cs-raised:#FFFFFF;--cs-text:#1B1117;--cs-muted:#5C4A55;--cs-accent:#D43F12;--cs-line:#E6D5CB}

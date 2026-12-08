@@ -20,14 +20,15 @@ test('appearance settings render, persist, follow system, and respect reduced mo
  await page.getByRole('button',{name:'Light',exact:true}).click();
  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
  assert.equal(await page.locator('[data-theme-choice="light"]').getAttribute('aria-pressed'),'true');
- assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--cs-bg').trim()),'#F6F3EE');
+ assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--cs-bg').trim()),'#FBF3EC');
  await page.screenshot({path:'/tmp/chisel-appearance-settings-light.png',fullPage:false});
  await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ChiselAppearance&&typeof window.go==='function');await page.evaluate(()=>go('connect'));await page.locator('#appearanceCard').waitFor({state:'visible'});
  assert.equal(await page.locator('html').getAttribute('data-theme'),'light','explicit choice survives reload');
  await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
- await page.evaluate(()=>{localStorage.removeItem('chisel:theme');ChiselAppearance.apply(document,'system','light');});
+
+ await page.waitForFunction(()=>document.documentElement.dataset.chiselDesign==='v3'); await page.evaluate(()=>{localStorage.removeItem('chisel:theme');ChiselAppearance.apply(document,'system','light');});
  assert.equal(await page.locator('html').getAttribute('data-theme'),null,'system preference removes explicit override');
- assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--cs-bg').trim()),'#F6F3EE');
+ assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).getPropertyValue('--cs-bg').trim()),'#FBF3EC');
  assert.equal(await page.locator('.screen.active').evaluate(el=>getComputedStyle(el).animationDuration),'0s','final theme motion respects reduced motion');
  await page.keyboard.press('Tab');
  const outline=await page.evaluate(()=>{const active=document.activeElement;return active===document.body?null:getComputedStyle(active).outlineStyle;});
