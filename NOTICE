@@ -1,0 +1,9 @@
+Chisel third-party notices
+
+Design method: the "unslop" skill by Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop, licensed CC BY 4.0. Chisel's UI audit (sentence-case labels, one accent, quiet chrome, one bright element per screen) follows its published checklist. No code was copied.
+
+Motion principles: Emil Kowalski's skills, https://github.com/emilkowalski/skills, MIT. Press feedback, ease-out curves and reduced-motion handling follow its guidance. No code was copied.
+
+Interaction review: dickwu/apple-design-skill, MIT, used as a reference check only.
+
+Computer vision: Google MediaPipe (Face Landmarker, Pose), Apache-2.0, bundled offline in chisel-android/www/vendor/mediapipe.

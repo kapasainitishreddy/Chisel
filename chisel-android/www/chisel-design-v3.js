@@ -74,6 +74,24 @@
     if(anchor)anchor.insertAdjacentElement('beforebegin',wrap);else preview.appendChild(wrap);
   }
   // Camera HUD: Pause, Skip, End in one row (handoff rule: camera screens get these three only).
+  const IC={
+    home:'<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/>',
+    analyze:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/>',
+    affirm:'<circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/>',
+    meditate:'<path d="M4 18V6M4 18h16"/><path d="m8 14 3.5-4 3 2.5L20 7"/>',
+    groom:'<path d="M5 7h14M5 12h14M5 17h14"/>',
+    tools:'<path d="M5 8h9M18 8h1M5 16h1M10 16h9"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/>'
+  };
+  const svg=k=>`<svg class="k-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+  function tuneIcons(){
+    if(typeof document==='undefined')return;
+    document.querySelectorAll('nav a[data-route] .ico').forEach(el=>{
+      const k=el.parentElement.getAttribute('data-route');
+      if(IC[k]&&el.getAttribute('data-ic')!==k){el.setAttribute('data-ic',k);el.innerHTML=svg(k);}
+    });
+    const t=document.getElementById('csOrbitTrigger'),old=t&&t.querySelector('svg:not(.k-ic)');
+    if(t&&!t.querySelector('.k-ic')){if(old)old.remove();t.insertAdjacentHTML('afterbegin',svg('tools'));}
+  }
   function tuneHud(){
     if(typeof document==='undefined')return;
     const hud=document.getElementById('arCoachHud');if(!hud)return;
@@ -87,8 +105,8 @@
   function install(){
     if(typeof document==='undefined')return;
     document.documentElement.setAttribute('data-chisel-design','v3');
-    sweep(document);tuneHud();
-    const mo=new MutationObserver(()=>{if(queued)return;queued=true;(root.requestAnimationFrame||setTimeout)(()=>{queued=false;sweep(document);tuneHud();});});
+    sweep(document);tuneHud();tuneIcons();
+    const mo=new MutationObserver(()=>{if(queued)return;queued=true;(root.requestAnimationFrame||setTimeout)(()=>{queued=false;sweep(document);tuneHud();tuneIcons();});});
     mo.observe(document.body,{childList:true,subtree:true,characterData:true});
     root.addEventListener('chisel:routine-preview',e=>appendGuide(e.detail&&e.detail.sessionId));
   }

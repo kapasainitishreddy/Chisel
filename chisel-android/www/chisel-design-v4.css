@@ -209,3 +209,15 @@ html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row:nth-child(3){animati
 html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row:nth-child(4){animation-delay:90ms}
 @media (prefers-reduced-motion:reduce){html[data-chisel-design="v3"] *{animation:none!important;transition:none!important}}
 html[data-chisel-design="v3"] .cps-home-hero .v3-hero-kicker{text-transform:none!important;letter-spacing:.01em!important;font-size:13px!important}
+html[data-chisel-design="v3"] .k-ic{display:block;margin:0 auto}
+html[data-chisel-design="v3"] #csOrbitTrigger .k-ic{margin:0 6px 0 0;display:inline-block;vertical-align:-5px}
+html[data-chisel-design="v3"] .tabs .ico,html[data-chisel-design="v3"] .rail .ico{font-size:0!important;line-height:0!important;display:inline-flex!important;align-items:center;justify-content:center}
+/* face structure: regions fade in and settle, outline draws. Plain CSS, no library. */
+@keyframes k-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes k-region{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.ctv2-demo-svg .fs-line,.fs-demo .fs-line{stroke-dasharray:1;stroke-dashoffset:0;animation:k-draw 900ms cubic-bezier(.23,1,.32,1) both}
+.ctv2-demo-svg .fs-region path,.fs-demo .fs-region path{transform-box:fill-box;transform-origin:center;animation:k-region 420ms cubic-bezier(.23,1,.32,1) 500ms both}
+.ctv2-demo-svg .fs-region path:nth-of-type(2),.fs-demo .fs-region path:nth-of-type(2){animation-delay:600ms}
+.ctv2-demo-svg .fs-region path:nth-of-type(3),.fs-demo .fs-region path:nth-of-type(3){animation-delay:700ms}
+@media (prefers-reduced-motion:reduce){.ctv2-demo-svg .fs-line,.fs-demo .fs-line,.ctv2-demo-svg .fs-region path,.fs-demo .fs-region path{animation:none!important}}
+html[data-chisel-design="v3"] :is(#arCoachModal .ctv2-kicker,#arCoachModal .cps-subheading,#arCoachModal .cps-routine-head span,#arCoachModal .ctv2-preview-instruction>span,#arCoachHud .ctv2-complete-kicker,#arCoachHud .ctv2-phase span,.ct-demo-label){text-transform:none!important;letter-spacing:.01em!important}

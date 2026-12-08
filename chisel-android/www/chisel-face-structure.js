@@ -271,8 +271,8 @@
     const pulse=reduced?'':'<animate attributeName="opacity" values=".45;1;.45" dur="2.4s" repeatCount="indefinite"/>';
     const shapes=(R[key]||R.face).map(d=>`<path d="${d}"/>`).join('');
     const regionMarkup=`<g class="fs-region">${pulse}${shapes}</g>`;
-    const meshOf=cs=>cs.map((c)=>`<polyline class="fs-line" points="${poly(c)}"/>`).join('');
-    const oval=`<polyline class="fs-line" points="${poly(CONTOURS[0].concat([CONTOURS[0][0]]))}"/>`;
+    const meshOf=cs=>cs.map((c)=>`<polyline class="fs-line" pathLength="1" points="${poly(c)}"/>`).join('');
+    const oval=`<polyline class="fs-line" pathLength="1" points="${poly(CONTOURS[0].concat([CONTOURS[0][0]]))}"/>`;
     const mesh=meshOf(CONTOURS.slice(1));
     const dots=CONTOURS.slice(1).flat().map(([x,y],i)=>`<circle class="fs-dot" cx="${x}" cy="${y}" r="1.4">${reduced?'':`<animate attributeName="opacity" values=".35;1;.35" dur="3.2s" begin="${(i%10)*.2}s" repeatCount="indefinite"/>`}</circle>`).join('');
     const isNeck=NECK_KEYS.includes(key)||key==='neck';
