@@ -3642,16 +3642,19 @@ function openExport(){
   $('#exportModal').classList.add('on');
 }
 function wrapText(ctx,text,x,y,maxW,lh){ const words=(''+text).split(' '); let line='',yy=y; words.forEach(w=>{ const t=line+w+' '; if(ctx.measureText(t).width>maxW&&line){ ctx.fillText(line.trim(),x,yy); line=w+' '; yy+=lh; } else line=t; }); ctx.fillText(line.trim(),x,yy); return yy; }
-function exportShare(){
+async function exportShare(){
   const s=lastScan(); if(!s){ toast('Scan first'); return; }
+  try{ if(document.fonts&&document.fonts.load){ await document.fonts.load('700 46px Sora'); await document.fonts.load('400 34px Sora'); } }catch(e){}
   const c=document.createElement('canvas'); c.width=1080; c.height=1350; const x=c.getContext('2d');
-  x.fillStyle='#0A0A0B'; x.fillRect(0,0,1080,1350);
-  x.textAlign='center'; x.fillStyle='#F2EDE4'; x.font='700 46px Georgia,serif'; x.fillText('CHISEL',540,120);
-  x.fillStyle='#C9A86A'; x.font='500 22px Inter,Arial,sans-serif'; x.fillText('BARBER  &  DERM  SHEET',540,165);
-  x.textAlign='left'; let y=280;
-  exportRows(s).forEach(r=>{ x.fillStyle='#C9A86A'; x.font='600 22px Inter,Arial,sans-serif'; x.fillText(r[0].toUpperCase(),90,y);
-    x.fillStyle='#F2EDE4'; x.font='400 34px Inter,Arial,sans-serif'; const yy=wrapText(x,r[1],90,y+42,900,42); y=yy+56; });
-  x.textAlign='center'; x.fillStyle='#8b857a'; x.font='400 20px Inter,Arial,sans-serif'; x.fillText('Cosmetic guidance from an on-device scan, not a diagnosis.',540,1300);
+  x.fillStyle='#0A060F'; x.fillRect(0,0,1080,1350);
+  const gl=x.createRadialGradient(900,200,20,900,200,700); gl.addColorStop(0,'rgba(255,106,61,.28)'); gl.addColorStop(1,'rgba(255,106,61,0)'); x.fillStyle=gl; x.fillRect(0,0,1080,1350);
+  x.textAlign='left'; x.fillStyle='#F6ECE6'; x.font='700 56px Sora,sans-serif'; x.fillText('Chisel',90,130);
+  x.fillStyle='#FF6A3D'; x.font='600 22px Sora,sans-serif'; x.fillText('FOR YOUR BARBER OR DERM',90,176);
+  x.fillStyle='#3A2646'; x.fillRect(90,210,900,2);
+  let y=290;
+  exportRows(s).forEach(r=>{ x.fillStyle='#FF8A63'; x.font='600 22px Sora,sans-serif'; x.fillText(r[0].toUpperCase(),90,y);
+    x.fillStyle='#F6ECE6'; x.font='400 34px Sora,sans-serif'; const yy=wrapText(x,r[1],90,y+44,900,44); y=yy+58; });
+  x.textAlign='left'; x.fillStyle='#C7B4C4'; x.font='400 20px Sora,sans-serif'; x.fillText('Cosmetic guidance from an on-device scan, not a diagnosis.',90,1300);
   c.toBlob(async(blob)=>{ if(!blob){ toast('Couldn\'t build sheet'); return; } const file=new File([blob],'chisel-sheet.png',{type:'image/png'});
     try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'My Chisel sheet'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
     const u=URL.createObjectURL(blob),a=document.createElement('a'); a.href=u; a.download='chisel-sheet.png'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); toast('Sheet saved');
