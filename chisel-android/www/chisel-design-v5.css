@@ -1,0 +1,42 @@
+/* Chisel design v5 "Ember": dark cinematic. Full-bleed photography, one ember accent, one font (Sora, SIL OFL). Loaded after v4. */
+@font-face{font-family:Sora;src:url(fonts/sora-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+html[data-chisel-design="v3"],html[data-chisel-design="v3"] *{font-family:Sora,ui-sans-serif,system-ui,sans-serif!important}
+
+html[data-chisel-design="v3"]:not(#_){--cs-bg:#0A060F;--cs-surface:#1C0F26;--cs-raised:#1C0F26;--cs-text:#F6ECE6;--cs-muted:#C7B4C4;--cs-accent:#FF6A3D;--cs-line:#3A2646;--k-bg:#0A060F;--k-ink:#F6ECE6;--k-mute:#C7B4C4;--k-line:#3A2646;--k-accent:#FF6A3D;--ivory:#F6ECE6;--ivory-dim:#C7B4C4;--line:#3A2646;--gold:#FF6A3D;--gold-bright:#FF6A3D;--onyx:#0A060F;--graphite:#1C0F26;color-scheme:dark}
+html[data-chisel-design="v3"]:not(#_) body,html[data-chisel-design="v3"]:not(#_) #arCoachModal,html[data-chisel-design="v3"]:not(#_) #arCoachModal .panel,html[data-chisel-design="v3"]:not(#_) nav.tabs,html[data-chisel-design="v3"]:not(#_) #arCoachModal .cps-screen-head,html[data-chisel-design="v3"]:not(#_) #arCoachModal .cps-trainer-body,html[data-chisel-design="v3"]:not(#_) #arCoachModal .cps-routine-library,html[data-chisel-design="v3"]:not(#_) #arCoachModal .ctv2-preview-footer,html[data-chisel-design="v3"]:not(#_) #arCoachModal .ctv2-preview-back{background:#0A060F!important;color:#F6ECE6!important}
+html[data-chisel-design="v3"]:not(#_) :is(h1,h2,h3,h4,h5,strong,b,summary,.name,.cps-start h2,.cxp-focus-copy b,.cs-tool-row,.cs-tool-row *,.ar-session>strong,.v3-move summary,.cxp-action){color:#F6ECE6!important}
+html[data-chisel-design="v3"]:not(#_) :is(p,.lede,.eyebrow,small,dd,li,.ar-session>span,.cxp-title,.v3-hero-sub,.num){color:#C7B4C4!important}
+html[data-chisel-design="v3"]:not(#_) :is(.btn.solid,.cps-primary,.cxp-focus-btn,#cpsTryStyle,#cpsStartSession,.ctv2-start-routine,#openMakeupTry){background:#FF6A3D!important;color:#1A0A0A!important;border-color:#FF6A3D!important}
+html[data-chisel-design="v3"]:not(#_) :is(.btn.solid,.cps-primary,.cxp-focus-btn,#cpsStartSession,.ctv2-start-routine) *{color:#1A0A0A!important}
+html[data-chisel-design="v3"]:not(#_) :is(.btn:not(.solid):not(.ghost),.cx-studio-btn,.cs-secondary){color:#F6ECE6!important;border-color:#F6ECE6!important}
+html[data-chisel-design="v3"]:not(#_) .btn.ghost,html[data-chisel-design="v3"]:not(#_) #cxpHomeHub .cxp-done-btn,html[data-chisel-design="v3"]:not(#_) .cps-add-photo,html[data-chisel-design="v3"]:not(#_) .v3-hero-kicker,html[data-chisel-design="v3"]:not(#_) .cps-feature-kicker{color:#FF6A3D!important}
+html[data-chisel-design="v3"]:not(#_) #arCoachModal #ctv2StartRoutine,html[data-chisel-design="v3"]:not(#_) #arCoachModal #cpsStartSession,html[data-chisel-design="v3"]:not(#_) #arCoachModal #ctv2Preview .ctv2-start-routine{background:#FF6A3D!important;color:#1A0A0A!important;border-color:#FF6A3D!important}
+html[data-chisel-design="v3"]:not(#_) #arCoachModal :is(#ctv2StartRoutine,#cpsStartSession) *{color:#1A0A0A!important}
+html[data-chisel-design="v3"]:not(#_) #arCoachModal :is(.ctv2-preview-demo,.v3-guide-demo,.cps-trainer-demo) svg{filter:brightness(0) invert(1) opacity(.75)!important;mix-blend-mode:normal!important;}
+html[data-chisel-design="v3"]:not(#_) nav.tabs{border-top-color:#3A2646!important}
+html[data-chisel-design="v3"]:not(#_) nav.tabs a{color:#C7B4C4!important}
+html[data-chisel-design="v3"]:not(#_) nav.tabs a.active{color:#F6ECE6!important}
+html[data-chisel-design="v3"]:not(#_) nav.tabs a.active::before{background:#FF6A3D!important}
+html[data-chisel-design="v3"]:not(#_) .cps-style-tabs button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 #FF6A3D!important;color:#F6ECE6!important}
+html[data-chisel-design="v3"]:not(#_) #arCoachModal .x{border-color:#3A2646!important;color:#F6ECE6!important;background:transparent!important}
+html[data-chisel-design="v3"]:not(#_) .v3-guide-body dt{color:#FF6A3D!important}
+html[data-chisel-design="v3"]:not(#_) #arCoachModal :is(.ctv2-preview-stage,.ctv2-preview-demo){background:transparent!important}
+
+/* ---------- cinematic hero: full-bleed portrait under the Today content ---------- */
+html[data-chisel-design="v3"] [data-screen="home"]{position:relative!important;isolation:isolate}
+html[data-chisel-design="v3"] [data-screen="home"]::before{content:"";position:absolute;left:-16px;right:-16px;top:-20px;height:640px;z-index:-2;background:url(img/hero-ember.webp) 56% 0/cover no-repeat}
+html[data-chisel-design="v3"] [data-screen="home"]:has(.cps-home-hero.has-photo)::before{background:#0A060F}
+html[data-chisel-design="v3"] [data-screen="home"]::after{content:"";position:absolute;left:-16px;right:-16px;top:-20px;height:640px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0A060F 0,rgba(10,6,15,0) 22%,rgba(10,6,15,0) 40%,rgba(10,6,15,.85) 80%,#0A060F 100%)}
+html[data-chisel-design="v3"] #cpsHomeHero.cps-home-hero{position:static!important;background:transparent!important;height:auto!important;margin:318px 0 0!important;pointer-events:auto}
+html[data-chisel-design="v3"] #cpsHomeHero.cps-home-hero .cps-personal-image{position:absolute!important;left:-16px;right:-16px;top:-338px;width:calc(100% + 32px)!important;height:640px!important;object-fit:cover!important;z-index:-2}
+html[data-chisel-design="v3"] .cps-home-hero .cps-photo-empty,html[data-chisel-design="v3"] .cps-home-hero .cps-edge-fade{display:none!important}
+html[data-chisel-design="v3"] .cps-home-hero .cps-edit-photo,html[data-chisel-design="v3"] .cps-home-hero .v3-hero-kicker{display:none!important}
+html[data-chisel-design="v3"] .cs-masthead,html[data-chisel-design="v3"] header.cs-masthead{position:relative;z-index:5}
+/* trainer preview: portrait with the real landmark jaw line on top */
+html[data-chisel-design="v3"]:not(#_) #arCoachModal .ctv2-preview-stage{position:relative;height:420px!important;margin:0 -16px!important;background:url(img/hero-ember-jaw.svg) 56% 14%/cover no-repeat,url(img/hero-ember.webp) 56% 14%/cover no-repeat!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-stage>img,html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-demo{display:none!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-shade{display:block!important;position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,15,.5),rgba(10,6,15,0) 25%,rgba(10,6,15,0) 55%,#0A060F 100%)!important}
+/* camera HUD: floats over the camera, pill buttons, ember End */
+html[data-chisel-design="v3"] #arCoachHud{background:linear-gradient(180deg,rgba(10,6,15,0),rgba(10,6,15,.88) 38%)!important;border-radius:0!important;left:0!important;right:0!important;bottom:0!important;padding:56px 20px 28px!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-actions button{border-radius:28px!important;min-height:54px!important;color:#F6ECE6!important;border:1.5px solid rgba(246,236,230,.4)!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-actions #arCoachStop{color:#FF8A63!important;border-color:#FF6A3D!important}

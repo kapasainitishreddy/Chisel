@@ -7,7 +7,7 @@ html[data-chisel-design="v3"] :is(.card,.btn,.sc,.chip,nav.tabs,nav.rail,nav.tab
 html[data-chisel-design="v3"] body::before,html[data-chisel-design="v3"] body::after{display:none!important}
 html[data-chisel-design="v3"] .btn::before{display:none!important}
 /* trainer: cream surface like the rest of the app, no stock sculpture photo */
-html[data-chisel-design="v3"] #arCoachModal{--v3-bg:#fbf8f3;--v3-ink:#1f1b16;--v3-mute:#5f564b;--v3-line:#ded6ca}
+html[data-chisel-design="v3"] #arCoachModal{--v3-bg:#0A060F;--v3-ink:#F6ECE6;--v3-mute:#C7B4C4;--v3-line:#3A2646}
 html[data-chisel-design="v3"] #arCoachModal .panel{background:var(--v3-bg)!important;color:var(--v3-ink)!important}
 html[data-chisel-design="v3"] #arCoachModal :is(h3,h4,h5,strong,summary,.cps-screen-head){color:var(--v3-ink)!important}
 html[data-chisel-design="v3"] #arCoachModal :is(p,span,small,dd,li,label,.ctv2-preview-benefit,.ctv2-preview-meta){color:var(--v3-mute)!important}
@@ -16,7 +16,7 @@ html[data-chisel-design="v3"] #arCoachModal .cps-trainer-hero{background:#fff!im
 html[data-chisel-design="v3"] #arCoachModal .cps-trainer-hero .cps-trainer-demo{position:relative!important;inset:auto!important;height:200px!important;max-width:240px;margin:0 auto 8px}
 html[data-chisel-design="v3"] #arCoachModal .cps-feature-caption{position:relative!important;inset:auto!important;background:none!important;padding:0!important}
 html[data-chisel-design="v3"] #arCoachModal .ar-session{background:#fff!important;border:1px solid var(--v3-line)!important;border-radius:12px!important;color:var(--v3-ink)!important}
-html[data-chisel-design="v3"] #arCoachModal :is(.cps-primary,.ctv2-start-routine,#cpsStartSession){background:#a8321a!important;color:#fff!important;border:0!important;border-radius:12px!important}
+html[data-chisel-design="v3"] #arCoachModal :is(.cps-primary,.ctv2-start-routine,#cpsStartSession){background:#FF6A3D!important;color:#fff!important;border:0!important;border-radius:12px!important}
 html[data-chisel-design="v3"] #arCoachModal :is(.cps-primary,.ctv2-start-routine) *{color:#fff!important}
 html[data-chisel-design="v3"] #arCoachModal .v3-guide-body dt{color:#2f6b4f!important}
 html[data-chisel-design="v3"] #arCoachModal #csTrainerFilters,html[data-chisel-design="v3"] #arCoachModal #ctv2GoalBar{display:none!important}
@@ -44,23 +44,23 @@ html[data-chisel-design="v3"] :is(button,.btn,summary,nav.tabs a){min-height:48p
 .v3-guide-body ol,.v3-guide-body ul{margin:2px 0 0;padding-left:20px}
 .v3-guide-body li{margin:2px 0}
 /* modal shell and preview on the same cream surface */
-html[data-chisel-design="v3"] #arCoachModal{background:#fbf8f3!important}
+html[data-chisel-design="v3"] #arCoachModal{background:#0A060F!important}
 html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-stage img{display:none!important}
-html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-stage{background:#fff!important;border:1px solid #ded6ca!important;border-radius:16px!important;height:auto!important;min-height:230px!important;position:relative}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-stage{background:#fff!important;border:1px solid #3A2646!important;border-radius:16px!important;height:auto!important;min-height:230px!important;position:relative}
 html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-demo{position:relative!important;inset:auto!important;width:200px!important;height:200px!important;margin:12px auto!important;border:0!important;background:none!important}
-html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-step{position:static!important;display:block;text-align:center;color:#5f564b!important;background:none!important}
-html[data-chisel-design="v3"] #arCoachModal :is(#ctv2Preview,.ctv2-preview-head,.ctv2-preview-instruction,.ctv2-preview-meta,.ctv2-preview-footer,details){background:none!important;color:#1f1b16!important}
-html[data-chisel-design="v3"] #arCoachModal #ctv2Preview :is(h4,summary,.v3-move summary){color:#1f1b16!important}
-html[data-chisel-design="v3"] #arCoachModal #ctv2Preview :is(.ctv2-kicker,.ctv2-preview-instruction span,.ctv2-voice-toggle){color:#5f564b!important}
-html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{background:#fff!important;color:#1f1b16!important;border:1px solid #ded6ca!important}
-html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back *{color:#1f1b16!important;stroke:#1f1b16!important}
-html[data-chisel-design="v3"] #arCoachModal .cps-screen-head{background:#fbf8f3!important}
-html[data-chisel-design="v3"] #arCoachModal .x{background:#fff!important;color:#1f1b16!important;border:1px solid #ded6ca!important}
-html[data-chisel-design="v3"] #arCoachModal .ar-session *{color:#1f1b16!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-step{position:static!important;display:block;text-align:center;color:#C7B4C4!important;background:none!important}
+html[data-chisel-design="v3"] #arCoachModal :is(#ctv2Preview,.ctv2-preview-head,.ctv2-preview-instruction,.ctv2-preview-meta,.ctv2-preview-footer,details){background:none!important;color:#F6ECE6!important}
+html[data-chisel-design="v3"] #arCoachModal #ctv2Preview :is(h4,summary,.v3-move summary){color:#F6ECE6!important}
+html[data-chisel-design="v3"] #arCoachModal #ctv2Preview :is(.ctv2-kicker,.ctv2-preview-instruction span,.ctv2-voice-toggle){color:#C7B4C4!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{background:#fff!important;color:#F6ECE6!important;border:1px solid #3A2646!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back *{color:#F6ECE6!important;stroke:#F6ECE6!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-screen-head{background:#0A060F!important}
+html[data-chisel-design="v3"] #arCoachModal .x{background:#fff!important;color:#F6ECE6!important;border:1px solid #3A2646!important}
+html[data-chisel-design="v3"] #arCoachModal .ar-session *{color:#F6ECE6!important}
 html[data-chisel-design="v3"] #arCoachModal .ar-session{text-align:left!important}
-html[data-chisel-design="v3"] #arCoachModal .cps-trainer-body,html[data-chisel-design="v3"] #arCoachModal .cps-routine-library{background:#fbf8f3!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-trainer-body,html[data-chisel-design="v3"] #arCoachModal .cps-routine-library{background:#0A060F!important}
 html[data-chisel-design="v3"] #arCoachModal .v3-guide-demo svg *{stroke-opacity:1}
-html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-footer{background:#fbf8f3!important;border-top:1px solid #ded6ca!important;box-shadow:none!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-footer{background:#0A060F!important;border-top:1px solid #3A2646!important;box-shadow:none!important}
 html[data-chisel-design="v3"] #arCoachModal #ctv2Preview{padding-bottom:150px!important}
 html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-demo,html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-demo *{box-shadow:none!important;filter:none!important}
 html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-demo{background:#fff!important}
@@ -71,12 +71,12 @@ html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-footer{position:static
 html[data-chisel-design="v3"] #arCoachModal #ctv2Preview{padding-bottom:24px!important}
 html[data-chisel-design="v3"] #arCoachModal .ar-session *{text-align:left!important;align-self:flex-start!important;margin-left:0!important;margin-right:auto!important}
 /* Today: real first-run hero, balanced focus card */
-html[data-chisel-design="v3"] .cps-home-hero{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px;min-height:0!important;height:auto!important;aspect-ratio:auto!important;padding:20px!important;background:#fff!important;border:1px solid #ded6ca!important;border-radius:16px!important}
+html[data-chisel-design="v3"] .cps-home-hero{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px;min-height:0!important;height:auto!important;aspect-ratio:auto!important;padding:20px!important;background:#fff!important;border:1px solid #3A2646!important;border-radius:16px!important}
 html[data-chisel-design="v3"] .cps-home-hero :is(.cps-photo-empty,.cps-edge-fade,.cps-personal-image[hidden]){display:none!important}
-html[data-chisel-design="v3"] .cps-home-hero h1{position:static!important;margin:0!important;font-size:26px!important;line-height:1.15!important;color:#1f1b16!important;text-shadow:none!important}
-html[data-chisel-design="v3"] .cps-home-hero .v3-hero-kicker{margin:0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#a8321a}
-html[data-chisel-design="v3"] .cps-home-hero .v3-hero-sub{margin:0;font-size:14px;line-height:1.5;color:#5f564b}
-html[data-chisel-design="v3"] .cps-home-hero .cps-add-photo{position:static!important;order:5;transform:none!important;margin-top:4px;min-height:48px;padding:0 20px;border-radius:12px;background:#a8321a!important;color:#fff!important;border:0!important}
+html[data-chisel-design="v3"] .cps-home-hero h1{position:static!important;margin:0!important;font-size:26px!important;line-height:1.15!important;color:#F6ECE6!important;text-shadow:none!important}
+html[data-chisel-design="v3"] .cps-home-hero .v3-hero-kicker{margin:0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FF6A3D}
+html[data-chisel-design="v3"] .cps-home-hero .v3-hero-sub{margin:0;font-size:14px;line-height:1.5;color:#C7B4C4}
+html[data-chisel-design="v3"] .cps-home-hero .cps-add-photo{position:static!important;order:5;transform:none!important;margin-top:4px;min-height:48px;padding:0 20px;border-radius:12px;background:#FF6A3D!important;color:#fff!important;border:0!important}
 html[data-chisel-design="v3"] .cps-home-hero .cps-edit-photo{position:absolute!important;top:12px;right:12px}
 html[data-chisel-design="v3"] .cps-home-hero{position:relative!important}
 html[data-chisel-design="v3"] .cxp-focus{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
@@ -89,8 +89,8 @@ html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-step{margin-top:4px}
 html[data-chisel-design="v3"] .cps-home-hero{padding-right:64px!important}
 html[data-chisel-design="v3"] .cps-home-hero .cps-add-photo{align-self:flex-start}
 html[data-chisel-design="v3"] :is(blockquote,.quote,[class*=quote],[class*=disclaimer]){font-style:normal!important}
-html[data-chisel-design="v3"] p[style*="italic"],html[data-chisel-design="v3"] [style*="italic"]{font-style:normal!important;color:#5f564b!important}
-html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{background:#fbf8f3!important}
-html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{display:flex!important;width:100%!important;top:0!important;margin:0 0 10px!important;border-radius:0!important;border:0!important;border-bottom:1px solid #ded6ca!important;background:#fbf8f3!important;padding:0 12px!important;justify-content:flex-start}
+html[data-chisel-design="v3"] p[style*="italic"],html[data-chisel-design="v3"] [style*="italic"]{font-style:normal!important;color:#C7B4C4!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{background:#0A060F!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{display:flex!important;width:100%!important;top:0!important;margin:0 0 10px!important;border-radius:0!important;border:0!important;border-bottom:1px solid #3A2646!important;background:#0A060F!important;padding:0 12px!important;justify-content:flex-start}
 html[data-chisel-design="v3"] #arCoachModal .v3-move{scroll-margin-top:64px}
 html[data-chisel-design="v3"] #arCoachModal .ar-hud-evidence{background:rgba(0,0,0,.35)!important}

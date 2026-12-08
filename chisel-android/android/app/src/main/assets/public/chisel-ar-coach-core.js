@@ -398,7 +398,7 @@ if(typeof window!=='undefined'&&typeof document!=='undefined'){
       {id:'compare',deps:['looks'],run:async()=>{
       addCss('chisel-pro-tools.css');await addScript('chisel-comparison-shared.js');await addScript('chisel-compare-tools.js');if(window.ChiselCompareTools)window.ChiselCompareTools.install();
       }},
-      {id:'design',deps:['trainer','theme'],run:async()=>{addCss('chisel-design-v3.css');addCss('chisel-design-v4.css');await addScript('chisel-exercise-guide.js');await addScript('chisel-design-v3.js');if(window.ChiselDesignV3)window.ChiselDesignV3.install();}},
+      {id:'design',deps:['trainer','theme'],run:async()=>{addCss('chisel-design-v3.css');addCss('chisel-design-v4.css');addCss('chisel-design-v5.css');await addScript('chisel-exercise-guide.js');await addScript('chisel-design-v3.js');if(window.ChiselDesignV3)window.ChiselDesignV3.install();}},
       {id:'completion',deps:[],run:async()=>{await addScript('chisel-programs.js');await addScript('chisel-private-archive.js');await addScript('chisel-discussion-export.js');await addScript('chisel-completion-ui.js');window.ChiselCompletionUI.install();}},
     ],(id,state)=>{if(state.status==='failed')console.warn('[Chisel feature unavailable]',id,state.message);}).then(result=>{
       window.CHISEL_RUNTIME_STATUS=result;

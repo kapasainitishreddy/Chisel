@@ -7,3 +7,6 @@ Motion principles: Emil Kowalski's skills, https://github.com/emilkowalski/skill
 Interaction review: dickwu/apple-design-skill, MIT, used as a reference check only.
 
 Computer vision: Google MediaPipe (Face Landmarker, Pose), Apache-2.0, bundled offline in chisel-android/www/vendor/mediapipe.
+
+Typeface: Sora, SIL Open Font License 1.1, bundled at chisel-android/www/fonts (license text alongside).
+Placeholder hero photo (chisel-android/www/img/hero-ember.webp): free-to-use Pexels portrait (Pexels License, not open source). It is a stand-in for design review only. The app shows the user's own saved photo when there is one. Replace it with a licensed or commissioned image before any public release. The jaw overlay on it was drawn from MediaPipe Face Landmarker output.

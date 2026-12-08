@@ -1,6 +1,6 @@
 /* Chisel design v4: flat studio layout. One ink primary, outlined secondary, text tertiary.
    No boxed sections. Primary actions sit at the bottom of the thumb zone. Loaded after v3. */
-html[data-chisel-design="v3"]{--k-bg:#f6f2ea;--k-ink:#1a1713;--k-mute:#675e52;--k-line:#d9d0c2;--k-accent:#a8321a;--k-r:14px}
+html[data-chisel-design="v3"]{--k-bg:#0A060F;--k-ink:#F6ECE6;--k-mute:#C7B4C4;--k-line:#3A2646;--k-accent:#FF6A3D;--k-r:14px}
 html[data-chisel-design="v3"] body,html[data-chisel-design="v3"] #arCoachModal,html[data-chisel-design="v3"] #arCoachModal .panel{background:var(--k-bg)!important;color:var(--k-ink)!important}
 
 /* ---------- buttons: one system ---------- */
@@ -167,16 +167,16 @@ html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-demo svg,html[data-chi
 html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-stage{background:transparent!important}
 html[data-chisel-design="v3"] #arCoachModal #arCoachX:focus,html[data-chisel-design="v3"] #arCoachModal #arCoachX:focus-visible{outline:none!important;box-shadow:none!important}
 html[data-chisel-design="v3"] #arCoachHud{background:rgba(20,17,14,.9)!important;border:0!important;border-radius:20px!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:18px 18px 14px!important;left:12px!important;right:12px!important}
-html[data-chisel-design="v3"] #arCoachHud .ar-hud-title{font-size:20px!important;font-weight:650!important;color:#f6f2ea!important}
+html[data-chisel-design="v3"] #arCoachHud .ar-hud-title{font-size:20px!important;font-weight:650!important;color:#F6ECE6!important}
 html[data-chisel-design="v3"] #arCoachHud .ar-hud-cue{font-size:15px!important;line-height:1.45!important;color:#e4ddd0!important;margin-top:8px!important}
 html[data-chisel-design="v3"] #arCoachHud .ar-hud-status{font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:#bdb4a5!important;margin-top:12px!important}
 html[data-chisel-design="v3"] #arCoachHud .ctv2-live{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0!important;margin-top:10px!important;border-top:1px solid rgba(255,255,255,.16)}
 html[data-chisel-design="v3"] #arCoachHud .ctv2-live-item{background:none!important;border:0!important;border-radius:0!important;padding:10px 0 4px!important}
 html[data-chisel-design="v3"] #arCoachHud .ctv2-live-item small{font-size:11px!important;letter-spacing:.06em!important;color:#bdb4a5!important}
-html[data-chisel-design="v3"] #arCoachHud .ctv2-live-item strong{font-size:15px!important;color:#f6f2ea!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-live-item strong{font-size:15px!important;color:#F6ECE6!important}
 html[data-chisel-design="v3"] #arCoachHud .ctv2-actions{display:grid!important;grid-template-columns:1.4fr 1fr 1fr!important;gap:8px!important;margin-top:12px!important}
-html[data-chisel-design="v3"] #arCoachHud .ctv2-actions button{min-height:52px!important;width:100%!important;margin:0!important;border-radius:14px!important;font:600 15px "Public Sans",sans-serif!important;letter-spacing:0!important;text-transform:none!important;padding:0 8px!important;background:transparent!important;color:#f6f2ea!important;border:1.5px solid rgba(246,242,234,.45)!important}
-html[data-chisel-design="v3"] #arCoachHud .ctv2-actions #ctv2Pause{background:#f6f2ea!important;color:#1a1713!important;border-color:#f6f2ea!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-actions button{min-height:52px!important;width:100%!important;margin:0!important;border-radius:14px!important;font:600 15px "Public Sans",sans-serif!important;letter-spacing:0!important;text-transform:none!important;padding:0 8px!important;background:transparent!important;color:#0A060F!important;border:1.5px solid rgba(246,242,234,.45)!important}
+html[data-chisel-design="v3"] #arCoachHud .ctv2-actions #ctv2Pause{background:#F6ECE6!important;color:#1A0A0A!important;border-color:#F6ECE6!important}
 html[data-chisel-design="v3"] #arCoachHud .ctv2-actions #arCoachStop{color:#f0a58f!important;border-color:rgba(240,165,143,.6)!important}
 html[data-chisel-design="v3"] #arCoachHud :is(.ctv2-voice-hud,.ctv2-tracking){display:none!important}
 /* round 6: lower Today in the same system */
