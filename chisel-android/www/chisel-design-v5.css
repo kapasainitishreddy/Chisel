@@ -40,3 +40,7 @@ html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-shade{display:block!im
 html[data-chisel-design="v3"] #arCoachHud{background:linear-gradient(180deg,rgba(10,6,15,0),rgba(10,6,15,.88) 38%)!important;border-radius:0!important;left:0!important;right:0!important;bottom:0!important;padding:56px 20px 28px!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
 html[data-chisel-design="v3"] #arCoachHud .ctv2-actions button{border-radius:28px!important;min-height:54px!important;color:#F6ECE6!important;border:1.5px solid rgba(246,236,230,.4)!important}
 html[data-chisel-design="v3"] #arCoachHud .ctv2-actions #arCoachStop{color:#FF8A63!important;border-color:#FF6A3D!important}
+/* Scan: same photo, jaw overlay, title over image */
+html[data-chisel-design="v3"] [data-screen="analyze"]{position:relative!important;isolation:isolate;padding-top:200px!important}
+html[data-chisel-design="v3"] [data-screen="analyze"]::before{content:"";position:absolute;left:-16px;right:-16px;top:-20px;height:520px;z-index:-2;background:url(img/hero-ember.webp) 56% 0/cover no-repeat}
+html[data-chisel-design="v3"] [data-screen="analyze"]::after{content:"";position:absolute;left:-16px;right:-16px;top:-20px;height:520px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0A060F 0,rgba(10,6,15,0) 20%,rgba(10,6,15,.2) 55%,#0A060F 96%)}
