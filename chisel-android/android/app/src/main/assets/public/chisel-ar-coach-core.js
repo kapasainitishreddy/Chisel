@@ -198,10 +198,10 @@
     if(handLandmarker)return handLandmarker;
     if(handLandmarkerPromise)return handLandmarkerPromise;
     handLandmarkerPromise=(async()=>{
-      const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20';
+      const base='./vendor/mediapipe';
       const vision=await import(base+'/vision_bundle.mjs');
       const fileset=await vision.FilesetResolver.forVisionTasks(base+'/wasm');
-      const model='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+      const model='./vendor/mediapipe/models/hand_landmarker.task';
       const options={baseOptions:{modelAssetPath:model,delegate:'GPU'},runningMode:'VIDEO',numHands:1};
       try{handLandmarker=await vision.HandLandmarker.createFromOptions(fileset,options);}
       catch(error){handLandmarker=await vision.HandLandmarker.createFromOptions(fileset,{...options,baseOptions:{modelAssetPath:model,delegate:'CPU'}});}

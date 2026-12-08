@@ -11,15 +11,15 @@ function $(selector,scope){return (scope||document).querySelector(selector);}
 function clamp(v,a,b){return Math.max(a,Math.min(b,Number(v)||0));}
 function status(message){const node=$('#csaStatus');if(node)node.textContent=message;}
 async function loadVision(){
-  if(!visionPromise)visionPromise=import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20/+esm');
+  if(!visionPromise)visionPromise=import('./vendor/mediapipe/vision_bundle.mjs');
   return visionPromise;
 }
 async function getFaceLandmarker(){
   if(landmarkerPromise)return landmarkerPromise;
   landmarkerPromise=(async()=>{
     const vision=await loadVision();const {FaceLandmarker,FilesetResolver}=vision;
-    const files=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20/wasm');
-    const baseOptions={modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'GPU'};
+    const files=await FilesetResolver.forVisionTasks('./vendor/mediapipe/wasm');
+    const baseOptions={modelAssetPath:'./vendor/mediapipe/models/face_landmarker.task',delegate:'GPU'};
     try{return await FaceLandmarker.createFromOptions(files,{baseOptions,runningMode:'IMAGE',numFaces:2,outputFaceBlendshapes:false,outputFacialTransformationMatrixes:false});}
     catch{return FaceLandmarker.createFromOptions(files,{baseOptions:{...baseOptions,delegate:'CPU'},runningMode:'IMAGE',numFaces:2,outputFaceBlendshapes:false,outputFacialTransformationMatrixes:false});}
   })();

@@ -237,7 +237,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
   .ar-coach-hud[hidden]{display:none!important}
   .ar-hud-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
   .ar-hud-title{font-family:var(--display);font-size:23px;line-height:1.05}
-  .ar-hud-evidence{flex:0 0 auto;padding:5px 8px;border:1px solid rgba(201,168,106,.35);border-radius:999px;color:var(--gold-bright);font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+  .ar-hud-evidence{flex:0 0 auto;padding:6px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#f2ede4;font-size:12px;font-weight:600;letter-spacing:0}.ar-hud-evidence[data-state=ok]{border-color:#7CC79A;color:#7CC79A}.ar-hud-evidence[data-state=lost]{border-color:#f0a58f;color:#f0a58f}
   .ar-hud-cue{margin-top:7px;color:rgba(242,237,228,.82);font-size:12px;line-height:1.45}
   .ar-hud-status{display:flex;justify-content:space-between;gap:10px;margin-top:11px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory-dim)}
   .ar-hud-progress{height:3px;margin-top:7px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.12)}
@@ -577,7 +577,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
         <div class="eyebrow" style="margin-bottom:6px">Makeup studio</div>
         <h3 style="font-family:var(--display);font-size:24px;margin:0;font-weight:500">Try on, get suggestions, track your looks</h3>
         <p class="lede" style="font-size:13px;margin:4px 0 12px">Virtual makeup on your live face, shade suggestions from your undertone and face shape, and a coach that gives guidance, never a score.</p>
-        <p style="font-family:var(--display);font-style:italic;font-size:17px;color:var(--gold);margin:0 0 14px">Makeup is just a layer for confidence and charm. You're beautiful regardless, this is play, not a fix.</p>
+        <p style="font-family:var(--display);font-style:italic;font-size:17px;color:var(--gold);margin:0 0 14px">Try shades and looks on your live camera. Nothing is saved unless you tap save, and suggestions are for fun, not a score.</p>
         <div class="btn-row">
           <button class="btn solid" id="openMakeupTry">Makeup try-on</button>
           <button class="btn" id="openSuggest">My suggestions</button>
@@ -904,8 +904,8 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
   /* MediaPipe FaceLandmarker loader (468-point mesh + blendshapes).
      Dynamic import in try/catch so any CDN/parse error is captured, not silent. */
   (function(){
-    var BASE  = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20";
-    var MODEL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+    var BASE  = "./vendor/mediapipe";
+    var MODEL = "./vendor/mediapipe/models/face_landmarker.task";
     var _lm=null, _err=null, _p=null;
     async function load(){
       var m = await import(BASE + "/vision_bundle.mjs");
@@ -958,7 +958,7 @@ function resetCamModeFlags(){
   coachMode=false; _coachBuf=null; trainMode=false; _arState=null; _arForm=null; massageMode=false; _handLandmarker=null; _handModelStatus='off'; _handTracker={}; _handPoint=null; _arDemoUntil=0; _arPaused=false;
   styleMode=false; styleHair=0; styleBeard=0; styleGlass=0; styleMakeup=0;
   styleGender='men'; styleView='match'; _faceShape=null; _shapeBuf=[]; _shapeT=0;
-  _lockAt=0; _miss=0; _snapTO=null; manualSnap=false; _scan=0;
+  _lockAt=0; _miss=0;window._arTrack='ok'; _snapTO=null; manualSnap=false; _scan=0;
   const th=$('.tap-hint'); if(th) th.style.display='';
   const sg=$('#scanGuide'); if(sg) sg.style.display='none';
   const csg=$('#camSheet'); if(csg) csg.style.display='none';
@@ -1364,7 +1364,7 @@ function renderARCoachHud(now){
     }
   }
   $('#arCoachExercise').textContent=ex.name;
-  $('#arCoachEvidence').textContent=ex.tracking==='form'?'Camera checked':'Guided';
+  {const chip=$('#arCoachEvidence');const lost=window._arTrack==='lost'&&ex.tracking==='form';chip.textContent=ex.tracking!=='form'?'Guided':(lost?'Face lost':'Face tracked');chip.dataset.state=lost?'lost':(ex.tracking==='form'?'ok':'guided');}
   $('#arCoachCue').textContent=_arPaused?'Take a breath. Resume when you are ready.':showingDemo?'Watch the technique once, then follow the path.':resting ? 'Release gently, breathe, and prepare for the next rep.' : (locked ? ex.cue : ((_arForm&&_arForm.correction)||ex.safety));
   $('#arCoachRep').textContent=`${_arState.exerciseIndex+1} of ${_arState.exerciseIds.length}`;
   let status='Finding form';
@@ -1985,7 +1985,7 @@ function meshLoop(){
   $('#scanGuide').style.display = active ? 'flex' : 'none';
   if(manualSnap) $('#camMeta').textContent = 'Capturing… face '+(d?'LOCKED':'NOT FOUND');
   if(d){
-    _miss=0;
+    _miss=0;if(window._arTrack==='lost'){window._arTrack='ok';const chip=document.getElementById('arCoachEvidence');if(chip){chip.textContent='Face tracked';chip.dataset.state='ok';}}
     if(inAffirm) ctx.clearRect(0,0,cv.width,cv.height); else drawMesh(d);
     if(active){
       if(trainMode){ trainStep(d); }
@@ -1998,6 +1998,7 @@ function meshLoop(){
   } else {
     if(active){
       _miss++;
+      if(_miss>4){window._arTrack='lost';const chip=document.getElementById('arCoachEvidence');if(chip){chip.textContent='Face lost';chip.dataset.state='lost';}}
       if(trainMode&&_miss>4&&window.ChiselFaceStructure){const cue=window.ChiselFaceStructure.trackingLostCue(_lastNeckPose);setGuideMsg(cue.big,cue.sub);}
       else if(_miss>10){ _lockAt=0; setGuideMsg('', trainMode?'CENTER YOUR FACE, JAW TRAINING':'CENTER YOUR FACE IN THE OVAL'); }
     }
@@ -3210,8 +3211,8 @@ function initReminders(){
 /* ---------- Posture measurement (MediaPipe Pose, side-on craniovertebral angle) ---------- */
 let _pose=null, _poseP=null;
 async function loadPose(){
-  const BASE="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20";
-  const MODEL="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+  const BASE="./vendor/mediapipe";
+  const MODEL="./vendor/mediapipe/models/pose_landmarker_lite.task";
   const m=await import(BASE+"/vision_bundle.mjs");
   const fileset=await m.FilesetResolver.forVisionTasks(BASE+"/wasm");
   const opts=d=>({baseOptions:{modelAssetPath:MODEL,delegate:d}, runningMode:"VIDEO", numPoses:1});
@@ -3279,8 +3280,8 @@ function finalizePosture(){
 /* ---------- Best-photo picker (on-device, IMAGE-mode landmarker) ---------- */
 let _imgKit=null, _imgKitP=null, pickerImageURLs=[], pickerRunId=0, pickerReturnFocus=null;
 async function loadImageKit(){
-  const BASE="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20";
-  const MODEL="https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+  const BASE="./vendor/mediapipe";
+  const MODEL="./vendor/mediapipe/models/face_landmarker.task";
   const m=await import(BASE+"/vision_bundle.mjs");
   const fileset=await m.FilesetResolver.forVisionTasks(BASE+"/wasm");
   _imgKit=await m.FaceLandmarker.createFromOptions(fileset,{baseOptions:{modelAssetPath:MODEL,delegate:"CPU"}, runningMode:"IMAGE", numFaces:1});
@@ -3374,7 +3375,7 @@ const MK_BROW_SHAPE={
   triangle:'a defined arch draws attention upward, balancing a wider jaw.',
   oval:'follow your natural arch, most shapes suit you.'
 };
-const MK_COMPASSION='<p style="font-family:var(--display);font-style:italic;font-size:18px;color:var(--gold);margin:0 0 14px">Makeup is a layer for confidence and charm, you\'re beautiful with or without it. This is play, not a fix. [Neff 2003]</p>';
+const MK_COMPASSION='<p style="font-family:var(--display);font-style:italic;font-size:18px;color:var(--gold);margin:0 0 14px">Try shades on your live camera. Suggestions are for fun, not a score.</p>';
 function openSuggest(){
   const body=$('#suggestBody'), s=lastScan();
   if(!s || !s.undertone){ body.innerHTML=MK_COMPASSION+'<p class="lede">Run an Analyze scan first so I can read your undertone and face shape, then every suggestion is tailored to you, with the reasoning shown.</p>'; $('#suggestModal').classList.add('on'); return; }

@@ -1,0 +1,1 @@
+@mediapipe/tasks-vision 0.10.20 (Apache-2.0) and the MediaPipe float16 face, hand and pose (lite) landmarker models from storage.googleapis.com/mediapipe-models (Apache-2.0, Google). Vendored so camera tracking runs without a network.

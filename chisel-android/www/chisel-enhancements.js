@@ -260,17 +260,17 @@
   }
 
   async function loadVision() {
-    return import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20/+esm');
+    return import('./vendor/mediapipe/vision_bundle.mjs');
   }
 
   async function getFaceLandmarker() {
     if (!faceLandmarkerPromise) {
       faceLandmarkerPromise = (async () => {
         const vision = await loadVision();
-        const fileset = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20/wasm');
+        const fileset = await vision.FilesetResolver.forVisionTasks('./vendor/mediapipe/wasm');
         const options = {
           baseOptions: {
-            modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+            modelAssetPath: './vendor/mediapipe/models/face_landmarker.task',
             delegate: 'GPU'
           },
           runningMode: 'IMAGE',
@@ -291,10 +291,10 @@
     if (!poseLandmarkerPromise) {
       poseLandmarkerPromise = (async () => {
         const vision = await loadVision();
-        const fileset = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20/wasm');
+        const fileset = await vision.FilesetResolver.forVisionTasks('./vendor/mediapipe/wasm');
         const options = {
           baseOptions: {
-            modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
+            modelAssetPath: './vendor/mediapipe/models/pose_landmarker_lite.task',
             delegate: 'GPU'
           },
           runningMode: 'IMAGE',

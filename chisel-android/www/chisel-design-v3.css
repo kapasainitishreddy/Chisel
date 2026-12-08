@@ -91,3 +91,6 @@ html[data-chisel-design="v3"] .cps-home-hero .cps-add-photo{align-self:flex-star
 html[data-chisel-design="v3"] :is(blockquote,.quote,[class*=quote],[class*=disclaimer]){font-style:normal!important}
 html[data-chisel-design="v3"] p[style*="italic"],html[data-chisel-design="v3"] [style*="italic"]{font-style:normal!important;color:#5f564b!important}
 html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{background:#fbf8f3!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{display:flex!important;width:100%!important;top:0!important;margin:0 0 10px!important;border-radius:0!important;border:0!important;border-bottom:1px solid #ded6ca!important;background:#fbf8f3!important;padding:0 12px!important;justify-content:flex-start}
+html[data-chisel-design="v3"] #arCoachModal .v3-move{scroll-margin-top:64px}
+html[data-chisel-design="v3"] #arCoachModal .ar-hud-evidence{background:rgba(0,0,0,.35)!important}

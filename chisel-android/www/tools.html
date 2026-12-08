@@ -76,8 +76,8 @@ const $=s=>document.querySelector(s);
 const statusEl=$('#status');
 let kit=null;
 async function loadKit(){
-  const BASE="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20";
-  const MODEL="https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+  const BASE="./vendor/mediapipe";
+  const MODEL="./vendor/mediapipe/models/face_landmarker.task";
   const m=await import(BASE+"/vision_bundle.mjs");
   const fileset=await m.FilesetResolver.forVisionTasks(BASE+"/wasm");
   kit=await m.FaceLandmarker.createFromOptions(fileset,{baseOptions:{modelAssetPath:MODEL,delegate:"CPU"},runningMode:"IMAGE",numFaces:1});
