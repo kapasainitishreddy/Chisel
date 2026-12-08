@@ -196,7 +196,7 @@ html[data-chisel-design="v3"] #cxpHomeHub .cxp-actions button.cxp-action,html[da
 
 /* v5 polish: palette-independent. Principles adapted from unslop (CC BY 4.0, Damir Sokolovsky) and Emil Kowalski skills (MIT). No code copied. */
 html[data-chisel-design="v3"]{--k-ease:cubic-bezier(.23,1,.32,1);--k-fast:140ms;--k-med:220ms}
-html[data-chisel-design="v3"] :is(.eyebrow,.cxp-title,h3#cxpHomeHubTitle,#arCoachModal .cps-feature-kicker){text-transform:none!important;letter-spacing:.01em!important;font-size:13px!important;font-weight:600!important}
+html[data-chisel-design="v3"] :is(.eyebrow,.v3-hero-kicker,.v3-guide-body dt,.cxp-title,h3#cxpHomeHubTitle,#arCoachModal .cps-feature-kicker){text-transform:none!important;letter-spacing:.01em!important;font-size:13px!important;font-weight:600!important}
 html[data-chisel-design="v3"] body{font-variant-numeric:tabular-nums}
 html[data-chisel-design="v3"] :is(.btn,.cps-primary,.cs-tool-row,button){transition:transform var(--k-fast) var(--k-ease),background-color var(--k-fast) var(--k-ease),border-color var(--k-fast) var(--k-ease),opacity var(--k-fast) var(--k-ease)}
 @media (hover:hover){html[data-chisel-design="v3"] .cs-tool-row:hover{background:color-mix(in srgb,var(--k-ink,currentColor) 4%,transparent)}}
@@ -208,3 +208,4 @@ html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row:nth-child(2){animati
 html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row:nth-child(3){animation-delay:60ms}
 html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row:nth-child(4){animation-delay:90ms}
 @media (prefers-reduced-motion:reduce){html[data-chisel-design="v3"] *{animation:none!important;transition:none!important}}
+html[data-chisel-design="v3"] .cps-home-hero .v3-hero-kicker{text-transform:none!important;letter-spacing:.01em!important;font-size:13px!important}
