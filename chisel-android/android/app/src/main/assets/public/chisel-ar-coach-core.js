@@ -75,6 +75,22 @@
     'massage-screen':{id:'massage-screen',title:'Screen-Time Face Reset',duration:'4 min',category:'massage',goal:'tension',difficulty:'Gentle',exerciseIds:['brow-sweep','orbital-sweep','brow-to-temple','jaw-release','posture-reset']},
     quick:{id:'quick',title:'Quick Face Reset',duration:'3 min',category:'quick',goal:'relax',difficulty:'Gentle',exerciseIds:['jaw-release','cheek-relaxation','posture-reset']}
   });
+
+  /*
+   * Neck mobility: camera verifies approximate head turn / tilt from face landmarks.
+   * Small, slow, pain-free range only. Never pushes past the comfortable range.
+   */
+  const NECK_SAFETY='Move slowly inside a comfortable range. Stop for pain, dizziness, tingling, numbness or weakness. Skip neck movements and ask a clinician first if you have a neck or spine condition, recent injury, or vertebral artery or balance problems.';
+  const NECK_EXERCISES = [
+    { id:'neck-turn-left', name:'Slow neck turn, left', kind:'neck', tracking:FORM_TRACKING.FORM, reps:3, hold:4, evidence:'Moderate', difficulty:'Gentle', goalTags:['neck','posture'], faceRegion:'neck', animation:'neck-turn-left', pose:{yaw:[-34,-14],roll:[-9,9],pitchAbs:20}, cue:'Keep your shoulders still and turn your head slowly to your left, as if looking over your shoulder.', safety:NECK_SAFETY },
+    { id:'neck-turn-right', name:'Slow neck turn, right', kind:'neck', tracking:FORM_TRACKING.FORM, reps:3, hold:4, evidence:'Moderate', difficulty:'Gentle', goalTags:['neck','posture'], faceRegion:'neck', animation:'neck-turn-right', pose:{yaw:[14,34],roll:[-9,9],pitchAbs:20}, cue:'Keep your shoulders still and turn your head slowly to your right.', safety:NECK_SAFETY },
+    { id:'neck-tilt-left', name:'Side neck stretch, left', kind:'neck', tracking:FORM_TRACKING.FORM, reps:3, hold:6, evidence:'Moderate', difficulty:'Gentle', goalTags:['neck','relax'], faceRegion:'neck', animation:'neck-tilt-left', pose:{yaw:[-12,12],roll:[-30,-10],pitchAbs:20}, cue:'Lower your left ear toward your left shoulder. Keep the right shoulder down and the face forward.', safety:NECK_SAFETY },
+    { id:'neck-tilt-right', name:'Side neck stretch, right', kind:'neck', tracking:FORM_TRACKING.FORM, reps:3, hold:6, evidence:'Moderate', difficulty:'Gentle', goalTags:['neck','relax'], faceRegion:'neck', animation:'neck-tilt-right', pose:{yaw:[-12,12],roll:[10,30],pitchAbs:20}, cue:'Lower your right ear toward your right shoulder. Keep the left shoulder down and the face forward.', safety:NECK_SAFETY }
+  ];
+  EXERCISES.push(...NECK_EXERCISES);
+  Object.assign(SESSIONS, {
+    'neck-mobility':{id:'neck-mobility',title:'Neck mobility',duration:'5 min',category:'jaw-neck',goal:'neck',difficulty:'Gentle',exerciseIds:['neutral-head','neck-turn-left','neck-turn-right','neck-tilt-left','neck-tilt-right','chin-tuck']}
+  });
   Object.values(SESSIONS).forEach(session=>{
     if(!session.category)session.category=session.id==='yoga'?'yoga':session.id==='release'?'relax':session.id==='full'?'full':'jaw-neck';
     if(!session.goal)session.goal=session.category==='yoga'?'all':session.category==='jaw-neck'?'posture':'relax';
@@ -198,7 +214,9 @@
   const validSignals=s=>!!s&&s.valid===true&&s.frontal===true&&['eyeTilt','centered','cornerLift','cornerAsymmetry','mouthOpen'].every(k=>typeof s[k]==='number'&&Number.isFinite(s[k]));
   const distance=(a,b)=>Math.hypot((a.x||0)-(b.x||0),(a.y||0)-(b.y||0));
   const exerciseById=id=>EXERCISES.find(item=>item.id===id)||null;
-  function signalsFromLandmarks(points,dimensions){
+  function faceStructure(){return (typeof module==='object'&&module.exports)?require('./chisel-face-structure.js'):(typeof globalThis!=='undefined'?globalThis.ChiselFaceStructure:null);}
+  function signalsFromLandmarks(points,dimensions,options){
+    const rawPoints=points;
     const required=[1,10,13,14,33,61,152,234,263,291,454];
     if(!Array.isArray(points)||!required.every(index=>points[index]&&['x','y'].every(k=>Number.isFinite(points[index][k])&&points[index][k]>=0&&points[index][k]<=1)))return{valid:false,frontal:false};
     // Landmarks normalize x by image width and y by image height. Put both
@@ -212,7 +230,7 @@
     const mouthWidth=distance(leftCorner,rightCorner)||.0001,faceWidth=distance(leftFace,rightFace)||.0001,mouthCenterY=(mouthTop.y+mouthBottom.y)/2;
     if(faceWidth<.01||mouthWidth<.005||distance(leftEye,rightEye)<.005||distance(points[10],points[152])<.01)return{valid:false,frontal:false};
     const leftLift=(mouthCenterY-leftCorner.y)/mouthWidth,rightLift=(mouthCenterY-rightCorner.y)/mouthWidth;
-    return{valid:true,frontal:true,eyeTilt:Math.abs(leftEye.y-rightEye.y)/(distance(leftEye,rightEye)||.0001),centered:Math.abs(points[1].x-((leftFace.x+rightFace.x)/2))/faceWidth,cornerLift:(leftLift+rightLift)/2,cornerAsymmetry:Math.abs(leftLift-rightLift),mouthOpen:distance(mouthTop,mouthBottom)/mouthWidth,faceWidth,faceHeight:distance(points[10],points[152])};
+    return{valid:true,frontal:true,eyeTilt:Math.abs(leftEye.y-rightEye.y)/(distance(leftEye,rightEye)||.0001),centered:Math.abs(points[1].x-((leftFace.x+rightFace.x)/2))/faceWidth,cornerLift:(leftLift+rightLift)/2,cornerAsymmetry:Math.abs(leftLift-rightLift),mouthOpen:distance(mouthTop,mouthBottom)/mouthWidth,faceWidth,faceHeight:distance(points[10],points[152]),pose:(()=>{const fs=faceStructure();return fs?fs.headPose(rawPoints,{aspect:dimensions&&dimensions.width>0?dimensions.height/dimensions.width:1,mirrored:!options||options.mirrored!==false}):null;})()};
   }
   function scoreForm(exercise,signals){
     if(!exercise||!validSignals(signals))return 0;
@@ -231,6 +249,11 @@
     return Math.round(clamp(score,0,100));
   }
   function evaluateForm(exercise,signals){
+    if(exercise&&exercise.kind==='neck'){
+      const fs=faceStructure();
+      if(!fs||!signals||signals.valid!==true||!signals.pose)return{accepted:false,correction:'Center your face in the guide',tone:'find',score:0,released:false,tracking:exercise.tracking};
+      return fs.evaluateNeck(exercise,signals.pose);
+    }
     const score=scoreForm(exercise,signals);
     const aligned=validSignals(signals)&&signals.eyeTilt<=.055&&signals.centered<=.08;
     const released=!!exercise&&aligned&&signals.mouthOpen<.16&&(
@@ -294,7 +317,7 @@
     if(clean)next.cleanReps=(next.cleanReps||0)+1;
     if(exercise.tracking===FORM_TRACKING.GUIDED||exercise.tracking===FORM_TRACKING.HAND||form.fallback===true)next.guidedReps=(next.guidedReps||0)+1;
     resetHold();next.rep+=1;next.correction='';
-    next.needsRelease=exercise.kind==='smile'||exercise.kind==='release';
+    next.needsRelease=exercise.kind==='smile'||exercise.kind==='release'||exercise.kind==='neck';
     if(next.rep>=exercise.reps){next.exerciseIndex+=1;next.rep=0;next.needsRelease=false;if(next.exerciseIndex>=next.exerciseIds.length){next.completed=true;next.event='complete';next.restUntil=0;return finish(next,form);}next.event='exercise';}
     else next.event='rep';
     next.restUntil=now+1300;return finish(next,form);
@@ -306,7 +329,7 @@
     return finish(next,{accepted:false,score:null,correction:next.correction,tracking:'guided'});
   }
   const sessionRequiresHand=id=>!!(SESSIONS[id]&&SESSIONS[id].exerciseIds.some(key=>{const item=exerciseById(key);return item&&item.tracking===FORM_TRACKING.HAND;}));
-  return{SAFETY_COPY,FORM_TRACKING,EXERCISES,SESSIONS,ROUTINES,MASSAGE_REGIONS,exerciseById,signalsFromLandmarks,scoreForm,evaluateForm,createState,currentExercise,advanceState,skipExercise,handPathForExercise,evaluateHandMovement,loadHandLandmarker,sessionRequiresHand};
+  return{SAFETY_COPY,NECK_SAFETY,FORM_TRACKING,EXERCISES,SESSIONS,ROUTINES,MASSAGE_REGIONS,exerciseById,signalsFromLandmarks,scoreForm,evaluateForm,createState,currentExercise,advanceState,skipExercise,handPathForExercise,evaluateHandMovement,loadHandLandmarker,sessionRequiresHand};
 });
 
 if(typeof window!=='undefined'&&typeof document!=='undefined'){
@@ -335,6 +358,7 @@ if(typeof window!=='undefined'&&typeof document!=='undefined'){
       }},
       {id:'trainer',deps:[],run:async()=>{
       addCss('chisel-trainer-v2.css');
+      await addScript('chisel-face-structure.js');
       await addScript('chisel-trainer-demos.js');
       await addScript('chisel-trainer-v2.js');if(window.ChiselTrainerV2)window.ChiselTrainerV2.install();
       }},

@@ -1382,9 +1382,9 @@ function trainStep(d){
   const now=performance.now(), before=_arState;
   if(_arPaused){renderARCoachHud(now);return;}
   if(_arDemoUntil>now){renderARCoachHud(now);setGuideMsg('','WATCH THE TECHNIQUE');return;}
-  const signals=AR_COACH.signalsFromLandmarks(d.pts);
-  const pose=quickPose(d); signals.frontal=pose.frontal;
   const ex=AR_COACH.currentExercise(before);
+  const signals=AR_COACH.signalsFromLandmarks(d.pts,(cam&&cam.videoWidth>0)?{width:cam.videoWidth,height:cam.videoHeight}:undefined,{mirrored:facing==='user'});
+  const pose=(ex&&ex.kind==='neck')?{frontal:true,msg:''}:quickPose(d); signals.frontal=pose.frontal;
   const hands=massageMode?readHands():null;
   if(ex&&ex.tracking==='hand-guided'){
     if(_handModelStatus==='ready'&&hands){
@@ -2071,6 +2071,7 @@ function drawARCoachGuide(d,R){
   line([10,9,168,1,2,152],2);
   line([234,50,101,205,61],3);
   line([454,280,330,425,291],3);
+  if(window.ChiselFaceStructure){try{window.ChiselFaceStructure.drawStructure(ctx,pts,w,h,{exercise:_arState&&AR_COACH.currentExercise(_arState),time:performance.now(),scale:R.s,locked,reducedMotion:window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches});}catch(e){}}
   ctx.fillStyle=color;
   [61,291,50,280].forEach(i=>{const p=P(i);ctx.beginPath();ctx.arc(p.x,p.y,5/R.s,0,Math.PI*2);ctx.fill();});
   const exercise=_arState&&AR_COACH.currentExercise(_arState);

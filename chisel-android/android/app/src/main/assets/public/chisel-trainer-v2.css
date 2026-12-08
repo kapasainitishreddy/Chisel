@@ -100,3 +100,13 @@ html[data-chisel-theme] #arCoachModal .ar-session-grid{max-height:min(38dvh,320p
 #arCoachHud .ctv2-complete-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 #arCoachHud .ctv2-complete-actions button{margin-top:0}
 @media (max-width:420px){#arCoachModal .ctv2-today{align-items:flex-start;padding:11px}.ctv2-today button{margin-top:2px}}
+
+/* Face structure layer */
+.ct-demo-svg .fs-region{fill:rgba(124,199,154,.34);stroke:rgba(178,212,192,.95);stroke-width:1.2}
+.ct-demo-svg .fs-region .fs-stroke,.fs-demo .fs-stroke{fill:none;stroke:rgba(178,212,192,.95);stroke-width:5;stroke-linecap:round;stroke-opacity:.8}
+.ct-demo-svg .fs-region .fs-soft{stroke-width:2;stroke-opacity:.5}
+.ct-demo-svg .fs-dot,.fs-demo .fs-dot{fill:#e2c58a}
+.ct-demo-svg .fs-neck-fill{fill:rgba(226,197,138,.06);stroke:rgba(226,197,138,.4);stroke-width:1}
+.ct-demo-svg .fs-neck-line{fill:none;stroke:rgba(226,197,138,.5);stroke-width:1.2;stroke-dasharray:3 4;stroke-linecap:round}
+.fs-travel{fill:#e1d5bb}
+@media(prefers-reduced-motion:reduce){.ct-demo-svg animate,.ct-demo-svg animateTransform{display:none}}
