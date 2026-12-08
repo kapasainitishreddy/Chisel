@@ -44,3 +44,21 @@ html[data-chisel-design="v3"] #arCoachHud .ctv2-actions #arCoachStop{color:#FF8A
 html[data-chisel-design="v3"] [data-screen="analyze"]{position:relative!important;isolation:isolate;padding-top:200px!important}
 html[data-chisel-design="v3"] [data-screen="analyze"]::before{content:"";position:absolute;left:-16px;right:-16px;top:-190px;height:630px;z-index:-2;background:url(img/hero-ember.webp) 56% 0/cover no-repeat}
 html[data-chisel-design="v3"] [data-screen="analyze"]::after{content:"";position:absolute;left:-16px;right:-16px;top:-190px;height:630px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0A060F 0,rgba(10,6,15,0) 20%,rgba(10,6,15,.2) 55%,#0A060F 96%)}
+/* v5.4 movie look: grade, rim light, grain, letterbox, push-in */
+@keyframes cpsPush{from{transform:scale(1)}to{transform:scale(1.08)}}
+html[data-chisel-design="v3"] [data-screen="home"]::before,html[data-chisel-design="v3"] [data-screen="analyze"]::before{filter:contrast(1.12) saturate(.85) sepia(.12) brightness(.95);transform-origin:56% 30%;animation:cpsPush 22s ease-out forwards}
+@media (prefers-reduced-motion:reduce){html[data-chisel-design="v3"] [data-screen="home"]::before,html[data-chisel-design="v3"] [data-screen="analyze"]::before{animation:none}}
+/* warm rim light from the right + teal-ish shadow lift */
+html[data-chisel-design="v3"] [data-screen="home"]::after,html[data-chisel-design="v3"] [data-screen="analyze"]::after{background-image:radial-gradient(60% 45% at 92% 38%,rgba(255,106,61,.28),rgba(255,106,61,0) 70%),linear-gradient(180deg,#0A060F 0,rgba(10,6,15,0) 20%,rgba(10,6,15,.2) 55%,#0A060F 96%)!important}
+/* letterbox bars on the hero photo */
+html[data-chisel-design="v3"] #cpsHomeHero::before{content:"";position:absolute;left:-16px;right:-16px;top:-250px;height:0;pointer-events:none}
+html[data-chisel-design="v3"] body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+html[data-chisel-design="v3"] [data-screen="home"]>*:first-child{position:relative}
+/* vignette on every screen */
+html[data-chisel-design="v3"] body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
+/* other screens: letterboxed photo band (2.39:1) */
+html[data-chisel-design="v3"] :is([data-screen="affirm"],[data-screen="meditate"],[data-screen="groom"],[data-screen="connect"]){position:relative!important;isolation:isolate;padding-top:210px!important}
+html[data-chisel-design="v3"] :is([data-screen="affirm"],[data-screen="meditate"],[data-screen="groom"],[data-screen="connect"])::before{content:"";position:absolute;left:0;right:0;top:56px;height:163px;z-index:-1;background:linear-gradient(180deg,#0A060F,rgba(10,6,15,0) 25%,rgba(10,6,15,0) 70%,#0A060F),url(img/hero-ember.webp) 50% 22%/cover no-repeat;filter:contrast(1.12) saturate(.85) sepia(.12);border-top:1px solid #3A2646;border-bottom:1px solid #3A2646}
+@keyframes cpsPush{from{transform:scale(1)}to{transform:scale(1.04)}}
+html[data-chisel-design="v3"] :is([data-screen="home"],[data-screen="analyze"])::before{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 96%);mask-image:linear-gradient(180deg,#000 0,#000 78%,transparent 96%)}
+html[data-chisel-design="v3"] :is([data-screen="affirm"],[data-screen="meditate"],[data-screen="groom"],[data-screen="connect"])::before{background-position:0 0,50% 58%!important;background-size:auto,cover!important}
