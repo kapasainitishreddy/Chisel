@@ -77,7 +77,7 @@ function renderResults(metrics){
   $('#csaRegions').innerHTML=Object.entries(metrics.regions||{}).map(([key,result])=>regionCard(key,result)).join('');
   const see=$('#csaSee');see.innerHTML=summary.attention.map(item=>`<li><strong>${item.label}</strong>: ${item.band.label.toLowerCase()} · ${item.value}/100</li>`).join('');
   const doList=$('#csaDo');
-  if(plan){const actions=[...(plan.am||[]).slice(0,2),...(plan.pm||[]).slice(0,2)];doList.innerHTML=actions.map(item=>`<li><strong>${item.title}</strong> — ${item.detail}</li>`).join('');}
+  if(plan){const actions=[...(plan.am||[]).slice(0,2),...(plan.pm||[]).slice(0,2)];doList.innerHTML=actions.map(item=>`<li><strong>${item.title}</strong>, ${item.detail}</li>`).join('');}
   else doList.innerHTML='<li>Keep the routine simple and consistent. Introduce changes one at a time so later comparisons remain interpretable.</li>';
   const compare=$('#csaCompare');compare.textContent=summary.compareRule;
   const headline=$('#csaCondition');headline.textContent=summary.headline;$('#csaConfidence').textContent=`${summary.confidence}/100`;
@@ -139,7 +139,7 @@ function buildShell(panel){
       <section class="csa-section"><div class="csa-section-head"><h5>Appearance signals</h5><span>0–100 within-photo signals</span></div><div class="csa-metrics" id="csaMetrics"></div></section>
       <section class="csa-section"><div class="csa-section-head"><h5>Regional read</h5><span>Strongest visible signals</span></div><div class="csa-regions" id="csaRegions"></div></section>
       <section class="csa-section csa-guidance"><article class="csa-guide"><h5>What I see</h5><ul id="csaSee"></ul></article><article class="csa-guide"><h5>What to do</h5><ul id="csaDo"></ul></article><article class="csa-guide"><h5>Compare next</h5><p id="csaCompare"></p></article></section>
-      <p class="csa-disclaimer" id="csaDisclaimer">Cosmetic appearance guidance only — this is not a diagnosis.</p>
+      <p class="csa-disclaimer" id="csaDisclaimer">Cosmetic appearance guidance only, this is not a diagnosis.</p>
     </div>`;
   const head=$('.chl-panel-head',panel);if(head)head.insertAdjacentElement('afterend',shell);else panel.prepend(shell);
   const file=$('#csaFile'),button=$('#csaAnalyze');file.addEventListener('change',()=>selectFile(file.files&&file.files[0]));button.addEventListener('click',analyzeSelected);

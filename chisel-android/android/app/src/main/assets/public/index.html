@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta http-equiv="Content-Security-Policy" content="default-src * 'unsafe-inline' 'unsafe-eval' data: gap: content:; media-src * blob: filesystem:; img-src * data: blob: content:;" />
-<title>Chisel — Sculpt your best self</title>
+<title>Chisel, Sculpt your best self</title>
 <script src="chisel-private-archive.js" data-chisel-runtime="chisel-private-archive.js" data-loaded="1"></script>
 <script>
 try{if(!window.ChiselPrivateArchive?.recover)throw Error('Archive recovery tools could not start. Chisel has paused local tools to protect your records.');window.CHISEL_ARCHIVE_RECOVERY=window.ChiselPrivateArchive.recover(localStorage);}
@@ -378,7 +378,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
         <div>
           <div class="card gold" style="padding:24px">
             <div class="eyebrow" style="margin-bottom:8px">Daily Affirmation</div>
-            <div id="homeAffirm" style="font-family:var(--display);font-style:italic;font-size:24px;line-height:1.35">—</div>
+            <div id="homeAffirm" style="font-family:var(--display);font-style:italic;font-size:24px;line-height:1.35">-</div>
             <div class="btn-row" style="margin-top:18px">
               <button class="btn" id="newAffirm">Next</button>
               <button class="btn ghost" id="speakAffirm">Speak</button>
@@ -394,7 +394,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
           </div>
           <div class="card" style="padding:24px;margin-top:14px">
             <div class="eyebrow" style="margin-bottom:8px">Latest face scan</div>
-            <div style="display:flex;align-items:baseline;gap:10px"><b id="scoreNum" style="font-family:var(--display);font-size:48px;color:var(--gold)">—</b><small style="color:var(--ivory-dim);font-size:11px;letter-spacing:.2em;text-transform:uppercase">Tracking signal</small></div>
+            <div style="display:flex;align-items:baseline;gap:10px"><b id="scoreNum" style="font-family:var(--display);font-size:48px;color:var(--gold)">-</b><small style="color:var(--ivory-dim);font-size:11px;letter-spacing:.2em;text-transform:uppercase">Tracking signal</small></div>
           </div>
         </div>
       </div>
@@ -473,7 +473,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
     <!-- ANALYZE -->
     <section class="screen analyze-screen" data-screen="analyze">
       <div class="eyebrow">Facial Analysis</div>
-      <h2 class="section">See your structure. <span class="gold">Start with the jaw.</span></h2>
+      <h2 class="section">Scan your face, then pick a routine</h2>
       <p class="lede" style="margin-bottom:14px">A private, on-device face mesh maps your jawline, cheekbones and symmetry first, then adds skin, hair and teeth guidance.</p>
       <div class="card analyze-start">
         <div style="font-size:38px;color:var(--gold)">◉</div>
@@ -563,7 +563,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
     <!-- GROOM -->
     <section class="screen" data-screen="groom">
       <div class="eyebrow">Science of Grooming</div>
-      <h2 class="section">Routines that actually <span class="gold">move the needle.</span></h2>
+      <h2 class="section">Short routines for jaw, cheeks and neck</h2>
       <p class="lede" style="margin-bottom:18px">Tap a region. Each card opens an anatomy overview, the science behind it, the routine, and the products that work.</p>
       <div class="card gold" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px">
         <div>
@@ -576,8 +576,8 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
       <div class="card gold" style="margin-bottom:18px">
         <div class="eyebrow" style="margin-bottom:6px">Makeup studio</div>
         <h3 style="font-family:var(--display);font-size:24px;margin:0;font-weight:500">Try on, get suggestions, track your looks</h3>
-        <p class="lede" style="font-size:13px;margin:4px 0 12px">Virtual makeup on your live face, shade suggestions from your undertone and face shape, and a coach that gives guidance — never a score.</p>
-        <p style="font-family:var(--display);font-style:italic;font-size:17px;color:var(--gold);margin:0 0 14px">Makeup is just a layer for confidence and charm. You're beautiful regardless — this is play, not a fix.</p>
+        <p class="lede" style="font-size:13px;margin:4px 0 12px">Virtual makeup on your live face, shade suggestions from your undertone and face shape, and a coach that gives guidance, never a score.</p>
+        <p style="font-family:var(--display);font-style:italic;font-size:17px;color:var(--gold);margin:0 0 14px">Makeup is just a layer for confidence and charm. You're beautiful regardless, this is play, not a fix.</p>
         <div class="btn-row">
           <button class="btn solid" id="openMakeupTry">Makeup try-on</button>
           <button class="btn" id="openSuggest">My suggestions</button>
@@ -613,12 +613,12 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
 
       <div class="card" style="margin-bottom:14px">
         <div class="diag">
-          <div class="k">Capacitor native shell</div><div class="v" id="dCap">—</div>
-          <div class="k">Platform</div><div class="v" id="dPlat">—</div>
-          <div class="k">Secure context (HTTPS/local)</div><div class="v" id="dSecure">—</div>
-          <div class="k">getUserMedia supported</div><div class="v" id="dMedia">—</div>
-          <div class="k">Camera permission</div><div class="v" id="dPerm">—</div>
-          <div class="k">Front camera found</div><div class="v" id="dCam">—</div>
+          <div class="k">Capacitor native shell</div><div class="v" id="dCap">-</div>
+          <div class="k">Platform</div><div class="v" id="dPlat">-</div>
+          <div class="k">Secure context (HTTPS/local)</div><div class="v" id="dSecure">-</div>
+          <div class="k">getUserMedia supported</div><div class="v" id="dMedia">-</div>
+          <div class="k">Camera permission</div><div class="v" id="dPerm">-</div>
+          <div class="k">Front camera found</div><div class="v" id="dCam">-</div>
         </div>
         <div class="btn-row" style="margin-top:14px">
           <button class="btn" id="testCam">Test Camera</button>
@@ -698,7 +698,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
   <div class="affirm-overlay" id="affirmOverlay" style="display:none">
     <div class="card">
       <div class="cat" id="affCat">Confidence</div>
-      <div class="txt" id="affTxt">—</div>
+      <div class="txt" id="affTxt">-</div>
       <div class="pager" id="affPager"></div>
       <div class="say">🎙️ Say it out loud</div>
     </div>
@@ -755,14 +755,14 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
   <div class="panel">
     <div class="x" id="modalX">✕</div>
     <div class="eyebrow" id="mNum">01</div>
-    <h3 id="mName">—</h3>
-    <p id="mAnat" class="lede">—</p>
+    <h3 id="mName">-</h3>
+    <p id="mAnat" class="lede">-</p>
     <h4>Science</h4>
-    <p id="mSci">—</p>
+    <p id="mSci">-</p>
     <h4>Routine</h4>
     <ol id="mRoutine"></ol>
     <h4>Products</h4>
-    <p id="mProd">—</p>
+    <p id="mProd">-</p>
     <div class="btn-row" style="margin-top:18px">
       <button class="btn" id="addPlan">Add to today's plan</button>
       <button class="btn solid" id="measurePosture" style="display:none">Measure my posture</button>
@@ -777,7 +777,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
     <div class="x" id="scoreX">✕</div>
     <div class="eyebrow">Method</div>
     <h3>How the score is calculated</h3>
-    <p class="lede">Chisel is a <b>measurement tool, not a beauty rank</b>. Every number is computed on your device from a 468-point face mesh (Google MediaPipe) and pixel colour science — nothing is sent to a server, and no result says you're "attractive" or not.</p>
+    <p class="lede">Chisel is a <b>measurement tool, not a beauty rank</b>. Every number is computed on your device from a 468-point face mesh (Google MediaPipe) and pixel colour science, nothing is sent to a server, and no result says you're "attractive" or not.</p>
     <div id="scoreBody"></div>
   </div>
 </div>
@@ -799,7 +799,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
     <div class="x" id="idX">✕</div>
     <div class="eyebrow">You</div>
     <h3>Who is Chisel for?</h3>
-    <p class="lede">This tailors your affirmations, the way your scan is framed, grooming advice and the try-on. Your measurements stay the same honest geometry either way. Stored only on your device — change it anytime.</p>
+    <p class="lede">This tailors your affirmations, the way your scan is framed, grooming advice and the try-on. Your measurements stay the same honest geometry either way. Stored only on your device, change it anytime.</p>
     <div id="idChips" style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px">
       <button class="chip" data-gender="male">Male</button>
       <button class="chip" data-gender="female">Female</button>
@@ -859,8 +859,8 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
   <div class="panel">
     <div class="x" id="futureX">✕</div>
     <div class="eyebrow">Preview</div>
-    <h3>Future you — controllables applied</h3>
-    <p class="lede">An illustrative preview of clearer, brighter skin and less puffiness — the things your routine can actually change. Structure is untouched. Not a promise, a direction.</p>
+    <h3>Future you, controllables applied</h3>
+    <p class="lede">An illustrative preview of clearer, brighter skin and less puffiness, the things your routine can actually change. Structure is untouched. Not a promise, a direction.</p>
     <div id="futureBody" style="margin-top:16px"></div>
   </div>
 </div>
@@ -871,7 +871,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
     <div class="x" id="exportX">✕</div>
     <div class="eyebrow">Take this with you</div>
     <h3>Barber &amp; derm sheet</h3>
-    <p class="lede">A one-page summary of your face shape, recommended cuts and skin findings — show it to your barber or dermatologist.</p>
+    <p class="lede">A one-page summary of your face shape, recommended cuts and skin findings, show it to your barber or dermatologist.</p>
     <div id="exportBody" style="margin-top:16px"></div>
     <div class="btn-row" style="margin-top:16px"><button class="btn solid" id="exportShare">Save / share</button></div>
   </div>
@@ -891,7 +891,7 @@ catch(error){if(window.ChiselPrivateArchive?.showRecoveryBlock)window.ChiselPriv
     <div class="x" id="paywallX">✕</div>
     <div class="eyebrow">Go Premium</div>
     <h3>Photoreal, unlocked.</h3>
-    <p class="lede">The whole on-device app — scans, try-on, routine, tracking, reminders, exports — stays free. Premium unlocks more photoreal cloud renders after your daily free allowance.</p>
+    <p class="lede">The whole on-device app, scans, try-on, routine, tracking, reminders, exports, stays free. Premium unlocks more photoreal cloud renders after your daily free allowance.</p>
     <div id="paywallOfferings" style="margin:18px 0;display:flex;flex-direction:column;gap:14px">
       <p class="lede" id="paywallLoading">Loading offers…</p>
     </div>
@@ -1028,28 +1028,28 @@ document.addEventListener('click', e=>{
 
 /* ---------- Home / Date / Affirmation ---------- */
 const AFFIRM = {
-  confidence:["I am the architect of my confidence. I walk into rooms like I own them — because I do.","My presence is calm, my posture is regal, my eye contact is unshakable.","Every day, in every way, I become more magnetic.","I do not shrink. I do not apologize for taking up space.","I trust the man I am becoming."],
-  jawline:["My jawline is sharp because I am disciplined. I chew the hard things in life first.","I carry myself with the structure of a man who trains his body and his mind.","My neck is strong, my posture is straight, my frame commands attention.","I sculpt my face with my habits — sleep, water, training, restraint.","The bone is the gift. The discipline is the work. I do the work."],
+  confidence:["I am the architect of my confidence. I walk into rooms like I own them, because I do.","My presence is calm, my posture is regal, my eye contact is unshakable.","Every day, in every way, I become more magnetic.","I do not shrink. I do not apologize for taking up space.","I trust the man I am becoming."],
+  jawline:["My jawline is sharp because I am disciplined. I chew the hard things in life first.","I carry myself with the structure of a man who trains his body and his mind.","My neck is strong, my posture is straight, my frame commands attention.","I sculpt my face with my habits, sleep, water, training, restraint.","The bone is the gift. The discipline is the work. I do the work."],
   skin:["My skin is clear because I treat it like the canvas it is.","I feed my face from the inside: water, protein, sleep, sunlight.","My glow comes from consistency, not products.","I am patient with my skin the way I am patient with my growth.","I touch my face less. I drink more water. I sleep deeper."],
-  discipline:["I am not motivated. I am disciplined. Motivation is a guest — discipline is the host.","I do the boring thing twice a day: morning and night. That is the entire game.","I keep the promises I make to myself. That is the foundation.","I would rather be hated for who I am than loved for who I am not.","Hard things first. Easy things later. That is the order."],
+  discipline:["I am not motivated. I am disciplined. Motivation is a guest, discipline is the host.","I do the boring thing twice a day: morning and night. That is the entire game.","I keep the promises I make to myself. That is the foundation.","I would rather be hated for who I am than loved for who I am not.","Hard things first. Easy things later. That is the order."],
   wealth:["Money flows toward me because I provide value, solve problems, and ship work.","I am paid in proportion to the problems I solve. I solve bigger ones.","I am a magnet for opportunity. I move with speed and decisiveness.","I do not trade my time for comfort. I trade it for leverage.","I am building something that outlasts me."],
   presence:["I speak slowly because I have nothing to prove.","I listen more than I talk. I observe more than I react.","I am fully here. The past is closed. The future is unwritten. This moment is mine.","My attention is the most valuable thing I own. I spend it on purpose.","I am not in a hurry. The world can wait."],
   manifest:["I see the chiseled jawline. I feel the discipline that carved it. I am grateful it is mine.","I see the strong posture. I see the calm eyes. I see the steady hands. This is me, in 12 months.","I see the bank account that reflects the man I became. I see the respect I earned by earning it.","I see the woman who looks at me differently. I see the man in the mirror looking back with pride.","I see the life I built from small, boring, daily choices. I see it clearly. I am grateful."]
 };
 const AFFIRM_F = {
-  confidence:["I am the architect of my confidence. I walk into rooms like I own them — because I do.","My presence is calm, my posture is regal, my eye contact is unshakable.","Every day, in every way, I become more magnetic.","I do not shrink. I do not apologize for taking up space.","I trust the woman I am becoming."],
-  jawline:["My features are defined because I am disciplined with sleep, water and training.","I carry myself with poise — chin level, shoulders back, spine tall.","A lean, sculpted jawline follows the habits I keep every day.","I sculpt my face with my routine, not with comparison.","The bone is the gift. The care is the work. I do the work."],
+  confidence:["I am the architect of my confidence. I walk into rooms like I own them, because I do.","My presence is calm, my posture is regal, my eye contact is unshakable.","Every day, in every way, I become more magnetic.","I do not shrink. I do not apologize for taking up space.","I trust the woman I am becoming."],
+  jawline:["My features are defined because I am disciplined with sleep, water and training.","I carry myself with poise, chin level, shoulders back, spine tall.","A lean, sculpted jawline follows the habits I keep every day.","I sculpt my face with my routine, not with comparison.","The bone is the gift. The care is the work. I do the work."],
   skin:["My skin is clear because I treat it like the canvas it is.","I feed my face from the inside: water, protein, sleep, sunlight.","My glow comes from consistency, not products.","I am patient with my skin the way I am patient with my growth.","I touch my face less. I drink more water. I sleep deeper."],
-  discipline:["I am not motivated. I am disciplined. Motivation is a guest — discipline is the host.","I do the boring thing twice a day: morning and night. That is the entire game.","I keep the promises I make to myself. That is the foundation.","I would rather be respected for who I am than liked for who I am not.","Hard things first. Easy things later. That is the order."],
+  discipline:["I am not motivated. I am disciplined. Motivation is a guest, discipline is the host.","I do the boring thing twice a day: morning and night. That is the entire game.","I keep the promises I make to myself. That is the foundation.","I would rather be respected for who I am than liked for who I am not.","Hard things first. Easy things later. That is the order."],
   wealth:["Money flows toward me because I provide value, solve problems, and ship work.","I am paid in proportion to the problems I solve. I solve bigger ones.","I am a magnet for opportunity. I move with speed and decisiveness.","I do not trade my time for comfort. I trade it for leverage.","I am building something that outlasts me."],
   presence:["I speak slowly because I have nothing to prove.","I listen more than I talk. I observe more than I react.","I am fully here. The past is closed. The future is unwritten. This moment is mine.","My attention is the most valuable thing I own. I spend it on purpose.","I am not in a hurry. The world can wait."],
   manifest:["I see the sculpted, radiant version of me. I feel the discipline that shaped her. I am grateful she is mine.","I see the strong posture, the calm eyes, the steady hands. This is me, in 12 months.","I see the life and the freedom that reflect the work I put in. I earned them.","I see the woman in the mirror looking back with pride.","I see the life I built from small, boring, daily choices. I see it clearly. I am grateful."]
 };
 const AFFIRM_N = {
-  confidence:["I am the architect of my confidence. I walk into rooms like I own them — because I do.","My presence is calm, my posture is grounded, my eye contact is unshakable.","Every day, in every way, I become more magnetic.","I do not shrink. I do not apologize for taking up space.","I trust the person I am becoming."],
-  jawline:["My features are defined because I am disciplined with sleep, water and training.","I carry myself with the structure of someone who trains body and mind.","A strong, healthy jawline follows the habits I keep.","I sculpt my face with my routine — sleep, water, training, restraint.","The bone is the gift. The work is mine to do."],
+  confidence:["I am the architect of my confidence. I walk into rooms like I own them, because I do.","My presence is calm, my posture is grounded, my eye contact is unshakable.","Every day, in every way, I become more magnetic.","I do not shrink. I do not apologize for taking up space.","I trust the person I am becoming."],
+  jawline:["My features are defined because I am disciplined with sleep, water and training.","I carry myself with the structure of someone who trains body and mind.","A strong, healthy jawline follows the habits I keep.","I sculpt my face with my routine, sleep, water, training, restraint.","The bone is the gift. The work is mine to do."],
   skin:["My skin is clear because I treat it like the canvas it is.","I feed my face from the inside: water, protein, sleep, sunlight.","My glow comes from consistency, not products.","I am patient with my skin the way I am patient with my growth.","I touch my face less. I drink more water. I sleep deeper."],
-  discipline:["I am not motivated. I am disciplined. Motivation is a guest — discipline is the host.","I do the boring thing twice a day: morning and night. That is the entire game.","I keep the promises I make to myself. That is the foundation.","I would rather be respected for who I am than liked for who I am not.","Hard things first. Easy things later. That is the order."],
+  discipline:["I am not motivated. I am disciplined. Motivation is a guest, discipline is the host.","I do the boring thing twice a day: morning and night. That is the entire game.","I keep the promises I make to myself. That is the foundation.","I would rather be respected for who I am than liked for who I am not.","Hard things first. Easy things later. That is the order."],
   wealth:["Money flows toward me because I provide value, solve problems, and ship work.","I am paid in proportion to the problems I solve. I solve bigger ones.","I am a magnet for opportunity. I move with speed and decisiveness.","I do not trade my time for comfort. I trade it for leverage.","I am building something that outlasts me."],
   presence:["I speak slowly because I have nothing to prove.","I listen more than I talk. I observe more than I react.","I am fully here. The past is closed. The future is unwritten. This moment is mine.","My attention is the most valuable thing I own. I spend it on purpose.","I am not in a hurry. The world can wait."],
   manifest:["I see the sculpted, confident version of me. I feel the discipline that shaped it. I am grateful it is mine.","I see the strong posture, the calm eyes, the steady hands. This is me, in 12 months.","I see the life and the respect that reflect the work I put in. I earned them.","I see the person in the mirror looking back with pride.","I see the life I built from small, boring, daily choices. I see it clearly. I am grateful."]
@@ -1076,7 +1076,7 @@ function renderHome(){
   const fz = (s.freezes||0)>0 ? ' · ❄ '+s.freezes+' freeze'+(s.freezes>1?'s':'') : '';
   $('#streakSub').textContent = (s.last ? ('Last session: '+s.last) : 'Begin a session to start your streak.')+fz;
   const sc = store.get('lastScore', null);
-  $('#scoreNum').textContent = sc==null ? '—' : sc;
+  $('#scoreNum').textContent = sc==null ? '-' : sc;
   const intent = store.get('intention',''); $('#intention').value = intent;
   if(typeof renderBadges==='function') renderBadges();
   if(typeof renderSleep==='function') renderSleep();
@@ -1093,7 +1093,7 @@ function bumpStreak(){
   const yest = new Date(Date.now()-86400000).toDateString();
   const twoAgo = new Date(Date.now()-2*86400000).toDateString();
   if(s.last===yest){ s.count++; }
-  else if(s.last===twoAgo && (s.freezes||0)>0){ s.freezes--; s.count++; toast('Streak freeze used — streak saved'); }  // forgive one missed day
+  else if(s.last===twoAgo && (s.freezes||0)>0){ s.freezes--; s.count++; toast('Streak freeze used, streak saved'); }  // forgive one missed day
   else { s.count=1; }
   s.last = today;
   if(s.count>0 && s.count%7===0 && (s.freezes||0)<3){ s.freezes=(s.freezes||0)+1; toast('Earned a streak freeze ❄'); }  // one freeze per 7-day run, cap 3
@@ -1222,9 +1222,9 @@ $('#camShot').addEventListener('click', ()=>{
   if(styleMode){ snapStyle(); return; }
   if(trainMode) return;
   if(!faceKitReady){ toast('Face engine still loading…'); return; }
-  manualSnap = true; $('#camMeta').textContent='Hold still — capturing…';
+  manualSnap = true; $('#camMeta').textContent='Hold still, capturing…';
   clearTimeout(_snapTO);
-  _snapTO=setTimeout(()=>{ if(manualSnap){ manualSnap=false; $('#camMeta').textContent='Center your face · tap ◉ to scan'; toast('No face detected — center your face in good light'); } }, 6000);
+  _snapTO=setTimeout(()=>{ if(manualSnap){ manualSnap=false; $('#camMeta').textContent='Center your face · tap ◉ to scan'; toast('No face detected, center your face in good light'); } }, 6000);
 });
 
 /* ---------- Real face mesh (MediaPipe FaceLandmarker) ---------- */
@@ -1252,7 +1252,7 @@ function readLandmarks(){
 function setGuideMsg(big, sub){ const b=$('#sgBig'), s=$('#sgSub'); if(b) b.textContent=big||''; if(s) s.textContent=sub||''; }
 /* Real head pose from MediaPipe's 4x4 facial-transform matrix (column-major).
    Forward axis = 3rd column; deviation of its x/y from the optical axis gives
-   accurate yaw & pitch in degrees — far better than a 2D nose-offset proxy and
+   accurate yaw & pitch in degrees, far better than a 2D nose-offset proxy and
    the only reliable source of pitch (chin up/down). null if matrix absent. */
 function headPose(mat){
   if(!mat || mat.length<11) return null;
@@ -1274,12 +1274,12 @@ function poseGate(pts, mat){
   const yawOK = p? Math.abs(p.yaw)<=12 : Math.abs(yawProxy)<=0.10;
   const pitchOK = p? Math.abs(p.pitch)<=12 : true;          // pitch only when matrix available
   const distOK = faceFill>=0.22 && faceFill<=0.62;
-  let msg='HOLD STILL — KEEP LOOKING';
+  let msg='HOLD STILL, KEEP LOOKING';
   if(faceFill<0.22) msg='MOVE CLOSER';
   else if(faceFill>0.62) msg='MOVE BACK A LITTLE';
   else if(!rollOK) msg='STRAIGHTEN YOUR HEAD';
   else if(!yawOK) msg='FACE THE CAMERA STRAIGHT ON';
-  else if(!pitchOK) msg='LEVEL YOUR CHIN — LOOK STRAIGHT';
+  else if(!pitchOK) msg='LEVEL YOUR CHIN, LOOK STRAIGHT';
   return { frontal: rollOK&&yawOK&&pitchOK&&distOK, msg, faceFill };
 }
 function quickPose(d){ return poseGate(d.pts, d.mat); }
@@ -1298,7 +1298,7 @@ function autoCapture(d){
   const hold=deepScan?DEEP_MS:COUNT_MS;
   if(held<hold){
     const remain=Math.max(1,Math.ceil((hold-held)/1000));
-    setGuideMsg(String(remain), deepScan?'DEEP SCAN — HOLD STILL':'HOLD STILL — KEEP LOOKING');
+    setGuideMsg(String(remain), deepScan?'DEEP SCAN, HOLD STILL':'HOLD STILL, KEEP LOOKING');
   } else {
     _lockAt=0; setGuideMsg('✓','CAPTURED'); finalizeScan();
   }
@@ -1449,7 +1449,7 @@ $('#arCoachStop').addEventListener('click',closeCam);
 /* ---------- Hair / beard / moustache try-on (on-device overlay) ----------
    Stylized preview, not photoreal: shapes are anchored to the live face mesh,
    tinted with your sampled or chosen hair colour, feathered + lightly textured.
-   100% on-device — no photo leaves the phone. */
+   100% on-device, no photo leaves the phone. */
 const HAIR_MEN=[
   {id:'none', name:'No hair'},
   {id:'buzz', name:'Buzz',      top:0.10, side:0.06, front:0.10, jitter:0},
@@ -1521,7 +1521,7 @@ const MAKEUP_LOOKS=[
   {id:'custom',   name:'My routine'},
 ];
 function makeupLook(){ const l=MAKEUP_LOOKS[styleMakeup]; if(l&&l.id==='custom') return Object.assign({id:'custom',name:'My routine'}, store.get('makeupCustom',{lip:[190,110,105],blush:[222,145,135],shadow:[195,160,150],liner:true,brow:0.2})); return l; }
-/* Barbering/styling guidance: balance the face — add height/length where it's
+/* Barbering/styling guidance: balance the face, add height/length where it's
    short, add width/fringe where it's narrow or the forehead is broad. */
 const HAIR_MATCH={
   oval:    {men:['crop','quiff','pomp','slick','buzz','curly'], women:['lob','long','wavy','bob','pixie','bangs']},
@@ -1585,7 +1585,7 @@ function shapeRatiosFrontal(d){ const r=shapeRatios(d); return r.frontal?r:null;
 /* Classification per published face-shape systems (loopedinlooks calc,
    faceshapedetector): widths are expressed ÷ cheekbone (so cheek = 1.0), and
    the WIDTH HIERARCHY is the primary, scale-invariant discriminator. The two
-   length cutoffs are the only scale-dependent knobs — CALIBRATE them with the
+   length cutoffs are the only scale-dependent knobs, CALIBRATE them with the
    Metrics overlay, because our "length" (mesh pt 10→152) is shorter than the
    clinical hairline→chin and our width is the cheek-level mesh edge. */
 const SHAPE_LONG=1.5;   // lw ≥ this → long face (oblong)
@@ -1722,7 +1722,7 @@ function drawHair(P,col,fH){
   for(let n=0;n<base.length;n++){ const p=P(base[n]), q=dome[n]; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
   ctx.restore();
 }
-/* Eyewear overlay — anchored to the eye landmarks so it tracks head movement.
+/* Eyewear overlay, anchored to the eye landmarks so it tracks head movement.
    One lens is drawn per eye (outer/inner corner + brow + cheek), then a bridge
    and temples. Sunglasses use a dark tint; clear frames a faint glass sheen. */
 function drawGlasses(P,fH){
@@ -1760,7 +1760,7 @@ function drawGlasses(P,fH){
   ctx.moveTo(P(263).x,P(263).y); ctx.lineTo(P(356).x,P(356).y-fH*0.02); ctx.stroke();
   ctx.restore();
 }
-/* Virtual makeup overlay — soft, multiplied colour anchored to face landmarks. */
+/* Virtual makeup overlay, soft, multiplied colour anchored to face landmarks. */
 const LIP_OUT=[61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
 const LIP_IN=[78,95,88,178,87,14,317,402,318,324,308,415,310,311,312,13,82,81,80,191];
 const EYE_R_UP=[33,246,161,160,159,158,157,173,133];   // right eye upper lash line
@@ -1818,9 +1818,9 @@ function renderStyleTop(){
   [['match','Suggested'],['all','All styles']].forEach(([v,l])=>{ seg2.appendChild(chipBtn(l, styleView===v, false, ()=>{ styleView=v; renderStyleTop(); renderStyleChips(); })); });
   t.appendChild(seg2);
   const info=document.createElement('button'); info.className='sc info';
-  if(!_faceShape) info.textContent='Reading face — look straight on…';
+  if(!_faceShape) info.textContent='Reading face, look straight on…';
   else { const nm=SHAPE_NAME[_faceShape.shape]||_faceShape.shape, c=_faceShape.conf;
-    info.textContent = c>=0.8 ? ('Face: '+nm) : c>=0.6 ? ('Face: '+nm+' (likely)') : ('Face: '+nm+'? · low confidence — showing all'); }
+    info.textContent = c>=0.8 ? ('Face: '+nm) : c>=0.6 ? ('Face: '+nm+' (likely)') : ('Face: '+nm+'? · low confidence, showing all'); }
   t.appendChild(info);
   t.appendChild(chipBtn('Metrics', devMetrics, false, ()=>{ devMetrics=!devMetrics; renderStyleTop(); }));
 }
@@ -1865,7 +1865,7 @@ function snapStyle(){
     o.drawImage(cv,0,0,R.cw,R.ch);                               // overlay (mirror already baked in)
     const url=out.toDataURL('image/jpeg',0.92), a=document.createElement('a');
     a.href=url; a.download='chisel-look-'+Date.now()+'.jpg'; document.body.appendChild(a); a.click(); a.remove();
-    if(styleMakeup>0){ try{ saveMakeupPhoto(true); }catch(e){} toast('Saved — and added to your looks'); }
+    if(styleMakeup>0){ try{ saveMakeupPhoto(true); }catch(e){} toast('Saved, and added to your looks'); }
     else toast('Snapshot saved');
   }catch(e){ console.warn('snap',e); toast('Couldn\'t save snapshot'); }
 }
@@ -1923,14 +1923,14 @@ async function renderPhotoreal(){
     const data = await res.json();
     if(!res.ok){
       if(data.showPaywall || data.error==='free_limit_reached' || data.error==='rate_limited'){ closePhotorealResult(); openPaywall(); }
-      else toast('Couldn\'t render that one — try again');
+      else toast('Couldn\'t render that one, try again');
       return;
     }
     _prLastResult = data.imageUrl;
     $('#photorealNote').textContent = (data.remaining>=0) ? (`${data.remaining} photoreal render${data.remaining===1?'':'s'} left today`) : 'Premium';
     showPhotorealResult(_prBeforeUrl, _prLastResult);
   }catch(e){
-    console.warn('renderPhotoreal', e); toast('Couldn\'t render that one — try again');
+    console.warn('renderPhotoreal', e); toast('Couldn\'t render that one, try again');
   }finally{
     btn.disabled = false; btn.textContent = origText;
     if(retryBtn) retryBtn.disabled = false;
@@ -1999,7 +1999,7 @@ function meshLoop(){
     if(active){
       _miss++;
       if(trainMode&&_miss>4&&window.ChiselFaceStructure){const cue=window.ChiselFaceStructure.trackingLostCue(_lastNeckPose);setGuideMsg(cue.big,cue.sub);}
-      else if(_miss>10){ _lockAt=0; setGuideMsg('', trainMode?'CENTER YOUR FACE — JAW TRAINING':'CENTER YOUR FACE IN THE OVAL'); }
+      else if(_miss>10){ _lockAt=0; setGuideMsg('', trainMode?'CENTER YOUR FACE, JAW TRAINING':'CENTER YOUR FACE IN THE OVAL'); }
     }
     if(!inAffirm) drawGuide();
   }
@@ -2125,7 +2125,7 @@ function patch(xc,yc,r=3){
 function avgColorPts(list){ let R=0,G=0,B=0; list.forEach(p=>{const c=patch(p.x,p.y);R+=c[0];G+=c[1];B+=c[2];}); const n=list.length||1; return [R/n,G/n,B/n]; }
 function evenness(list){ const ls=list.map(p=>lum(patchMed(p.x,p.y,3))); const m=ls.reduce((a,b)=>a+b,0)/ls.length; const sd=Math.sqrt(ls.reduce((a,b)=>a+(b-m)*(b-m),0)/ls.length); return Math.max(0,Math.min(100,100-sd*1.5)); }   // glare-rejected luminance dispersion
 /* Blemish / spot-density ESTIMATE (not a diagnosis). Samples many small skin
-   patches, then counts the ones that deviate from the region's own median —
+   patches, then counts the ones that deviate from the region's own median -
    darker than local skin (a spot/mark) OR redder than local skin (an inflamed
    pimple). Specular pixels are already rejected inside patchMed. Self-relative
    thresholds mean tone/lighting don't bias it; it reads texture, not colour. */
@@ -2152,10 +2152,10 @@ function rgb2lab(rgb){
 }
 function itaAngle(lab){ return Math.atan2(lab[0]-50, lab[2])*180/Math.PI; }   // Individual Typology Angle
 function toneLabel(ita){
-  /* Canonical ITA° class boundaries — Chardon, Cler & Charveron (1991)
+  /* Canonical ITA° class boundaries, Chardon, Cler & Charveron (1991)
      Int J Cosmet Sci 13:191; six groups per Del Bino & Bernerd (2013)
      Br J Dermatol 169(s3):33. Fitzpatrick romans are an APPROXIMATE map
-     (ITA↔Fitzpatrick is imperfectly correlated — Osto et al. 2022). */
+     (ITA↔Fitzpatrick is imperfectly correlated, Osto et al. 2022). */
   if(ita>55) return ['Very light','I'];
   if(ita>41) return ['Light','II'];
   if(ita>28) return ['Intermediate','III'];
@@ -2226,7 +2226,7 @@ function wbGains(neutral){
   return [cl(neutral[0]),cl(neutral[1]),cl(neutral[2])];
 }
 function applyGain(c,gains){ return gains? [c[0]*gains[0],c[1]*gains[1],c[2]*gains[2]] : c; }
-/* CIELAB hue angle h°ab = atan2(b*,a*) — the perceptual axis from which skin
+/* CIELAB hue angle h°ab = atan2(b*,a*), the perceptual axis from which skin
    "undertone" is read. Indicative only (undertone has cosmetic, not clinical,
    consensus); ITA° is the peer-reviewed depth metric (Chardon 1991). */
 function hueAngle(lab){ return Math.atan2(lab[2],lab[1])*180/Math.PI; }
@@ -2256,7 +2256,7 @@ function measureFrame(d){
   const _roll=Math.atan2(_eL.y-_eR.y, _eL.x-_eR.x), rollDeg=_roll*180/Math.PI;
   const _fw=D(_zR,_zL)||1, yaw=(_nt.x-(_zR.x+_zL.x)/2)/_fw;
   const _pg=poseGate(pts, d.mat), frontal=_pg.frontal, faceFill=_pg.faceFill;
-  /* geometry uses landmarks rotated to level the eyes — kills head-tilt artefacts */
+  /* geometry uses landmarks rotated to level the eyes, kills head-tilt artefacts */
   const _cz=Math.cos(-_roll), _sz=Math.sin(-_roll);
   const P=i=>{ const p=RAW(i), dx=p.x-_nt.x, dy=p.y-_nt.y; return {x:_nt.x+dx*_cz-dy*_sz, y:_nt.y+dx*_sz+dy*_cz}; };
 
@@ -2283,7 +2283,7 @@ function measureFrame(d){
   const fWHR=faceW/(Math.abs(P(FACE.LIP_UT).y-browTop)||1);
   /* Frontal jaw-flare angle at the gonion (ramus→gonion→chin). NOTE: the true
      gonial angle is a lateral cephalometric measure; from a front photo this is
-     an approximation/proxy — labelled as such in the report. */
+     an approximation/proxy, labelled as such in the report. */
   const gonial=(angleAt(P(FACE.GON_R),P(FACE.ZYG_R),chin)+angleAt(P(FACE.GON_L),P(FACE.ZYG_L),chin))/2;
 
   /* Face-shape ratios (same landmark system as the try-on's shapeRatios, on the
@@ -2292,7 +2292,7 @@ function measureFrame(d){
   const shLw=D(P(10),P(152))/_cheekS, shJc=D(P(172),P(397))/_cheekS, shFc=D(P(162),P(389))/_cheekS;
   const shGon=(angleAt(P(172),P(234),P(152))+angleAt(P(397),P(454),P(152)))/2;
 
-  /* ---- Cheekbones (malar) — width, forward projection & mid-face ratio ---- */
+  /* ---- Cheekbones (malar), width, forward projection & mid-face ratio ---- */
   /* Depth (z) from MediaPipe's 3D mesh, in normalised units → lets us read
      "profile" cues from a front scan that 2D-only rivals can't. Estimates. */
   const nx=i=>pts[i].x, ny=i=>pts[i].y, nz=i=>pts[i].z;
@@ -2314,7 +2314,7 @@ function measureFrame(d){
   const noseW=D(P(FACE.ALA_R),P(FACE.ALA_L)), noseL=Math.abs(subn.y-nasion.y)||1, nasalIdx=noseW/noseL;
   const noseScore=bell(nasalIdx,0.72,0.18);
 
-  /* Lips — vermilion thickness averaged across 3 columns (centre + both
+  /* Lips, vermilion thickness averaged across 3 columns (centre + both
      philtral/oral-commissure sides) so one noisy point can't skew the read.
      Upper = outer-top→inner-top, lower = inner-bottom→outer-bottom; both are
      robust to a slightly parted mouth (inner-top of the upper lip barely moves). */
@@ -2329,12 +2329,12 @@ function measureFrame(d){
   const tiltL=Math.atan2(P(FACE.EI_L).y-P(FACE.EO_L).y, Math.abs(P(FACE.EO_L).x-P(FACE.EI_L).x))*180/Math.PI;
   const canthal=(tiltR+tiltL)/2, eyeScore=Math.round((bell(spacing,1.0,0.18)+bell(canthal,5,7))/2);
 
-  /* Brows — arch height above the eye and left/right balance (for brow styling) */
+  /* Brows, arch height above the eye and left/right balance (for brow styling) */
   const browRy=Math.min(P(105).y,P(52).y,P(66).y), browLy=Math.min(P(334).y,P(282).y,P(296).y);
   const browArchR=(P(159).y-browRy)/faceH, browArchL=(P(386).y-browLy)/faceH;
   const browAsym=Math.abs(browArchR-browArchL);
 
-  /* Bloat / fullness — width:height of three lower-face spans. Water retention
+  /* Bloat / fullness, width:height of three lower-face spans. Water retention
      widens cheeks + lower face faster than it lengthens it, so a rise in this
      ratio against your own baseline tracks puffiness/bloat. */
   const fullness=faceW/faceH;
@@ -2356,13 +2356,13 @@ function measureFrame(d){
   const skinCol=applyGain(medColorPts(cheekPts.concat(forePts)),gains);
   const skinLab=rgb2lab(skinCol);
   const skinEven=evenness([FACE.CHEEK_R,FACE.CHEEK_L,FACE.FORE,205,425,50,280,116,345,101,330,108,337].map(PR));
-  const aRed=rgb2lab(applyGain(medColorPts(cheekPts.concat(nosePts)),gains))[1];   // a* — green↔red erythema axis, glare-rejected + WB
+  const aRed=rgb2lab(applyGain(medColorPts(cheekPts.concat(nosePts)),gains))[1];   // a*, green↔red erythema axis, glare-rejected + WB
   const redLevel=Math.round(clamp((aRed-9)/13*100,0,100));
   const oilPct=Math.round(specularFraction(tzonePts)*100);
   const cheekLum=lum(avgColorPts([PR(FACE.CHEEK_R),PR(FACE.CHEEK_L)]));
   const undLum=lum(avgColorPts([PR(FACE.UNDEYE_R),PR(FACE.UNDEYE_L),PR(231),PR(451)]));
   const undEyeDark=Math.round(clamp((cheekLum-undLum)/(cheekLum||1)*220,0,100));
-  /* blemish / breakout estimate — spread of skin patches across cheeks, forehead and chin */
+  /* blemish / breakout estimate, spread of skin patches across cheeks, forehead and chin */
   const blemishPts=[FACE.CHEEK_R,FACE.CHEEK_L,205,425,50,280,116,345,117,346,118,347,101,330,36,266,FACE.FORE,9,10,107,336,67,297,108,337,69,299,151,201,421].map(PR);
   const blemish=blemishRead(blemishPts);
   /* skin score now carries a small clarity penalty for visible breakout */
@@ -2414,13 +2414,13 @@ function finalizeScan(){
   const fr=frames.filter(f=>f.frontal);
   const usedFrontal = fr.length>=3;
   if(usedFrontal) frames=fr;
-  /* drop under-/over-exposed frames so colour science isn't garbage-in — but
+  /* drop under-/over-exposed frames so colour science isn't garbage-in, but
      only if enough well-lit frames remain, else keep what we have. */
   const exp=frames.filter(f=>f.qLum>=50 && f.qLum<=240);
   const usedExp = exp.length>=3;
   if(usedExp) frames=exp;
   /* drop blinking frames so eye spacing/canthal-tilt aren't measured on a
-     half-shut eye — but only if enough open-eye frames remain. */
+     half-shut eye, but only if enough open-eye frames remain. */
   const openEye=frames.filter(f=>(f.blink||0)<0.4);
   const usedBlink=openEye.length>=3;
   if(usedBlink) frames=openEye;
@@ -2442,7 +2442,7 @@ function finalizeScan(){
      higher = more retention/puffiness, lower = leaner. Self-relative on purpose:
      absolute face width:height is bone-driven and not a health signal. */
   let bloatBase=store.get('bloatBase',null), bloatNote;
-  if(bloatBase==null && bloatRaw>0){ bloatBase=+bloatRaw.toFixed(4); store.set('bloatBase',bloatBase); bloatNote='baseline set — rescan tomorrow to track'; }
+  if(bloatBase==null && bloatRaw>0){ bloatBase=+bloatRaw.toFixed(4); store.set('bloatBase',bloatBase); bloatNote='baseline set, rescan tomorrow to track'; }
   const bloatIndex = bloatBase? Math.max(0,Math.min(100,Math.round(50+(bloatRaw-bloatBase)/bloatBase*350))) : 50;
   if(!bloatNote) bloatNote = bloatIndex>=66?'puffy vs your baseline':bloatIndex<=38?'lean vs your baseline':'near your baseline';
   const skinEven=M('skinEven'), aRed=M('aRed'), redLevel=rnd(M('redLevel')), oilPct=rnd(M('oilPct')), undEyeDark=rnd(M('undEyeDark')), blemish=rnd(M('blemish')), skinScore=rnd(M('skinScore'));
@@ -2473,51 +2473,51 @@ function finalizeScan(){
   /* ---------- Per-area report with science-backed remedies ---------- */
   const R=(t,txt)=>({t,txt});
 
-  const skinRem=[ R('Strong','Daily broad-spectrum SPF 30+ every morning — the best-proven step for even tone and slowing visible aging. [Hughes 2013]') ];
-  if(redLevel>55) skinRem.push(R('Moderate','Redness elevated — fragrance-free gentle cleanser, lukewarm water only, and a niacinamide 4–5% serum to calm the barrier. Persistent flushing across cheeks/nose → see a dermatologist (rosacea).'));
-  if(oilPct>55) skinRem.push(R('Moderate','Shiny T-zone — gel cleanser AM/PM, salicylic acid (BHA) 2% 2–3×/week, oil-free moisturiser. Don\'t over-strip; it rebounds into more oil.'));
-  if(oilPct<12) skinRem.push(R('Moderate','Reads dry/matte — add a ceramide moisturiser and a hyaluronic-acid serum on damp skin.'));
-  if(blemish>=45) skinRem.push(R('Strong','Breakout activity reads elevated — OTC benzoyl peroxide 2.5–5% or adapalene 0.1% (both RCT-backed, first-line for acne) applied nightly. Give it 8–12 weeks, don\'t pick, and use a non-comedogenic moisturiser. Widespread, painful or cystic spots → see a dermatologist. [acne RCT evidence]'));
-  else if(blemish>=22) skinRem.push(R('Moderate','A few blemishes detected — salicylic acid (BHA) 2% 2–3×/week clears pores, plus a light non-comedogenic moisturiser so skin doesn\'t over-compensate with oil.'));
-  if(skinEven<60) skinRem.push(R('Strong','Uneven tone/texture — a nightly topical retinoid (start 2×/week, build up) is the best-evidenced fix. [Mukherjee 2006]'));
-  if(undEyeDark>55) skinRem.push(R('Moderate','Dark under-eyes — prioritise 7–9h sleep, treat allergies, caffeine + vitamin-C eye serum. Much is genetic/structural — manage expectations.'));
-  skinRem.push(R('Strong','Don\'t smoke and protect your sleep — both strongly drive skin aging. [Morita 2007; Oyetakin-White 2015]'));
-  if(identityGender()==='female'){ const fb={Warm:'a golden / yellow-based',Cool:'a pink / rosy-based',Neutral:'a neutral / beige',Olive:'a neutral-green-based'}[und.label]||'a neutral'; skinRem.push(R('Limited',`Foundation match: ${fb} foundation suits your ${und.label.toLowerCase()} undertone — swatch along the jaw and blend onto the neck so it disappears. Full shade & colour picks in Groom → Makeup. [undertone colour-matching]`)); }
-  skinRem.push(R('Limited',`Undertone reads ${und.label.toLowerCase()} (CIELAB hue ${und.hue.toFixed(0)}°)${wbOn?', white-balanced off your sclera':' — uncorrected lighting, retake in even light for a truer read'}. This is a styling cue, not a health metric: ${und.label==='Warm'?'gold jewellery and warm/earthy clothing tones tend to flatter.':und.label==='Cool'?'silver jewellery and cool/jewel tones tend to flatter.':und.label==='Olive'?'muted, earthy and teal/olive tones tend to flatter.':'you have flexible range — both metals and most tones work.'}`));
+  const skinRem=[ R('Strong','Daily broad-spectrum SPF 30+ every morning, the best-proven step for even tone and slowing visible aging. [Hughes 2013]') ];
+  if(redLevel>55) skinRem.push(R('Moderate','Redness elevated, fragrance-free gentle cleanser, lukewarm water only, and a niacinamide 4–5% serum to calm the barrier. Persistent flushing across cheeks/nose → see a dermatologist (rosacea).'));
+  if(oilPct>55) skinRem.push(R('Moderate','Shiny T-zone, gel cleanser AM/PM, salicylic acid (BHA) 2% 2–3×/week, oil-free moisturiser. Don\'t over-strip; it rebounds into more oil.'));
+  if(oilPct<12) skinRem.push(R('Moderate','Reads dry/matte, add a ceramide moisturiser and a hyaluronic-acid serum on damp skin.'));
+  if(blemish>=45) skinRem.push(R('Strong','Breakout activity reads elevated, OTC benzoyl peroxide 2.5–5% or adapalene 0.1% (both RCT-backed, first-line for acne) applied nightly. Give it 8–12 weeks, don\'t pick, and use a non-comedogenic moisturiser. Widespread, painful or cystic spots → see a dermatologist. [acne RCT evidence]'));
+  else if(blemish>=22) skinRem.push(R('Moderate','A few blemishes detected, salicylic acid (BHA) 2% 2–3×/week clears pores, plus a light non-comedogenic moisturiser so skin doesn\'t over-compensate with oil.'));
+  if(skinEven<60) skinRem.push(R('Strong','Uneven tone/texture, a nightly topical retinoid (start 2×/week, build up) is the best-evidenced fix. [Mukherjee 2006]'));
+  if(undEyeDark>55) skinRem.push(R('Moderate','Dark under-eyes, prioritise 7–9h sleep, treat allergies, caffeine + vitamin-C eye serum. Much is genetic/structural, manage expectations.'));
+  skinRem.push(R('Strong','Don\'t smoke and protect your sleep, both strongly drive skin aging. [Morita 2007; Oyetakin-White 2015]'));
+  if(identityGender()==='female'){ const fb={Warm:'a golden / yellow-based',Cool:'a pink / rosy-based',Neutral:'a neutral / beige',Olive:'a neutral-green-based'}[und.label]||'a neutral'; skinRem.push(R('Limited',`Foundation match: ${fb} foundation suits your ${und.label.toLowerCase()} undertone, swatch along the jaw and blend onto the neck so it disappears. Full shade & colour picks in Groom → Makeup. [undertone colour-matching]`)); }
+  skinRem.push(R('Limited',`Undertone reads ${und.label.toLowerCase()} (CIELAB hue ${und.hue.toFixed(0)}°)${wbOn?', white-balanced off your sclera':', uncorrected lighting, retake in even light for a truer read'}. This is a styling cue, not a health metric: ${und.label==='Warm'?'gold jewellery and warm/earthy clothing tones tend to flatter.':und.label==='Cool'?'silver jewellery and cool/jewel tones tend to flatter.':und.label==='Olive'?'muted, earthy and teal/olive tones tend to flatter.':'you have flexible range, both metals and most tones work.'}`));
 
   const hairRem=[];
   if(!hairDetected) hairRem.push(R('Limited','Couldn\'t read hair reliably (lighting, angle, or a cap). Retake in even light with the hairline visible.'));
-  hairRem.push(R('Strong','Wash to scalp type (oily → daily/alternate, dry → 2–3×/week); treat dandruff/seborrhoea with ketoconazole 2% or zinc-pyrithione — flaking harms the growth environment.'));
+  hairRem.push(R('Strong','Wash to scalp type (oily → daily/alternate, dry → 2–3×/week); treat dandruff/seborrhoea with ketoconazole 2% or zinc-pyrithione, flaking harms the growth environment.'));
   if(foreRatio>0.42) hairRem.push(R('Moderate','Hairline reads high/receded. If it\'s changing, topical minoxidil 5% is the best-evidenced OTC option; ask a derm about finasteride. [minoxidil RCTs]'));
-  if(hairGloss<12) hairRem.push(R('Limited','Hair looks dull — light argan/jojoba oil on mid-lengths to ends, and ease off daily high-heat styling.'));
+  if(hairGloss<12) hairRem.push(R('Limited','Hair looks dull, light argan/jojoba oil on mid-lengths to ends, and ease off daily high-heat styling.'));
   hairRem.push(R('Moderate','Feed the follicle: enough protein, iron, vitamin D and zinc; correct deficiencies before buying "hair gummies".'));
-  hairRem.push(R('Strong','SPF or a hat on the part-line — the scalp is a high sun-damage site.'));
+  hairRem.push(R('Strong','SPF or a hat on the part-line, the scalp is a high sun-damage site.'));
 
   const teethRem=[];
   if(teethScore==null){ teethRem.push(R('Limited','Smile with teeth showing and re-scan to read shade.')); }
   else {
     teethRem.push(R('Strong','Peroxide-based whitening (strips or a dentist gel) genuinely lightens shade. [Cochrane review]'));
-    if(teethYellow>12) teethRem.push(R('Moderate','Yellowing detected — cut staining inputs (coffee, tea, red wine, tobacco), rinse with water after, use a whitening paste with the ADA seal.'));
+    if(teethYellow>12) teethRem.push(R('Moderate','Yellowing detected, cut staining inputs (coffee, tea, red wine, tobacco), rinse with water after, use a whitening paste with the ADA seal.'));
     teethRem.push(R('Strong','Twice-daily fluoride brushing + daily floss is the foundation; alignment needs a dentist, not an app.'));
   }
 
-  const lipRem=[ R('Strong','Daily SPF lip balm prevents photoaging and actinic cheilitis — lips have almost no melanin protection. [UV/lip guidance]') ];
-  if(lipLab[0]<45) lipRem.push(R('Moderate','Lips read pale/dark — hydrate (lip skin mirrors whole-body water), exfoliate weekly, stop licking/biting (thins the vermilion border).'));
-  lipRem.push(R('Myth','Lip "exercises" don\'t change lip size — that isn\'t muscle you can grow.'));
+  const lipRem=[ R('Strong','Daily SPF lip balm prevents photoaging and actinic cheilitis, lips have almost no melanin protection. [UV/lip guidance]') ];
+  if(lipLab[0]<45) lipRem.push(R('Moderate','Lips read pale/dark, hydrate (lip skin mirrors whole-body water), exfoliate weekly, stop licking/biting (thins the vermilion border).'));
+  lipRem.push(R('Myth','Lip "exercises" don\'t change lip size, that isn\'t muscle you can grow.'));
 
   const bloatRem=[];
   if(bloatBase && bloatIndex>=60){
-    bloatRem.push(R('Strong','Facial puffiness up vs your baseline. Cut sodium/processed food — high salt drives water retention you see first in the face. [sodium–fluid balance]'));
-    bloatRem.push(R('Strong','Alcohol dehydrates then rebounds into facial swelling — skip it for a few days and re-scan.'));
+    bloatRem.push(R('Strong','Facial puffiness up vs your baseline. Cut sodium/processed food, high salt drives water retention you see first in the face. [sodium–fluid balance]'));
+    bloatRem.push(R('Strong','Alcohol dehydrates then rebounds into facial swelling, skip it for a few days and re-scan.'));
     bloatRem.push(R('Moderate','Protect 7–9h sleep and don\'t sleep face-down; overnight fluid pools under the eyes and jaw.'));
-    bloatRem.push(R('Moderate','Hydrate well and eat potassium-rich produce — it offsets sodium and helps shed retained water.'));
+    bloatRem.push(R('Moderate','Hydrate well and eat potassium-rich produce, it offsets sodium and helps shed retained water.'));
   } else if(bloatBase){
-    bloatRem.push(R('Strong','At/below your baseline — keep sodium, alcohol and sleep where they are. Lower body-fat is the only lever that changes underlying fullness. [facial-adiposity research]'));
+    bloatRem.push(R('Strong','At/below your baseline, keep sodium, alcohol and sleep where they are. Lower body-fat is the only lever that changes underlying fullness. [facial-adiposity research]'));
   }
   { const h=(typeof hydToday==='function')?hydToday():{};
-    if(h.salt==='high') bloatRem.push(R('Strong','You logged high salt today — that alone can visibly puff the face within hours. Cut processed food and add water/potassium; re-scan tomorrow morning. [sodium–fluid balance]'));
-    else if(typeof h.water==='number' && h.water<1.5) bloatRem.push(R('Moderate','Low water logged today — mild dehydration can paradoxically make the face hold fluid. Aim ~2L and re-check.')); }
-  bloatRem.push(R('Limited','Scan at the same time of day (ideally morning) — facial fluid shifts hour to hour, so consistent timing makes the trend honest.'));
+    if(h.salt==='high') bloatRem.push(R('Strong','You logged high salt today, that alone can visibly puff the face within hours. Cut processed food and add water/potassium; re-scan tomorrow morning. [sodium–fluid balance]'));
+    else if(typeof h.water==='number' && h.water<1.5) bloatRem.push(R('Moderate','Low water logged today, mild dehydration can paradoxically make the face hold fluid. Aim ~2L and re-check.')); }
+  bloatRem.push(R('Limited','Scan at the same time of day (ideally morning), facial fluid shifts hour to hour, so consistent timing makes the trend honest.'));
 
   /* ---------- Grooming fit, tailored to identity + detected face shape ---------- */
   const gid = identityGender();
@@ -2535,39 +2535,39 @@ function finalizeScan(){
       metrics:[['Face shape', shapeNm||'not locked']],
       rem:[
         R('Moderate', recHairTxt),
-        R('Moderate','Brows frame the whole face — follow your natural arch, fill sparse spots, and avoid over-plucking (repeated plucking thins brows permanently).'),
-        R('Limited','Contour and highlight can visually sharpen cheekbones and jaw — a styling cue, not a structural change.'),
+        R('Moderate','Brows frame the whole face, follow your natural arch, fill sparse spots, and avoid over-plucking (repeated plucking thins brows permanently).'),
+        R('Limited','Contour and highlight can visually sharpen cheekbones and jaw, a styling cue, not a structural change.'),
         R('Strong','Whatever the look, daily SPF and a consistent routine do more for how your skin reads than any single product. [Hughes 2013]')
       ]};
   } else {
     const BEARD_REC={
-      oval:'Heavy stubble to a short, tidy beard — balanced proportions carry almost any length. Keep the neckline clean and let it fill in.',
-      round:'Add length at the chin (short boxed beard, Van Dyke or goatee) and keep the cheeks tight — vertical shape slims a round face.',
+      oval:'Heavy stubble to a short, tidy beard, balanced proportions carry almost any length. Keep the neckline clean and let it fill in.',
+      round:'Add length at the chin (short boxed beard, Van Dyke or goatee) and keep the cheeks tight, vertical shape slims a round face.',
       square:'Stubble to a short beard following the jaw. Your angles are already strong, so don\'t bury them under bulk.',
-      oblong:'Fuller on the cheeks and sides, short at the chin — width balances a long face. Avoid pointed goatees that add length.',
+      oblong:'Fuller on the cheeks and sides, short at the chin, width balances a long face. Avoid pointed goatees that add length.',
       heart:'A fuller beard adds welcome mass to a narrower chin and balances a wider forehead.',
       diamond:'Build fullness along the lower jaw to widen a narrow jawline against prominent cheekbones.',
-      triangle:'Keep the sides light and neatly lined — you don\'t want to add width to an already-broad jaw.'
+      triangle:'Keep the sides light and neatly lined, you don\'t want to add width to an already-broad jaw.'
     };
-    const beardRecTxt = shapeNm ? BEARD_REC[shape] : 'Face shape wasn\'t locked this scan — stay square to the camera and rescan. Heavy stubble to a short beard is the safe default for most faces.';
+    const beardRecTxt = shapeNm ? BEARD_REC[shape] : 'Face shape wasn\'t locked this scan, stay square to the camera and rescan. Heavy stubble to a short beard is the safe default for most faces.';
     const recBeardId = shapeNm ? (BEARD_MATCH[shape]||[])[0] : null;
-    const recBeardNm = recBeardId ? (BEARD_STYLES.find(b=>b.id===recBeardId)||{}).name : '—';
+    const recBeardNm = recBeardId ? (BEARD_STYLES.find(b=>b.id===recBeardId)||{}).name : '-';
     groomArea={k:'Beard & style', ctrl:true, score:null,
       status: shapeNm ? `${shapeNm} face · recommended beard: ${recBeardNm}` : 'Stay frontal and rescan to lock your face shape',
       metrics:[['Face shape', shapeNm||'not locked'],['Recommended beard', recBeardNm]],
       rem:[
         R('Moderate', beardRecTxt),
         R('Limited', recHairTxt),
-        R('Moderate','Beard density itself is genetic / DHT-driven — topical minoxidil 5% has emerging RCT support for thickening patchy growth (give it 16+ weeks). It won\'t create hair where no follicles exist. [minoxidil-for-beard RCTs]'),
-        R('Strong','Whatever length you grow: define the neckline two fingers above the Adam\'s apple, and trim strays — never pluck (infection risk in the facial "danger triangle"). [ENT guidance]')
+        R('Moderate','Beard density itself is genetic / DHT-driven, topical minoxidil 5% has emerging RCT support for thickening patchy growth (give it 16+ weeks). It won\'t create hair where no follicles exist. [minoxidil-for-beard RCTs]'),
+        R('Strong','Whatever length you grow: define the neckline two fingers above the Adam\'s apple, and trim strays, never pluck (infection risk in the facial "danger triangle"). [ENT guidance]')
       ]};
   }
   /* jaw framing adapts to identity (goal wording), the measurement itself does not */
   const jawFrame = gid==='female'
-    ? R('Limited','A clean, tapered jawline reads as defined and healthy. The levers below are facial fat and posture — bone structure itself isn\'t trainable.')
+    ? R('Limited','A clean, tapered jawline reads as defined and healthy. The levers below are facial fat and posture, bone structure itself isn\'t trainable.')
     : gid==='male'
-    ? R('Limited','A defined, slightly squarer jaw reads as a masculine cue. The levers below are lower facial fat and posture — not bone, which you can\'t train.')
-    : R('Limited','A defined jawline comes from lower facial fat and good posture — not bone structure, which you can\'t train.');
+    ? R('Limited','A defined, slightly squarer jaw reads as a masculine cue. The levers below are lower facial fat and posture, not bone, which you can\'t train.')
+    : R('Limited','A defined jawline comes from lower facial fat and good posture, not bone structure, which you can\'t train.');
 
   const areas=[
     {k:'Jaw', priority:true, ctrl:true, score:jawScore,
@@ -2576,8 +2576,8 @@ function finalizeScan(){
      rem:[jawFrame,R('Limited','Jaw appearance varies with pose, lighting and natural anatomy. No scan establishes a need to lose weight.'),R('Limited','Keep your jaw relaxed. Repeated forceful chewing can aggravate jaw discomfort; stop for pain.'),R('Moderate','Run Analyze → AR Jaw & Cheek Coach for gentle chin-tuck and neck-alignment form guidance.'),R('Myth','"Mewing" has no controlled evidence of changing bone.')]},
     {k:'Cheekbones', priority:true, ctrl:false, score:cheekScore,
      status:`Mid-face ratio ${midfaceRatio.toFixed(2)} · projection ${(malarProm*100).toFixed(1)}`,
-     metrics:[['Mid-face ratio',midfaceRatio.toFixed(2)],['Malar projection',`${(malarProm*100).toFixed(1)} (3D)`],['Cheek : jaw width',(jawTaper>0?(1/jawTaper).toFixed(2):'—')]],
-     rem:[R('Limited','Cheekbone height and projection are bone-set — not trainable. Lower body-fat sharpens the hollow beneath them and reveals the bone. [facial-adiposity research]'),R('Limited','Contour one shade deeper under the cheekbone + highlight on top visually lifts and projects the malar — a styling cue, reversible.'),R('Myth','"Face-pull"/suction tools don\'t reshape cheekbone.')]},
+     metrics:[['Mid-face ratio',midfaceRatio.toFixed(2)],['Malar projection',`${(malarProm*100).toFixed(1)} (3D)`],['Cheek : jaw width',(jawTaper>0?(1/jawTaper).toFixed(2):'-')]],
+     rem:[R('Limited','Cheekbone height and projection are bone-set, not trainable. Lower body-fat sharpens the hollow beneath them and reveals the bone. [facial-adiposity research]'),R('Limited','Contour one shade deeper under the cheekbone + highlight on top visually lifts and projects the malar, a styling cue, reversible.'),R('Myth','"Face-pull"/suction tools don\'t reshape cheekbone.')]},
     {k:'Symmetry', priority:true, ctrl:false, score:symScore,
      status:`Deviation ${(asym*100).toFixed(1)}% · thirds ${(thirds[0]*100).toFixed(0)}/${(thirds[1]*100).toFixed(0)}/${(thirds[2]*100).toFixed(0)}`,
      metrics:[['Asymmetry',(asym*100).toFixed(1)+'%'],['Thirds balance',`${thirdsScore}/100`]],
@@ -2587,13 +2587,13 @@ function finalizeScan(){
      metrics:[['Undertone',`${und.label} · h°ab ${und.hue.toFixed(0)}°`],['Evenness',`${Math.round(skinEven)}/100`],['Blemish estimate',`${blemish}/100`],['Redness (a*)',`${aRed.toFixed(1)} · ${redLevel}/100`],['T-zone shine',`${oilPct}/100`],['Brightness (L*)',skinLab[0].toFixed(0)],['White balance',wbOn?'sclera-corrected':'as-shot'],['Under-eye shadow',`${undEyeDark}/100`]],
      rem:skinRem},
     {k:'Hair', ctrl:true, score:null, swatch: hairDetected?hex(hairCol):null,
-     status: hairDetected? `Detected · gloss ${hairGloss}/100 · hairline ${foreRatio.toFixed(2)}` : 'Not clearly read — retake in even light',
+     status: hairDetected? `Detected · gloss ${hairGloss}/100 · hairline ${foreRatio.toFixed(2)}` : 'Not clearly read, retake in even light',
      metrics:[['Coverage read',`${Math.round(hairCover*100)}%`],['Shine',`${hairGloss}/100`],['Forehead height',foreRatio.toFixed(2)]],
      rem:hairRem},
     groomArea,
     {k:'Teeth', ctrl:true, score:teethScore,
      status: teethShade? `Shade ${teethShade}` : 'Smile to measure',
-     metrics:[['Shade',teethShade||'—'],['Yellowness (b*)',teethScore!=null?teethYellow.toFixed(1):'—']],
+     metrics:[['Shade',teethShade||'-'],['Yellowness (b*)',teethScore!=null?teethYellow.toFixed(1):'-']],
      rem:teethRem},
     {k:'Lips', ctrl:true, score:lipScore, swatch:hex(lipCol),
      status:`Fullness ${lipFull.toFixed(2)} · lower:upper ${lipRatio.toFixed(2)}`,
@@ -2601,30 +2601,30 @@ function finalizeScan(){
      rem:lipRem},
     {k:'Bloat / fullness', ctrl:true, score:bloatIndex,
      status:`${bloatIndex}/100 · ${bloatNote}`,
-     metrics:[['Index (50 = baseline)',`${bloatIndex}/100`],['Fullness ratio',bloatRaw.toFixed(3)],['vs baseline',bloatBase?(bloatRaw>=bloatBase?'+':'')+(((bloatRaw-bloatBase)/bloatBase)*100).toFixed(1)+'%':'—']],
+     metrics:[['Index (50 = baseline)',`${bloatIndex}/100`],['Fullness ratio',bloatRaw.toFixed(3)],['vs baseline',bloatBase?(bloatRaw>=bloatBase?'+':'')+(((bloatRaw-bloatBase)/bloatBase)*100).toFixed(1)+'%':'-']],
      rem:bloatRem},
     {k:'Angles & profile', ctrl:false, score:null,
      status:`Gonial ~${gonial.toFixed(0)}° · nasofrontal ~${nasofrontal.toFixed(0)}° · nasolabial ~${nasolabial.toFixed(0)}°`,
      metrics:[['Gonial (jaw)',gonial.toFixed(0)+'°'],['Canthal tilt',canthal.toFixed(1)+'°'],['Nasofrontal',nasofrontal.toFixed(0)+'° (3D)'],['Nasolabial',nasolabial.toFixed(0)+'° (3D)'],['Mentolabial',mentolabial.toFixed(0)+'° (3D)'],['Chin projection',chinProj.toFixed(1)+' (3D)']],
-     rem:[R('Limited','These are read from the 3D face mesh depth — a real profile-angle estimate from a front scan, but approximate. Turn your head slowly a few degrees during a Deep scan for a steadier read.'),R('Limited','Ideal ranges (guidance, not rules): nasofrontal ~115–135°, nasolabial ~90–110° (men) / ~95–110° (women). These are bone/cartilage — surgical, not trainable.'),R('Moderate','Gentle posture practice can change how a photograph is framed. It does not change adult bone structure.')]},
+     rem:[R('Limited','These are read from the 3D face mesh depth, a real profile-angle estimate from a front scan, but approximate. Turn your head slowly a few degrees during a Deep scan for a steadier read.'),R('Limited','Ideal ranges (guidance, not rules): nasofrontal ~115–135°, nasolabial ~90–110° (men) / ~95–110° (women). These are bone/cartilage, surgical, not trainable.'),R('Moderate','Gentle posture practice can change how a photograph is framed. It does not change adult bone structure.')]},
     {k:'Nose', ctrl:false, score:noseScore,
      status:`Nasal index ${nasalIdx.toFixed(2)} (width/length)`,
      metrics:[['Nasal index',nasalIdx.toFixed(2)]],
-     rem:[R('Strong','Trim — never pluck — nasal hair; plucking risks infection in the facial "danger triangle". [ENT guidance]'),R('Myth','"Nose-shaping exercises" can\'t move cartilage or bone.')]},
+     rem:[R('Strong','Trim, never pluck, nasal hair; plucking risks infection in the facial "danger triangle". [ENT guidance]'),R('Myth','"Nose-shaping exercises" can\'t move cartilage or bone.')]},
     {k:'Eyes', ctrl:false, score:eyeScore,
      status:`Spacing ${spacing.toFixed(2)} · canthal tilt ${canthal.toFixed(1)}°`,
      metrics:[['Spacing',spacing.toFixed(2)],['Canthal tilt',canthal.toFixed(1)+'°']],
      rem:[R('Moderate','Sleep + lower salt reduce eye puffiness; the bone-set tilt itself isn\'t trainable.')]}
   ];
 
-  /* Brows — a measured module for female identity (arch + L/R balance) */
+  /* Brows, a measured module for female identity (arch + L/R balance) */
   if(identityGender()==='female'){
-    const asymPct=(browAsym*100), evenTxt = asymPct>2.2 ? R('Moderate',`Brows sit at slightly different heights (${asymPct.toFixed(1)}% apart) — map both to the cleaner arch when shaping, and even the tails with light pencil strokes.`) : R('Limited','Brows read even left-to-right — nice balance.');
+    const asymPct=(browAsym*100), evenTxt = asymPct>2.2 ? R('Moderate',`Brows sit at slightly different heights (${asymPct.toFixed(1)}% apart), map both to the cleaner arch when shaping, and even the tails with light pencil strokes.`) : R('Limited','Brows read even left-to-right, nice balance.');
     const browShapeTxt = shapeNm && MK_BROW_SHAPE[shape] ? R('Limited','For your '+shapeNm.toLowerCase()+' face, '+MK_BROW_SHAPE[shape]+' [face-shape balancing]') : R('Limited','Follow your natural arch; fill sparse spots rather than redrawing.');
     const browArea={k:'Brows', ctrl:true, score:null,
       status:`Arch ${(browArch*100).toFixed(1)}% of face · L/R diff ${asymPct.toFixed(1)}%`,
       metrics:[['Arch height',(browArch*100).toFixed(1)+'%'],['L/R symmetry',asymPct.toFixed(1)+'% diff']],
-      rem:[ evenTxt, browShapeTxt, R('Strong','Avoid over-plucking — repeated plucking thins brows permanently. Tint or a brow gel adds fullness without commitment.') ]};
+      rem:[ evenTxt, browShapeTxt, R('Strong','Avoid over-plucking, repeated plucking thins brows permanently. Tint or a brow gel adds fullness without commitment.') ]};
     areas.splice(3,0,browArea);
   }
 
@@ -2691,8 +2691,8 @@ function renderResults(overall, areas, extra){
       <button class="btn solid" style="min-height:36px;padding:8px 14px" onclick="closeCam()">Done</button>
     </div>
     <h3>Face analysis</h3>
-    <p>On-device 468-point mesh + pixel reads. These are <b>photographic estimates and cosmetic guidance—not a beauty rank or diagnosis</b>. Use the same light and angle when comparing scans.</p>
-    <div class="mrow" style="margin-top:8px"><span>Scan quality</span><b>${extra.quality||'—'}</b></div>
+    <p>On-device 468-point mesh + pixel reads. These are <b>photographic estimates and cosmetic guidance-not a beauty rank or diagnosis</b>. Use the same light and angle when comparing scans.</p>
+    <div class="mrow" style="margin-top:8px"><span>Scan quality</span><b>${extra.quality||'-'}</b></div>
     <div class="mrow"><span>Facial fullness</span><b>${extra.bloat}</b></div>
     ${jawFocus}
     ${blocks}
@@ -2702,11 +2702,11 @@ function saveScan(rec){ const arr=store.get('scans',[]); arr.push(rec); while(ar
 function renderTimeline(){
   const el=$('#scanHistory'); if(!el) return;
   const arr=store.get('scans',[]);
-  if(!arr.length){ el.innerHTML='<p class="lede" style="font-size:13px;margin-top:14px">No scans yet. Open the camera and tap ◉ to log your first reading — Chisel tracks the trend over time.</p>'; return; }
+  if(!arr.length){ el.innerHTML='<p class="lede" style="font-size:13px;margin-top:14px">No scans yet. Open the camera and tap ◉ to log your first reading, Chisel tracks the trend over time.</p>'; return; }
   const bars=arr.slice(-14).map(s=>`<div title="${new Date(s.t).toLocaleDateString()}" style="flex:1;min-width:5px;background:linear-gradient(180deg,var(--gold-bright),var(--gold));height:${Math.max(8,30)}%;border-radius:3px 3px 0 0"></div>`).join('');
   const rows=arr.slice(-8).reverse().map(s=>{
     const dd=new Date(s.t), when=dd.toLocaleDateString([], {month:'short',day:'numeric'})+' · '+dd.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-    const bl = (typeof s.bloat==='number') ? s.bloat+'/100' : (s.fullness??'—');
+    const bl = (typeof s.bloat==='number') ? s.bloat+'/100' : (s.fullness??'-');
     return `<div class="row"><label>${when}</label><span>bloat ${bl}</span></div>`;
   }).join('');
   const photos=store.get('photos',[]);
@@ -2823,13 +2823,13 @@ const SCRIPTS = {
     "See the sharp jawline. Feel the discipline that carved it.",
     "Notice the calm, steady eyes. Nothing rattles you.",
     "Feel the strong, upright posture. You stand like you belong.",
-    "Picture the skin — clear, rested, well-fed. You earned it.",
+    "Picture the skin, clear, rested, well-fed. You earned it.",
     "See the room responding to you. People lean in. They listen.",
     "Feel the discipline: morning routine, training, restraint, sleep.",
     "See the life that reflects the work. You are paid what you are worth.",
-    "Hear your own voice — slow, low, certain. You speak because you have something to say.",
+    "Hear your own voice, slow, low, certain. You speak because you have something to say.",
     "Notice how easy it is. The boring work became the foundation. The foundation became who you are.",
-    "You are not becoming someone else. This is already you — you are just catching up."
+    "You are not becoming someone else. This is already you, you are just catching up."
   ],
   outro:"Slowly open your eyes. You are the sculptor of your own face. Begin."
 };
@@ -2864,17 +2864,17 @@ const GROOM = [
   {id:'jawline', icon:'◢', num:'01', name:'Jawline',
    anat:'The jaw is the frame of the face. A well-defined gonial angle (between jaw and neck) reads as masculine, healthy, and structured.',
    sci:'Studies on facial attractiveness (Lerner 2014, Rhodes 2006) consistently rate a strong, well-defined jawline as a high-impact masculine cue. A gonial angle near 90° is most often preferred. You can\'t change bone, but you can reduce submental fat, correct posture, and train the masseter.',
-   routine:['Mewing: tongue on the roof of your mouth, lips closed, breathe through nose — posture cue that subtly affects lower-face definition.','Train your neck: chin tucks (3×15), jawline flexes (3×20), and farmer carries to build the upper traps.','Cut body fat: most men see a clear jawline emerge around 12–14% body fat.','Sleep on your back to avoid fluid pooling under the chin.','Stay hydrated and reduce sodium bloat.'],
+   routine:['Mewing: tongue on the roof of your mouth, lips closed, breathe through nose, posture cue that subtly affects lower-face definition.','Train your neck: chin tucks (3×15), jawline flexes (3×20), and farmer carries to build the upper traps.','Cut body fat: most men see a clear jawline emerge around 12–14% body fat.','Sleep on your back to avoid fluid pooling under the chin.','Stay hydrated and reduce sodium bloat.'],
    prod:'A foam roller for the upper traps. A double-strap weighted vest for walks. A standing desk converter. Tongue posture is free.'},
   {id:'nose', icon:'◣', num:'02', name:'Nose',
    anat:'The nose is the visual anchor of the midface. Ideal proportions: ~1/3 of the face length, with a straight dorsum and a tip-to-lip angle around 90–105° in men.',
-   sci:'Pallanch & Larson (2015) found that the "ideal" male nose follows the 1/3 rule — equal thirds from hairline to brow, brow to base of nose, base of nose to chin. Deviation from this reads as off-balance to most viewers.',
-   routine:['Stop touching it. Hands off, forever.','Breathe through it. Nasal breathing warms, humidifies, and filters air — better sleep, better face.','Consider contour: a matte contour stick one shade darker, blended along the bridge, slims and straightens the appearance.','If it deviates, a consultation with a facial plastic surgeon is the only permanent fix.','Use SPF daily — sun thickens the skin and rounds the bridge.'],
+   sci:'Pallanch & Larson (2015) found that the "ideal" male nose follows the 1/3 rule, equal thirds from hairline to brow, brow to base of nose, base of nose to chin. Deviation from this reads as off-balance to most viewers.',
+   routine:['Stop touching it. Hands off, forever.','Breathe through it. Nasal breathing warms, humidifies, and filters air, better sleep, better face.','Consider contour: a matte contour stick one shade darker, blended along the bridge, slims and straightens the appearance.','If it deviates, a consultation with a facial plastic surgeon is the only permanent fix.','Use SPF daily, sun thickens the skin and rounds the bridge.'],
    prod:'A silicone-free SPF 50. A cool-mist humidifier for bedroom. A saline nasal rinse (Neti pot or Naväge).'},
   {id:'lips', icon:'◤', num:'03', name:'Lips',
    anat:'Lips frame the mouth. Hydration, color, and proportion all matter. The lower lip should be ~1.6× the upper lip (golden ratio).',
    sci:'A 2009 study in the Journal of Cosmetic Dermatology found that slightly fuller, well-hydrated lips are consistently rated as more attractive across cultures. Cracked or pale lips are read as unhealthy.',
-   routine:['Exfoliate weekly with a damp toothbrush or sugar scrub.','Hydrate with a beeswax-based balm morning and night.','SPF lip balm during the day.','Stay hydrated internally — lip skin reflects total body water.','Stop biting or licking them. Both behaviors thin the vermilion border over time.'],
+   routine:['Exfoliate weekly with a damp toothbrush or sugar scrub.','Hydrate with a beeswax-based balm morning and night.','SPF lip balm during the day.','Stay hydrated internally, lip skin reflects total body water.','Stop biting or licking them. Both behaviors thin the vermilion border over time.'],
    prod:'Beeswax + lanolin balm (Burt\'s Bees, Jack Black, or homemade). Sugar + honey scrub. SPF 30 lip balm.'},
   {id:'neck', icon:'▤', num:'04', name:'Neck',
    anat:'The neck connects the jaw to the torso. A thick, defined neck reads as athletic and balances the head visually.',
@@ -2883,13 +2883,13 @@ const GROOM = [
    prod:'A lacrosse ball. A weighted vest. A doorway pull-up bar.'},
   {id:'facial', icon:'✦', num:'05', name:'Facial Hair',
    anat:'Facial hair adds perceived jaw width and maturity. The optimal style depends on your face shape and growth pattern.',
-   sci:'A 2013 study in Behavioral Ecology found that heavy stubble is rated as the most attractive facial hair style, followed by full beards, then clean shaven — light stubble reads as "healthy and dominant" without the maturity penalty of a full beard.',
+   sci:'A 2013 study in Behavioral Ecology found that heavy stubble is rated as the most attractive facial hair style, followed by full beards, then clean shaven, light stubble reads as "healthy and dominant" without the maturity penalty of a full beard.',
    routine:['Let it grow for 7–10 days to find your natural line.','Map your neckline: two fingers above the Adam\'s apple, then a clean line to the back of the jaw.','Map your cheekline: leave it natural unless growth is patchy, then a single-pass cleanup.','Use a 3mm guard for stubble, 6–8mm for short beard, 10–12mm for full.','Oil daily: a few drops of jojoba + argan, worked into the skin underneath.'],
    prod:'A quality trimmer (Braun, Bevel, or OneBlade). A boar\'s-hair brush to distribute oil. Jojoba + argan beard oil. A badger-hair brush for clean-shaven areas.'},
   {id:'haircut', icon:'▥', num:'06', name:'Haircut',
    anat:'The right haircut frames your face, balances your proportions, and changes how people read your bone structure.',
    sci:'Barbering manuals and image-consulting studies (Swift 2012) consistently find that haircuts that create a "shadow" on the sides and slightly more length on top produce a stronger jaw and cheekbone appearance in 70%+ of male face shapes.',
-   routine:['Find a barber who knows your hair type — book the same person every time.','For most face shapes: short sides (1–3 on the clippers), 3–5 inches on top.','Use a matte clay or paste for texture — never gel, never wet-look.','Get cut every 3–4 weeks. Anything past 6 weeks loses shape.','Blow-dry upward at the front for volume, not down.'],
+   routine:['Find a barber who knows your hair type, book the same person every time.','For most face shapes: short sides (1–3 on the clippers), 3–5 inches on top.','Use a matte clay or paste for texture, never gel, never wet-look.','Get cut every 3–4 weeks. Anything past 6 weeks loses shape.','Blow-dry upward at the front for volume, not down.'],
    prod:'A matte clay (Hanz de Fuko, Blind Barber, or Lockhart\'s). A ceramic round brush. A travel-size sea salt spray for days you skip product.'}
 ];
 /* Keep grooming guidance cosmetic, conservative and comfortable. The trainer
@@ -2915,9 +2915,9 @@ function buildGroom(){
   });
   renderPlan();
 }
-/* Shop links — retailer searches, affiliate-tag-ready (set AFFILIATE_TAG once you
+/* Shop links, retailer searches, affiliate-tag-ready (set AFFILIATE_TAG once you
    have an Amazon Associates / other program id; it's appended to every link). */
-const AFFILIATE_TAG='';   // e.g. 'chisel-20' — leave blank until approved
+const AFFILIATE_TAG='';   // e.g. 'chisel-20', leave blank until approved
 function shopUrl(q){ const u='https://www.amazon.com/s?k='+encodeURIComponent(q); return AFFILIATE_TAG? u+'&tag='+AFFILIATE_TAG : u; }
 const SHOP={
   jawline:[['Foam roller','foam roller muscle'],['Weighted vest','adjustable weighted vest'],['Standing desk converter','standing desk converter']],
@@ -2938,7 +2938,7 @@ function openGroom(id){
   const shop=SHOP[id]||[];
   $('#mShop').innerHTML = shop.length ? ('<h4>Shop the routine</h4><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">'
     + shop.map(s=>`<a class="chip" href="${shopUrl(s[1])}" target="_blank" rel="noopener" style="text-decoration:none">${s[0]} ↗</a>`).join('')
-    + '</div><p style="font-size:10px;color:var(--ivory-dim);margin-top:8px">Opens a store search. Chisel may earn a small commission — it never changes the price.</p>') : '';
+    + '</div><p style="font-size:10px;color:var(--ivory-dim);margin-top:8px">Opens a store search. Chisel may earn a small commission, it never changes the price.</p>') : '';
   $('#measurePosture').style.display = id==='neck' ? '' : 'none';
   $('#measurePosture').onclick = ()=>{ $('#modal').classList.remove('on'); startPosture(); };
   $('#addPlan').onclick = ()=>{ const p = store.get('plan',[]); if(!p.includes(id)) p.push(id); store.set('plan',p); toast('Added to today\'s plan'); renderPlan() };
@@ -2955,7 +2955,7 @@ const REFERENCES=[
   ['Morita 2007','Morita A. Tobacco smoke causes premature skin aging. J Dermatol Sci. 2007;48(3):169–175.'],
   ['Oyetakin-White 2015','Oyetakin-White P, et al. Does poor sleep quality affect skin ageing? Clin Exp Dermatol. 2015;40(1):17–22.'],
   ['Acne RCTs','Multiple RCTs & guideline reviews: topical benzoyl peroxide and adapalene are first-line for mild–moderate acne (e.g. AAD acne guidelines).'],
-  ['Minoxidil beard','Randomized evidence that topical minoxidil increases beard/facial-hair density (e.g. Ingprasert et al.) — emerging.'],
+  ['Minoxidil beard','Randomized evidence that topical minoxidil increases beard/facial-hair density (e.g. Ingprasert et al.), emerging.'],
   ['Cochrane whitening','Systematic-review/Cochrane evidence that peroxide-based agents effectively whiten teeth.'],
   ['ENT nasal hair','Clinical/ENT guidance: trim rather than pluck nasal hair (infection risk in the facial "danger triangle").'],
   ['Cervical RCT','RCT/systematic-review evidence that cervical-retraction & deep-neck-flexor exercises improve forward-head posture (craniovertebral angle).'],
@@ -2965,48 +2965,48 @@ const REFERENCES=[
   ['Swift 2012','Image-consulting / barbering analysis of haircuts and perceived face structure.'],
   ['Chardon 1991','Chardon A, Cler I, Charveron M. ITA° skin-colour classification. Int J Cosmet Sci. 1991;13:191.'],
   ['Del Bino 2013','Del Bino S, Bernerd F. Skin-colour groups by ITA°. Br J Dermatol. 2013;169(s3):33.'],
-  ['Osto 2022','Osto M, et al. ITA° ↔ Fitzpatrick correlation is imperfect — treat the Fitzpatrick map as approximate.'],
+  ['Osto 2022','Osto M, et al. ITA° ↔ Fitzpatrick correlation is imperfect, treat the Fitzpatrick map as approximate.'],
   ['Shafer 1985','Shafer SA. Using colour to separate reflection components. Color Res Appl. 1985;10:210 (specular-highlight rejection).'],
   ['Buchsbaum 1980','Buchsbaum G. A spatial processor model for colour perception. J Franklin Inst. 1980;310:1 (grey-world white balance).'],
   ['Neff 2003','Neff KD. Self-compassion. Self and Identity. 2003;2(2):85–101 (self-compassion reduces appearance anxiety).'],
 ];
 function openScoring(){
-  const ref = REFERENCES.map(r=>`<li><b class="gold">${r[0]}</b> — ${r[1]}</li>`).join('');
+  const ref = REFERENCES.map(r=>`<li><b class="gold">${r[0]}</b>, ${r[1]}</li>`).join('');
   $('#scoreBody').innerHTML = `
     <h4>1 · The capture (not one photo)</h4>
-    <p>A scan pools many live frames, then takes the <b>median</b> of each measurement — the standard robust defence against a single bad frame (a blink, glare, a head tilt). Frames are filtered first: only <b>frontal</b> poses count, then <b>exposure-checked</b> and <b>open-eye</b> frames when enough are available.</p>
-    <ul><li><b>Quick scan</b> — ~10 frames over ~3s.</li>
-    <li><b>Deep scan</b> — holds ~5s and pools ~40 frames, so the median is steadier and <b>confidence</b> is higher. Use it for tracking change over time.</li></ul>
+    <p>A scan pools many live frames, then takes the <b>median</b> of each measurement, the standard robust defence against a single bad frame (a blink, glare, a head tilt). Frames are filtered first: only <b>frontal</b> poses count, then <b>exposure-checked</b> and <b>open-eye</b> frames when enough are available.</p>
+    <ul><li><b>Quick scan</b>, ~10 frames over ~3s.</li>
+    <li><b>Deep scan</b>, holds ~5s and pools ~40 frames, so the median is steadier and <b>confidence</b> is higher. Use it for tracking change over time.</li></ul>
     <p>Each result shows a <b>confidence %</b> from how many usable frames were captured and how many quality filters passed.</p>
 
     <h4>2 · Geometry scores (jaw, nose, lips, eyes, symmetry, thirds)</h4>
-    <p>Landmarks are first rotated to level your eyes, so head tilt can't distort widths or lengths. Each proportion is scored on a <b>bell curve</b> around a published reference value — closer to the reference reads higher, and the falloff is gradual, not pass/fail. These are geometric proxies from a 2D selfie, not calibrated clinical measurements. [Rhodes 2006, Pallanch 2015]</p>
-    <ul><li><b>Symmetry</b> — average left-vs-right deviation of paired landmarks, ÷ face width.</li>
-    <li><b>Thirds</b> — how evenly the face divides into brow / mid / lower thirds.</li>
-    <li><b>Jaw</b> — jaw-to-cheek taper, plus fWHR and an approximate frontal gonial angle (the true gonial angle is a side-profile measure — labelled as a proxy).</li>
-    <li><b>Face shape</b> — a majority vote across frames of a width-hierarchy classifier, driving your beard/haircut fit.</li></ul>
+    <p>Landmarks are first rotated to level your eyes, so head tilt can't distort widths or lengths. Each proportion is scored on a <b>bell curve</b> around a published reference value, closer to the reference reads higher, and the falloff is gradual, not pass/fail. These are geometric proxies from a 2D selfie, not calibrated clinical measurements. [Rhodes 2006, Pallanch 2015]</p>
+    <ul><li><b>Symmetry</b>, average left-vs-right deviation of paired landmarks, ÷ face width.</li>
+    <li><b>Thirds</b>, how evenly the face divides into brow / mid / lower thirds.</li>
+    <li><b>Jaw</b>, jaw-to-cheek taper, plus fWHR and an approximate frontal gonial angle (the true gonial angle is a side-profile measure, labelled as a proxy).</li>
+    <li><b>Face shape</b>, a majority vote across frames of a width-hierarchy classifier, driving your beard/haircut fit.</li></ul>
 
     <h4>3 · Skin, hair &amp; teeth (colour science)</h4>
     <p>Colour is read from pooled pixels with specular (glare/oil) pixels rejected [Shafer 1985], and white-balanced off a neutral reference like the sclera when one is visible [Buchsbaum 1980]. All of these are <b>estimates</b>, not diagnoses.</p>
-    <ul><li><b>Tone</b> — ITA° depth [Chardon 1991], mapped approximately to Fitzpatrick [Del Bino 2013, Osto 2022]; undertone from CIELAB hue.</li>
-    <li><b>Evenness / redness / T-zone shine / under-eye</b> — luminance & a*-channel reads across skin regions.</li>
-    <li><b>Blemish estimate</b> — counts skin patches that deviate from your own local median (darker = a mark, redder = inflammation). Self-relative, so tone & lighting don't bias it.</li>
+    <ul><li><b>Tone</b>, ITA° depth [Chardon 1991], mapped approximately to Fitzpatrick [Del Bino 2013, Osto 2022]; undertone from CIELAB hue.</li>
+    <li><b>Evenness / redness / T-zone shine / under-eye</b>, luminance & a*-channel reads across skin regions.</li>
+    <li><b>Blemish estimate</b>, counts skin patches that deviate from your own local median (darker = a mark, redder = inflammation). Self-relative, so tone & lighting don't bias it.</li>
     <li><b>Skin score</b> ≈ 0.42·evenness + 0.22·(100−redness) + 0.14·(shine term) + 0.12·(100−under-eye) + 0.10·(100−blemish).</li>
-    <li><b>Bloat / fullness</b> — lower-face width:height vs <b>your own first scan</b> (50 = baseline), never an absolute figure.</li></ul>
+    <li><b>Bloat / fullness</b>, lower-face width:height vs <b>your own first scan</b> (50 = baseline), never an absolute figure.</li></ul>
 
     <h4>4 · Overall "harmony"</h4>
-    <p>The single number is just the <b>average of seven per-area scores</b> (symmetry, thirds, jaw, nose, lips, eyes, skin). It's a snapshot to track against yourself over time — <b>not</b> a rank against other people, and not a medical or "attractiveness" score.</p>
+    <p>The single number is just the <b>average of seven per-area scores</b> (symmetry, thirds, jaw, nose, lips, eyes, skin). It's a snapshot to track against yourself over time, <b>not</b> a rank against other people, and not a medical or "attractiveness" score.</p>
 
     <h4>5 · Evidence grades on every fix</h4>
     <p>Each recommendation is tagged so you know how much to trust it:</p>
-    <ul><li><b class="gold">Strong</b> — RCT or systematic-review evidence.</li>
-    <li><b class="gold">Moderate</b> — supportive but weaker/observational evidence.</li>
-    <li><b class="gold">Limited</b> — plausible, thin evidence.</li>
-    <li><b class="gold">Myth</b> — commonly claimed, no controlled evidence (we say so).</li></ul>
+    <ul><li><b class="gold">Strong</b>, RCT or systematic-review evidence.</li>
+    <li><b class="gold">Moderate</b>, supportive but weaker/observational evidence.</li>
+    <li><b class="gold">Limited</b>, plausible, thin evidence.</li>
+    <li><b class="gold">Myth</b>, commonly claimed, no controlled evidence (we say so).</li></ul>
 
     <h4>References</h4>
     <ol style="font-size:12.5px">${ref}</ol>
-    <p style="font-size:11px;margin-top:12px">Cosmetic &amp; educational — not medical advice. For persistent skin, hair or dental concerns, see a dermatologist or dentist.</p>`;
+    <p style="font-size:11px;margin-top:12px">Cosmetic &amp; educational, not medical advice. For persistent skin, hair or dental concerns, see a dermatologist or dentist.</p>`;
   $('#scoreModal').classList.add('on');
 }
 $('#scoreX').addEventListener('click', ()=>$('#scoreModal').classList.remove('on'));
@@ -3070,7 +3070,7 @@ $('#testCam').addEventListener('click', async ()=>{
   if(await openCam()) $('#camMeta').textContent='Test mode';
 });
 $('#refreshDiag').addEventListener('click', runDiag);
-/* In-app data deletion (Play requirement + privacy) — wipes all local data */
+/* In-app data deletion (Play requirement + privacy), wipes all local data */
 function deleteLocalDatabase(name){
   return new Promise((resolve,reject)=>{
     if(!indexedDB){reject(Error('Local image storage is unavailable.'));return;}
@@ -3172,8 +3172,8 @@ function renderSleep(){
   if(v==null){ el.textContent='Not logged today.'; return; }
   if($('#sleepHrs')) $('#sleepHrs').value=v;
   el.innerHTML = v>=7
-    ? `<span style="color:#7CC79A">${v}h logged — good recovery window.</span>`
-    : `<span style="color:#E59A9A">${v}h logged — short sleep tracks with under-eye shadow and duller skin. [Oyetakin-White 2015]</span>`;
+    ? `<span style="color:#7CC79A">${v}h logged, good recovery window.</span>`
+    : `<span style="color:#E59A9A">${v}h logged, short sleep tracks with under-eye shadow and duller skin. [Oyetakin-White 2015]</span>`;
 }
 $('#saveSleep') && $('#saveSleep').addEventListener('click', saveSleep);
 
@@ -3188,8 +3188,8 @@ async function scheduleReminders(){
     if(perm && perm.display && perm.display!=='granted'){ if(note) note.textContent='Allow notifications to enable reminders.'; return; }
     await LN.cancel({notifications:[{id:101},{id:102}]});
     const [hh,mm]=(p.time||'20:00').split(':').map(Number), list=[];
-    if(p.daily)  list.push({id:101, title:'Chisel', body:'Two minutes on your routine — morning and night is the whole game.', schedule:{on:{hour:hh,minute:mm}, repeats:true}});
-    if(p.weekly) list.push({id:102, title:'Chisel', body:'Time for your weekly re-scan — track the trend.', schedule:{on:{weekday:1,hour:hh,minute:mm}, repeats:true}});
+    if(p.daily)  list.push({id:101, title:'Chisel', body:'Two minutes on your routine, morning and night is the whole game.', schedule:{on:{hour:hh,minute:mm}, repeats:true}});
+    if(p.weekly) list.push({id:102, title:'Chisel', body:'Time for your weekly re-scan, track the trend.', schedule:{on:{weekday:1,hour:hh,minute:mm}, repeats:true}});
     if(list.length) await LN.schedule({notifications:list});
     if(note) note.textContent = list.length? 'Reminders on.' : 'Reminders off.';
   }catch(e){ console.warn('reminders',e); if(note) note.textContent='Couldn\'t set reminders.'; }
@@ -3242,25 +3242,25 @@ function postureStep(){
   let res; try{ res=_pose.detectForVideo(cam,t); }catch(e){ return; }
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
   const lm=res && res.landmarks && res.landmarks[0];
-  if(!lm){ setGuideMsg('','STAND BACK — SHOW HEAD & SHOULDERS'); return; }
+  if(!lm){ setGuideMsg('','STAND BACK, SHOW HEAD & SHOULDERS'); return; }
   const m=postureCVA(lm);
-  if(!m){ setGuideMsg('','TURN SIDE-ON — EAR & SHOULDER VISIBLE'); return; }
+  if(!m){ setGuideMsg('','TURN SIDE-ON, EAR & SHOULDER VISIBLE'); return; }
   const R=coverRect();
   const toPx=p=>{ let X=p.x*R.vw*R.s+R.ox; const Y=p.y*R.vh*R.s+R.oy; if(facing==='user') X=R.cw-X; return {x:X,y:Y}; };
   const e=toPx(m.ear), sh=toPx(m.sh);
   ctx.strokeStyle='rgba(226,197,138,.9)'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(e.x,e.y); ctx.lineTo(sh.x,sh.y); ctx.stroke();
   ctx.fillStyle='#E2C58A'; [e,sh].forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,6,0,7); ctx.fill(); });
   _postureBuf.push(m.cva);
-  const need=40; setGuideMsg(String(Math.max(1,Math.ceil((need-_postureBuf.length)/8))),'HOLD — MEASURING POSTURE');
+  const need=40; setGuideMsg(String(Math.max(1,Math.ceil((need-_postureBuf.length)/8))),'HOLD, MEASURING POSTURE');
   if(_postureBuf.length>=need) finalizePosture();
 }
 function finalizePosture(){
   const a=(_postureBuf||[]).slice().sort((x,y)=>x-y); if(!a.length){ postureMode=false; return; }
   const cva=Math.round(a[a.length>>1]); postureMode=false;
   let rating,note;
-  if(cva>=50){ rating='Upright'; note='Good craniovertebral angle — keep it.'; }
-  else if(cva>=45){ rating='Mild forward-head'; note='A little forward — the routine below closes the gap.'; }
-  else { rating='Forward-head posture'; note='Your head sits forward of your shoulders — high-value to fix.'; }
+  if(cva>=50){ rating='Upright'; note='Good craniovertebral angle, keep it.'; }
+  else if(cva>=45){ rating='Mild forward-head'; note='A little forward, the routine below closes the gap.'; }
+  else { rating='Forward-head posture'; note='Your head sits forward of your shoulders, high-value to fix.'; }
   const s=store.get('posture',[]); s.push({t:Date.now(),cva}); while(s.length>60) s.shift(); store.set('posture',s);
   $('#scanGuide').style.display='none';
   $('#camSheet').style.display='block'; $('#camSheet').scrollTop=0; $('#camMeta').textContent='Posture measured';
@@ -3272,8 +3272,8 @@ function finalizePosture(){
     <h3>Posture · <span class="gold">${cva}°</span> <span style="font-size:13px;color:var(--ivory-dim)">craniovertebral angle</span></h3>
     <p><b>${rating}.</b> ${note} A larger angle means your ear sits back over your shoulder (upright); a smaller angle is forward-head. Measured side-on from your ear and shoulder.</p>
     <div style="margin-top:10px"><div class="mrow"><span>Your angle</span><b>${cva}°</b></div><div class="mrow"><span>Posture reference</span><b>≈ 50°+</b></div></div>
-    <p style="font-size:12px;margin-top:10px"><i style="color:#7CC79A">Moderate–Strong</i> — chin tucks & deep-neck-flexor work improve forward-head posture in RCTs. Gentle posture practice if comfortable daily; set screens at eye level. [Cervical RCT]</p>
-    <p style="font-size:11px;margin-top:8px;color:var(--ivory-dim)">Estimate from a 2D side view — not a clinical measurement. Measure at the same distance each time.</p>`;
+    <p style="font-size:12px;margin-top:10px"><i style="color:#7CC79A">Moderate–Strong</i>, chin tucks & deep-neck-flexor work improve forward-head posture in RCTs. Gentle posture practice if comfortable daily; set screens at eye level. [Cervical RCT]</p>
+    <p style="font-size:11px;margin-top:8px;color:var(--ivory-dim)">Estimate from a 2D side view, not a clinical measurement. Measure at the same distance each time.</p>`;
 }
 
 /* ---------- Best-photo picker (on-device, IMAGE-mode landmarker) ---------- */
@@ -3353,8 +3353,8 @@ function hex2rgb(h){ h=(h||'').replace('#',''); return [parseInt(h.slice(0,2),16
 const MK_SUGGEST={
   Warm:{found:'a golden / yellow-based foundation (pink bases can look grey on you)', lip:'coral, peach, warm nude, brick and warm reds', blush:'peach, coral, warm apricot', shadow:'bronze, copper, gold, warm brown'},
   Cool:{found:'a pink / rosy-based foundation (very yellow bases can look sallow)', lip:'berry, rose, mauve and blue-based reds', blush:'cool pink, soft rose', shadow:'taupe, plum, mauve, cool grey-brown'},
-  Neutral:{found:'a neutral / beige-based foundation — most shades work', lip:'rosy nude, soft berry, true red', blush:'soft rose, warm pink', shadow:'taupe, soft bronze, neutral brown'},
-  Olive:{found:'a neutral-to-golden foundation with a green/neutral base (avoid pink — it clashes)', lip:'brick, terracotta, warm berry', blush:'warm rose, muted coral', shadow:'olive, bronze, warm taupe'}
+  Neutral:{found:'a neutral / beige-based foundation, most shades work', lip:'rosy nude, soft berry, true red', blush:'soft rose, warm pink', shadow:'taupe, soft bronze, neutral brown'},
+  Olive:{found:'a neutral-to-golden foundation with a green/neutral base (avoid pink, it clashes)', lip:'brick, terracotta, warm berry', blush:'warm rose, muted coral', shadow:'olive, bronze, warm taupe'}
 };
 const MK_BLUSH_PLACE={
   round:'sweep blush high on the cheekbones and back toward the temple to add length.',
@@ -3363,41 +3363,41 @@ const MK_BLUSH_PLACE={
   heart:'place blush just below the apples and blend outward to balance a wider forehead.',
   diamond:'blush on the apples blended toward the ears softens prominent cheekbones.',
   triangle:'lift blush onto the upper cheekbones to draw the eye up from a wider jaw.',
-  oval:'blush on the apples blended up toward the temples — your balanced shape carries most placements.'
+  oval:'blush on the apples blended up toward the temples, your balanced shape carries most placements.'
 };
 const MK_BROW_SHAPE={
   round:'a higher, more defined arch adds length and structure.',
-  oblong:'keep brows flatter and more horizontal — a high arch lengthens the face further.',
+  oblong:'keep brows flatter and more horizontal, a high arch lengthens the face further.',
   square:'a soft, rounded arch balances a strong jaw.',
   heart:'a rounded, softly-arched brow balances a wider forehead and narrower chin.',
   diamond:'a soft, curved brow offsets angular cheekbones.',
   triangle:'a defined arch draws attention upward, balancing a wider jaw.',
-  oval:'follow your natural arch — most shapes suit you.'
+  oval:'follow your natural arch, most shapes suit you.'
 };
-const MK_COMPASSION='<p style="font-family:var(--display);font-style:italic;font-size:18px;color:var(--gold);margin:0 0 14px">Makeup is a layer for confidence and charm — you\'re beautiful with or without it. This is play, not a fix. [Neff 2003]</p>';
+const MK_COMPASSION='<p style="font-family:var(--display);font-style:italic;font-size:18px;color:var(--gold);margin:0 0 14px">Makeup is a layer for confidence and charm, you\'re beautiful with or without it. This is play, not a fix. [Neff 2003]</p>';
 function openSuggest(){
   const body=$('#suggestBody'), s=lastScan();
-  if(!s || !s.undertone){ body.innerHTML=MK_COMPASSION+'<p class="lede">Run an Analyze scan first so I can read your undertone and face shape — then every suggestion is tailored to you, with the reasoning shown.</p>'; $('#suggestModal').classList.add('on'); return; }
+  if(!s || !s.undertone){ body.innerHTML=MK_COMPASSION+'<p class="lede">Run an Analyze scan first so I can read your undertone and face shape, then every suggestion is tailored to you, with the reasoning shown.</p>'; $('#suggestModal').classList.add('on'); return; }
   const u=s.undertone, sh=s.shape, S=MK_SUGGEST[u]||MK_SUGGEST.Neutral;
   const place=sh?MK_BLUSH_PLACE[sh]:null, brow=sh?MK_BROW_SHAPE[sh]:null;
   body.innerHTML=MK_COMPASSION+`
     <p class="lede" style="margin-bottom:12px">From your last scan: <b class="gold">${u} undertone</b>${sh?` · <b class="gold">${SHAPE_NAME[sh]||sh} face</b>`:''}. Here's each pick and <i>why</i>.</p>
-    <h4>Foundation</h4><p>Match ${S.found}. <span style="color:var(--ivory-dim)">Swatch along the jaw and blend onto the neck — the right shade disappears. [undertone colour-matching]</span></p>
+    <h4>Foundation</h4><p>Match ${S.found}. <span style="color:var(--ivory-dim)">Swatch along the jaw and blend onto the neck, the right shade disappears. [undertone colour-matching]</span></p>
     <h4>Lips</h4><p>${S.lip}. <span style="color:var(--ivory-dim)">Same-undertone colour families read most flattering. [colour theory]</span></p>
     <h4>Blush</h4><p>Shades: ${S.blush}.${place?' <b>Placement:</b> '+place:''} <span style="color:var(--ivory-dim)">[face-shape balancing]</span></p>
     <h4>Eyeshadow</h4><p>${S.shadow}.</p>
     ${brow?`<h4>Brows</h4><p>${brow} <span style="color:var(--ivory-dim)">[face-shape balancing]</span></p>`:''}
     <div class="btn-row" style="margin-top:16px"><button class="btn solid" onclick="$('#suggestModal').classList.remove('on'); _openMakeup=true; openStyle();">Try a look</button></div>
-    <p style="font-size:11px;margin-top:12px;color:var(--ivory-dim)">Suggestions from colour theory and face-shape balancing — styling guidance, not rules. Don't like a pick? Set your own in "My routine". Wear what makes you feel good.</p>`;
+    <p style="font-size:11px;margin-top:12px;color:var(--ivory-dim)">Suggestions from colour theory and face-shape balancing, styling guidance, not rules. Don't like a pick? Set your own in "My routine". Wear what makes you feel good.</p>`;
   $('#suggestModal').classList.add('on');
 }
-function openCoach(){ $('#coachBody').innerHTML='<p class="lede">I\'ll read how evenly your base sits and whether it matches your neck, then give guidance — never a score.</p>'; $('#coachModal').classList.add('on'); }
+function openCoach(){ $('#coachBody').innerHTML='<p class="lede">I\'ll read how evenly your base sits and whether it matches your neck, then give guidance, never a score.</p>'; $('#coachModal').classList.add('on'); }
 async function startCoach(){
   $('#coachModal').classList.remove('on');
   setCamMode('coach');
   _coachBuf=[];
   const th=$('.tap-hint'); if(th) th.style.display='none';
-  $('#scanGuide').style.display='flex'; setGuideMsg('','LOOK STRAIGHT — CHECKING YOUR LOOK');
+  $('#scanGuide').style.display='flex'; setGuideMsg('','LOOK STRAIGHT, CHECKING YOUR LOOK');
   await openCam(); $('#camMeta').textContent='Makeup coach';
 }
 function coachStep(){
@@ -3415,7 +3415,7 @@ function coachStep(){
   const neckL=rgb2lab(patchMed(neckPt.x,neckPt.y,4))[0];
   const even=evenness([FACE.CHEEK_R,FACE.CHEEK_L,FACE.FORE,205,425,108,337].map(PR));
   _coachBuf.push({faceL,neckL,even});
-  setGuideMsg(String(Math.max(1,Math.ceil((18-_coachBuf.length)/6))),'HOLD — CHECKING YOUR LOOK');
+  setGuideMsg(String(Math.max(1,Math.ceil((18-_coachBuf.length)/6))),'HOLD, CHECKING YOUR LOOK');
   if(_coachBuf.length>=18) finalizeCoach();
 }
 function finalizeCoach(){
@@ -3423,10 +3423,10 @@ function finalizeCoach(){
   const med=k=>{ const a=_coachBuf.map(x=>x[k]).sort((p,q)=>p-q); return a[a.length>>1]; };
   const dL=med('faceL')-med('neckL'), even=Math.round(med('even'));
   const tips=[];
-  if(dL>6) tips.push(['Foundation','Your face reads lighter than your neck — go one step warmer/deeper and blend down past the jaw so the line disappears.']);
-  else if(dL<-6) tips.push(['Foundation','Your face reads darker than your neck — lighten a step, or carry a little product onto the neck to bridge it.']);
-  else tips.push(['Foundation','Your base matches your neck well — nicely blended.']);
-  if(even<62) tips.push(['Evenness','Coverage looks a little uneven — press (don\'t drag) with a damp sponge, and set only where you\'re shiny.']);
+  if(dL>6) tips.push(['Foundation','Your face reads lighter than your neck, go one step warmer/deeper and blend down past the jaw so the line disappears.']);
+  else if(dL<-6) tips.push(['Foundation','Your face reads darker than your neck, lighten a step, or carry a little product onto the neck to bridge it.']);
+  else tips.push(['Foundation','Your base matches your neck well, nicely blended.']);
+  if(even<62) tips.push(['Evenness','Coverage looks a little uneven, press (don\'t drag) with a damp sponge, and set only where you\'re shiny.']);
   else tips.push(['Evenness','Application reads smooth and even.']);
   const sh=(lastScan()||{}).shape;
   if(sh && MK_BLUSH_PLACE[sh]) tips.push(['Placement','For your '+(SHAPE_NAME[sh]||sh).toLowerCase()+' face, '+MK_BLUSH_PLACE[sh]]);
@@ -3437,9 +3437,9 @@ function finalizeCoach(){
       <button class="btn ghost" style="min-height:36px;padding:8px 14px" onclick="startCoach()">Check again</button>
       <button class="btn solid" style="min-height:36px;padding:8px 14px" onclick="closeCam()">Done</button></div>
     <h3>Your look, coached</h3>
-    <p style="font-family:var(--display);font-style:italic;color:var(--gold);margin:0 0 8px">You look great — this is fine-tuning, not fixing.</p>
+    <p style="font-family:var(--display);font-style:italic;color:var(--gold);margin:0 0 8px">You look great, this is fine-tuning, not fixing.</p>
     ${tips.map(t=>`<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)"><b style="color:var(--gold-bright);font-size:13px">${t[0]}</b><div style="color:var(--ivory-dim);font-size:12.5px;margin-top:2px;line-height:1.5">${t[1]}</div></div>`).join('')}
-    <p style="font-size:11px;margin-top:10px;color:var(--ivory-dim)">Guidance only — no score. Read from your base-vs-neck tone and coverage evenness, on-device.</p>`;
+    <p style="font-size:11px;margin-top:10px;color:var(--ivory-dim)">Guidance only, no score. Read from your base-vs-neck tone and coverage evenness, on-device.</p>`;
 }
 function openRoutine(){
   const c=store.get('makeupCustom',null);
@@ -3468,10 +3468,10 @@ function renderMakeupPhotos(){
   el.innerHTML='<div class="eyebrow" style="margin:16px 0 8px">Your looks · '+a.length+'</div>'
     +'<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">'
     + a.slice().reverse().map(p=>`<div style="flex:0 0 auto;text-align:center"><img src="${p.url}" style="height:84px;border-radius:8px;border:1px solid var(--line)"/><div style="font-size:9px;color:var(--ivory-dim);margin-top:3px">${p.look?p.look+' · ':''}${new Date(p.t).toLocaleDateString([], {month:'short',day:'numeric'})}</div></div>`).join('')
-    + '</div><p style="font-size:11px;color:var(--ivory-dim);margin-top:8px">Saved on your device only, with dates — snap a look in the try-on (◉) to add it. Track how your looks evolve.</p>';
+    + '</div><p style="font-size:11px;color:var(--ivory-dim);margin-top:8px">Saved on your device only, with dates, snap a look in the try-on (◉) to add it. Track how your looks evolve.</p>';
 }
 if(typeof REFERENCES!=='undefined'){
-  REFERENCES.push(['Colour theory','Undertone-based colour matching (warm / cool / neutral / olive) — standard cosmetic colour theory for foundation, lip and blush families.']);
+  REFERENCES.push(['Colour theory','Undertone-based colour matching (warm / cool / neutral / olive), standard cosmetic colour theory for foundation, lip and blush families.']);
   REFERENCES.push(['Face-shape balancing','Image-consulting practice: blush, brow and contour placement chosen to balance the face\'s proportions.']);
 }
 function bindAccessibleAction(el, cb){
@@ -3552,7 +3552,7 @@ $$('#sodiumSeg .chip').forEach(c=>c.addEventListener('click',()=>{ $$('#sodiumSe
 
 /* --- 30-day programs --- */
 const PROGRAMS=[
-  {id:'skin', name:'Skin Reset', glyph:'○', blurb:'SPF, retinoid and sleep — the strongest-evidence skin stack.',
+  {id:'skin', name:'Skin Reset', glyph:'○', blurb:'SPF, retinoid and sleep, the strongest-evidence skin stack.',
    tasks:['SPF 30+ every morning','Gentle cleanse AM/PM','Use a simple routine that your skin tolerates','7–9h sleep','Drink according to your needs']},
   {id:'jaw', name:'Jaw & Posture', glyph:'◢', blurb:'Comfortable posture and consistent rest. No structural change is promised.',
    tasks:['Gentle posture practice if comfortable','Comfortable movement break','Relax your jaw; stop for discomfort','Sleep on your back','Low-sodium day']},
@@ -3584,7 +3584,7 @@ function openProgram(id){
     ${active?`<div style="font-family:var(--display);font-size:20px;color:var(--gold);margin:10px 0">Day ${day} of 30</div>`:''}
     <h4>Daily checklist</h4>
     <ol>${pr.tasks.map(t=>`<li>${t}</li>`).join('')}</ol>
-    ${milestone?`<p style="font-family:var(--display);font-style:italic;color:var(--gold);font-size:17px">Day ${day} milestone — re-scan and share your progress card.</p>`:''}
+    ${milestone?`<p style="font-family:var(--display);font-style:italic;color:var(--gold);font-size:17px">Day ${day} milestone, re-scan and share your progress card.</p>`:''}
     <div class="btn-row" style="margin-top:16px">
       ${active
         ? `<button class="btn" onclick="shareProgress()">Share progress</button><button class="btn ghost" onclick="store.set('program',null);document.getElementById('programModal').classList.remove('on');renderPrograms();">Leave program</button>`
@@ -3598,7 +3598,7 @@ $('#programModal') && $('#programModal').addEventListener('click', e=>{ if(e.tar
 /* --- Future-you preview (client-side, illustrative) --- */
 function openFuture(){
   const photos=store.get('photos',[]), body=$('#futureBody');
-  if(!photos.length){ body.innerHTML='<p class="lede">Do a scan first — it saves a photo — then I can preview a clearer-skin version here.</p>'; $('#futureModal').classList.add('on'); return; }
+  if(!photos.length){ body.innerHTML='<p class="lede">Do a scan first, it saves a photo, then I can preview a clearer-skin version here.</p>'; $('#futureModal').classList.add('on'); return; }
   body.innerHTML='<p class="lede">Rendering…</p>';
   const img=new Image();
   img.onload=()=>{
@@ -3611,9 +3611,9 @@ function openFuture(){
     body.innerHTML=`<div style="display:flex;gap:10px">
       <div style="flex:1;text-align:center"><img src="${c1.toDataURL('image/jpeg',0.85)}" style="width:100%;border-radius:10px;border:1px solid var(--line)"/><div style="font-size:10px;color:var(--ivory-dim);margin-top:6px;text-transform:uppercase;letter-spacing:.1em">Now</div></div>
       <div style="flex:1;text-align:center"><img src="${c2.toDataURL('image/jpeg',0.85)}" style="width:100%;border-radius:10px;border:1px solid var(--gold)"/><div style="font-size:10px;color:var(--gold);margin-top:6px;text-transform:uppercase;letter-spacing:.1em">With consistency</div></div></div>
-      <p style="font-size:11px;color:var(--ivory-dim);margin-top:12px">Illustrative — clearer, brighter, calmer skin from SPF + routine + sleep. Not a structural change and not a promise. Photoreal rendering is a future add-on.</p>`;
+      <p style="font-size:11px;color:var(--ivory-dim);margin-top:12px">Illustrative, clearer, brighter, calmer skin from SPF + routine + sleep. Not a structural change and not a promise. Photoreal rendering is a future add-on.</p>`;
   };
-  img.onerror=()=>{ body.innerHTML='<p class="lede">Couldn\'t load your photo — try another scan.</p>'; };
+  img.onerror=()=>{ body.innerHTML='<p class="lede">Couldn\'t load your photo, try another scan.</p>'; };
   img.src=photos[photos.length-1].url;
   $('#futureModal').classList.add('on');
 }
@@ -3625,17 +3625,17 @@ $('#futureModal') && $('#futureModal').addEventListener('click', e=>{ if(e.targe
 function exportRows(s){
   const g=(typeof identityGender==='function'?identityGender():'male');
   const list=g==='female'?HAIR_WOMEN:HAIR_MEN;
-  const shape=s.shape?(SHAPE_NAME[s.shape]||s.shape):'—';
-  const cuts=s.shape?((HAIR_MATCH[s.shape]||{})[g==='female'?'women':'men']||[]).slice(0,4).map(id=>(list.find(h=>h.id===id)||{}).name).filter(Boolean).join(', '):'—';
+  const shape=s.shape?(SHAPE_NAME[s.shape]||s.shape):'-';
+  const cuts=s.shape?((HAIR_MATCH[s.shape]||{})[g==='female'?'women':'men']||[]).slice(0,4).map(id=>(list.find(h=>h.id===id)||{}).name).filter(Boolean).join(', '):'-';
   const notes=[s.redLevel>55?'redness':'', s.oilPct>55?'oily T-zone':'', s.blemish>=22?'breakouts':'', (s.skin!=null&&s.skin<60)?'uneven tone':''].filter(Boolean).join(', ')||'clear';
-  return [['Face shape',shape],['Suggested cuts',cuts||'—'],['Undertone',s.undertone||'—'],['Skin tone (approx)',s.ita!=null?('ITA '+s.ita+'°'):'—'],['Skin notes',notes],['Teeth shade',s.teeth!=null?(s.teeth+'/100'):'—']];
+  return [['Face shape',shape],['Suggested cuts',cuts||'-'],['Undertone',s.undertone||'-'],['Skin tone (approx)',s.ita!=null?('ITA '+s.ita+'°'):'-'],['Skin notes',notes],['Teeth shade',s.teeth!=null?(s.teeth+'/100'):'-']];
 }
 function openExport(){
   const s=lastScan(), body=$('#exportBody');
   if(!s){ body.innerHTML='<p class="lede">Do a scan first, then I can build your barber/derm sheet.</p>'; $('#exportModal').classList.add('on'); return; }
   body.innerHTML='<div class="diag" style="display:grid;grid-template-columns:1fr auto;gap:8px 14px">'
     + exportRows(s).map(r=>`<div class="k">${r[0]}</div><div class="v" style="font-size:13px;text-align:right;max-width:60vw">${r[1]}</div>`).join('')
-    + '</div><p style="font-size:11px;color:var(--ivory-dim);margin-top:10px">Cosmetic guidance from an on-device scan — not a diagnosis. A starting point for the conversation.</p>';
+    + '</div><p style="font-size:11px;color:var(--ivory-dim);margin-top:10px">Cosmetic guidance from an on-device scan, not a diagnosis. A starting point for the conversation.</p>';
   $('#exportModal').classList.add('on');
 }
 function wrapText(ctx,text,x,y,maxW,lh){ const words=(''+text).split(' '); let line='',yy=y; words.forEach(w=>{ const t=line+w+' '; if(ctx.measureText(t).width>maxW&&line){ ctx.fillText(line.trim(),x,yy); line=w+' '; yy+=lh; } else line=t; }); ctx.fillText(line.trim(),x,yy); return yy; }
@@ -3648,7 +3648,7 @@ function exportShare(){
   x.textAlign='left'; let y=280;
   exportRows(s).forEach(r=>{ x.fillStyle='#C9A86A'; x.font='600 22px Inter,Arial,sans-serif'; x.fillText(r[0].toUpperCase(),90,y);
     x.fillStyle='#F2EDE4'; x.font='400 34px Inter,Arial,sans-serif'; const yy=wrapText(x,r[1],90,y+42,900,42); y=yy+56; });
-  x.textAlign='center'; x.fillStyle='#8b857a'; x.font='400 20px Inter,Arial,sans-serif'; x.fillText('Cosmetic guidance from an on-device scan — not a diagnosis.',540,1300);
+  x.textAlign='center'; x.fillStyle='#8b857a'; x.font='400 20px Inter,Arial,sans-serif'; x.fillText('Cosmetic guidance from an on-device scan, not a diagnosis.',540,1300);
   c.toBlob(async(blob)=>{ if(!blob){ toast('Couldn\'t build sheet'); return; } const file=new File([blob],'chisel-sheet.png',{type:'image/png'});
     try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'My Chisel sheet'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
     const u=URL.createObjectURL(blob),a=document.createElement('a'); a.href=u; a.download='chisel-sheet.png'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); toast('Sheet saved');
@@ -3663,8 +3663,8 @@ bindIconButtons();
 /* ================= Paywall (RevenueCat + Google Play Billing) ================= */
 /* Fill these two from your RevenueCat dashboard (see PLAY_STORE.md / paywall plan).
    Until RC_API_KEY is set + the native SDK is installed, the app stays free-tier
-   and the paywall shows a friendly "store unavailable" message — nothing breaks. */
-const RC_API_KEY = '';                 // RevenueCat PUBLIC Android SDK key — safe to embed client-side
+   and the paywall shows a friendly "store unavailable" message, nothing breaks. */
+const RC_API_KEY = '';                 // RevenueCat PUBLIC Android SDK key, safe to embed client-side
 const RC_ENTITLEMENT_ID = 'premium';   // the entitlement id you create in RevenueCat
 let _rc=null, rcReady=false;
 function rcPlugin(){ return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Purchases) || null; }
@@ -3693,7 +3693,7 @@ function openPaywall(){
 function closePaywall(){ $('#paywall').classList.remove('on'); }
 async function renderOfferings(){
   const el=$('#paywallOfferings');
-  if(!rcReady || !_rc){ el.innerHTML='<p class="lede">The store isn\'t available here — it activates in the installed app. Free photoreal renders stay limited by server allowance; premium unlocks additional renders.</p>'; return; }
+  if(!rcReady || !_rc){ el.innerHTML='<p class="lede">The store isn\'t available here, it activates in the installed app. Free photoreal renders stay limited by server allowance; premium unlocks additional renders.</p>'; return; }
   try{
     const off=await _rc.getOfferings(); const cur=(off&&off.current)||off||{}; const pkgs=(cur&&cur.availablePackages)||[];
     if(!pkgs.length){ el.innerHTML='<p class="lede">No offers available right now.</p>'; return; }
@@ -3705,14 +3705,14 @@ async function renderOfferings(){
       card.querySelector('button').addEventListener('click', ()=>purchase(pkg));
       el.appendChild(card);
     });
-  }catch(e){ console.warn('renderOfferings', e); el.innerHTML='<p class="lede">Couldn\'t load offers — try again shortly.</p>'; }
+  }catch(e){ console.warn('renderOfferings', e); el.innerHTML='<p class="lede">Couldn\'t load offers, try again shortly.</p>'; }
 }
 async function purchase(pkg){
   if(!window.CHISEL_RELEASE_CONFIG?.billingEnabled || !rcReady || !_rc){ toast('Store unavailable here'); return; }
   try{ const result=await _rc.purchasePackage({ aPackage: pkg });
     if(!hasPremiumEntitlement(result)){ toast('Premium is not active yet. Check your purchase status before trying again.'); return; }
-    toast('You\'re in — enjoy Premium'); closePaywall(); }
-  catch(e){ if(e && (e.userCancelled||e.code==='PURCHASE_CANCELLED')) return; console.warn('purchase', e); toast('Purchase didn\'t go through — try again'); }
+    toast('You\'re in, enjoy Premium'); closePaywall(); }
+  catch(e){ if(e && (e.userCancelled||e.code==='PURCHASE_CANCELLED')) return; console.warn('purchase', e); toast('Purchase didn\'t go through, try again'); }
 }
 $('#goPremiumBtn') && $('#goPremiumBtn').addEventListener('click', openPaywall);
 if(!window.CHISEL_RELEASE_CONFIG?.billingEnabled && $('#goPremiumBtn')) $('#goPremiumBtn').hidden=true;
@@ -3723,7 +3723,7 @@ $('#paywallRestore') && $('#paywallRestore').addEventListener('click', async ()=
   try{ const result=await _rc.restorePurchases();
     if(!hasPremiumEntitlement(result)){ toast('No active Premium purchase was found.'); return; }
     toast('Purchases restored'); closePaywall(); }
-  catch(e){ console.warn('restore', e); toast('Couldn\'t restore — try again'); }
+  catch(e){ console.warn('restore', e); toast('Couldn\'t restore, try again'); }
 });
 initRevenueCat();
 

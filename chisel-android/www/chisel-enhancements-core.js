@@ -65,7 +65,7 @@
         'Keep sleep, hydration and stress notes beside scans to spot personal patterns.'
       ],
       escalation,
-      disclaimer: 'Cosmetic and educational guidance only — this is not a diagnosis or a promise to treat acne.'
+      disclaimer: 'Cosmetic and educational guidance only, this is not a diagnosis or a promise to treat acne.'
     };
   }
 

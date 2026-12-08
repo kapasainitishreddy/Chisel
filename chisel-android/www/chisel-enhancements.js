@@ -192,7 +192,7 @@
         <div id="chl-body-preview-wrap" hidden>
           <label class="chl-field"><span>Illustrative preview strength</span><input id="chl-body-slider" type="range" min="0" max="12" value="0"><output id="chl-body-slider-out">0%</output></label>
           <canvas id="chl-body-preview" class="chl-canvas"></canvas>
-          <p class="chl-note">Illustrative visualization only — not a prediction, target, health score or promise of body change.</p>
+          <p class="chl-note">Illustrative visualization only, not a prediction, target, health score or promise of body change.</p>
         </div>
       </section>`;
   }

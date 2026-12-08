@@ -116,6 +116,7 @@
     // Text and Start remain available when an optional illustration fails.
     try{if(root.ChiselTrainerDemos&&first)root.ChiselTrainerDemos.render(first,$('#ctv2PreviewDemo',preview),{reducedMotion:root.matchMedia&&root.matchMedia('(prefers-reduced-motion: reduce)').matches});}catch{safeText($('#ctv2PreviewDemo',preview),'Follow the written technique below.');}
     const back=$('#ctv2PreviewBack',preview);back.onclick=closePreview;$('#ctv2VoiceToggle',preview).onclick=toggleVoice;$('#ctv2StartRoutine',preview).onclick=()=>{closePreview();launchSession(id);};const noTouch=$('#ctv2NoTouch',preview);if(noTouch)noTouch.onclick=()=>{closePreview();openRoutinePreview('release');};updateVoiceButtons();back.focus({preventScroll:true});
+    try{root.dispatchEvent(new root.CustomEvent('chisel:routine-preview',{detail:{sessionId:id}}));}catch{}
   }
   function matchesCategory(id,category){
     const session=core()&&core().SESSIONS&&core().SESSIONS[id];if(!session)return false;

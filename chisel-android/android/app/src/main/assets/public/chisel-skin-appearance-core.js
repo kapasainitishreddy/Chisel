@@ -96,7 +96,7 @@ function buildAppearanceSummary(metrics){
     confidence,
     headline:confidence>=75?'Photo sampling checks passed':confidence>=50?'Usable with caution':'Retake for a cleaner comparison',
     compareRule:'Compare again in matched lighting, camera distance, angle and expression. Look for repeated trends rather than one-photo changes.',
-    disclaimer:'Cosmetic appearance signals only — not a diagnosis, disease screen, or measurement of skin health.'
+    disclaimer:'Cosmetic appearance signals only, not a diagnosis, disease screen, or measurement of skin health.'
   };
 }
 return{METRIC_DEFS,analyzePixelSet,aggregateRegions,buildAppearanceSummary,signalBand};

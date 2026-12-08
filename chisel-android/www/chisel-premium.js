@@ -101,7 +101,7 @@
     return `<section id="${id}" class="chx-trust-strip" aria-label="Chisel trust principles">
       <div class="chx-trust-item"><i class="chx-trust-icon" aria-hidden="true">⌁</i><strong>On-device by default</strong><span>Your core scans and Precision photos stay on this phone.</span></div>
       <div class="chx-trust-item"><i class="chx-trust-icon" aria-hidden="true">±</i><strong>Confidence, not certainty</strong><span>Weak evidence is rejected instead of dressed up as a precise result.</span></div>
-      <div class="chx-trust-item"><i class="chx-trust-icon" aria-hidden="true">◇</i><strong>No attractiveness rating</strong><span>Chisel tracks repeatable appearance signals and actions—not your worth.</span></div>
+      <div class="chx-trust-item"><i class="chx-trust-icon" aria-hidden="true">◇</i><strong>No attractiveness rating</strong><span>Chisel tracks repeatable appearance signals and actions-not your worth.</span></div>
     </section>`;
   }
 
@@ -298,7 +298,7 @@
 
   function refineCopy() {
     root.document.body.classList.add('chx-premium');
-    root.document.title = 'Chisel — Private Glow-Up Tracker';
+    root.document.title = 'Chisel, Private Glow-Up Tracker';
 
     const bootTag = $('#boot .tag');
     if (bootTag) bootTag.textContent = 'Private · precise · yours';
@@ -323,7 +323,7 @@
       label.textContent = 'Tracking Index';
       const card = label.closest('.card');
       if (card && !$('.chx-index-note', card)) {
-        card.insertAdjacentHTML('beforeend', '<p class="chx-index-note">A private consistency indicator—not an attractiveness rating or a measure of personal value.</p>');
+        card.insertAdjacentHTML('beforeend', '<p class="chx-index-note">A private consistency indicator-not an attractiveness rating or a measure of personal value.</p>');
       }
     });
 
@@ -334,7 +334,7 @@
       const lead = $('.lede', analyze);
       if (eyebrow) eyebrow.textContent = 'Private appearance tracking';
       if (heading) heading.innerHTML = 'Measure carefully. <span class="gold">Change intentionally.</span>';
-      if (lead) lead.innerHTML = 'On-device face, skin, hair and teeth analysis with repeatability guidance. Results are cosmetic estimates—not medical diagnosis or laboratory measurements—and weak evidence should be retried.';
+      if (lead) lead.innerHTML = 'On-device face, skin, hair and teeth analysis with repeatability guidance. Results are cosmetic estimates-not medical diagnosis or laboratory measurements-and weak evidence should be retried.';
     }
   }
 

@@ -325,7 +325,7 @@
   function skipExercise(state,now=0){
     if(!state||state.completed)return state;
     const next={...state,exerciseIndex:state.exerciseIndex+1,rep:0,skippedExercises:(state.skippedExercises||0)+1,holdStartedAt:0,heldMs:0,minHoldScore:100,lastSampleAt:Number.isFinite(now)?now:state.lastSampleAt,needsRelease:false,releaseMs:0,restUntil:0,event:'exercise',correction:'Exercise skipped'};
-    if(next.exerciseIndex>=next.exerciseIds.length){next.exerciseIndex=state.exerciseIndex;next.event='skip-end';next.correction='Last movement — stop when you are ready';}
+    if(next.exerciseIndex>=next.exerciseIds.length){next.exerciseIndex=state.exerciseIndex;next.event='skip-end';next.correction='Last movement, stop when you are ready';}
     return finish(next,{accepted:false,score:null,correction:next.correction,tracking:'guided'});
   }
   const sessionRequiresHand=id=>!!(SESSIONS[id]&&SESSIONS[id].exerciseIds.some(key=>{const item=exerciseById(key);return item&&item.tracking===FORM_TRACKING.HAND;}));
@@ -398,6 +398,7 @@ if(typeof window!=='undefined'&&typeof document!=='undefined'){
       {id:'compare',deps:['looks'],run:async()=>{
       addCss('chisel-pro-tools.css');await addScript('chisel-comparison-shared.js');await addScript('chisel-compare-tools.js');if(window.ChiselCompareTools)window.ChiselCompareTools.install();
       }},
+      {id:'design',deps:['trainer','theme'],run:async()=>{addCss('chisel-design-v3.css');await addScript('chisel-exercise-guide.js');await addScript('chisel-design-v3.js');if(window.ChiselDesignV3)window.ChiselDesignV3.install();}},
       {id:'completion',deps:[],run:async()=>{await addScript('chisel-programs.js');await addScript('chisel-private-archive.js');await addScript('chisel-discussion-export.js');await addScript('chisel-completion-ui.js');window.ChiselCompletionUI.install();}},
     ],(id,state)=>{if(state.status==='failed')console.warn('[Chisel feature unavailable]',id,state.message);}).then(result=>{
       window.CHISEL_RUNTIME_STATUS=result;

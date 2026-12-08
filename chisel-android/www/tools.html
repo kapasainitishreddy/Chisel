@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>Free Face Tools — Chisel</title>
-<meta name="description" content="Free, private, no-signup face tools: canthal tilt, facial symmetry and face shape — measured on your device by Chisel."/>
+<title>Free Face Tools, Chisel</title>
+<meta name="description" content="Free, private, no-signup face tools: canthal tilt, facial symmetry and face shape, measured on your device by Chisel."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -42,7 +42,7 @@
   <div class="tag">Free face tools · private · no signup</div>
 
   <h1>Measure your face. <em>No rating. No login.</em></h1>
-  <p class="lede">Upload a straight-on selfie and get three real measurements — <b>canthal tilt</b>, <b>facial symmetry</b>, and <b>face shape</b> — computed entirely in your browser. Your photo never leaves your device.</p>
+  <p class="lede">Upload a straight-on selfie and get three real measurements, <b>canthal tilt</b>, <b>facial symmetry</b>, and <b>face shape</b>, computed entirely in your browser. Your photo never leaves your device.</p>
 
   <div class="card gold">
     <div class="eyebrow">Try it</div>
@@ -55,18 +55,18 @@
   <div id="results" class="card hidden">
     <div class="eyebrow">Your measurements</div>
     <div class="metrics" id="metrics"></div>
-    <div class="muted">These are geometric estimates from a 2D photo — indicative, not clinical. The full app adds skin, teeth, hair, jaw, bloat and evidence-graded routines, with progress tracking over time.</div>
+    <div class="muted">These are geometric estimates from a 2D photo, indicative, not clinical. The full app adds skin, teeth, hair, jaw, bloat and evidence-graded routines, with progress tracking over time.</div>
   </div>
 
   <div class="card" style="text-align:center">
     <div class="eyebrow" style="justify-self:center">Go further</div>
     <h2 style="font-family:var(--display);font-weight:600;font-size:26px;margin:6px 0 8px">Get the full analysis in Chisel</h2>
-    <p class="lede" style="margin:0 auto 16px">Live camera scan, skin & teeth reads, hairstyle/beard try-on, evidence-backed routines, and a progress tracker — all on-device.</p>
+    <p class="lede" style="margin:0 auto 16px">Live camera scan, skin & teeth reads, hairstyle/beard try-on, evidence-backed routines, and a progress tracker, all on-device.</p>
     <a class="btn solid" href="#" id="getApp">Get Chisel</a>
   </div>
 
   <footer>
-    Runs on Google MediaPipe in your browser. No image is uploaded or stored. Cosmetic &amp; educational — not medical advice.
+    Runs on Google MediaPipe in your browser. No image is uploaded or stored. Cosmetic &amp; educational, not medical advice.
     See how scores are computed in the app's <b>How scoring works</b> screen.
   </footer>
 </div>
@@ -112,11 +112,11 @@ function analyze(pts,W,H){
   return {canthal,symPct,shape};
 }
 function render(m){
-  const tilt = m.canthal>2 ? 'Positive (outer corner higher) — often read as alert/striking.' : m.canthal<-2 ? 'Negative (outer corner lower).' : 'Neutral / near-level.';
+  const tilt = m.canthal>2 ? 'Positive (outer corner higher), often read as alert/striking.' : m.canthal<-2 ? 'Negative (outer corner lower).' : 'Neutral / near-level.';
   $('#metrics').innerHTML=`
-    <div class="metric"><div class="k">Canthal tilt</div><div class="v">${m.canthal.toFixed(1)}°</div><div class="d">${tilt} Bone-set — not trainable.</div></div>
+    <div class="metric"><div class="k">Canthal tilt</div><div class="v">${m.canthal.toFixed(1)}°</div><div class="d">${tilt} Bone-set, not trainable.</div></div>
     <div class="metric"><div class="k">Facial symmetry</div><div class="v">${m.symPct}/100</div><div class="d">Left/right balance of paired features. Mild asymmetry is universal and largely structural.</div></div>
-    <div class="metric"><div class="k">Face shape</div><div class="v">${m.shape}</div><div class="d">Drives which haircuts & beard styles balance your proportions — try them live in the app.</div></div>`;
+    <div class="metric"><div class="k">Face shape</div><div class="v">${m.shape}</div><div class="d">Drives which haircuts & beard styles balance your proportions, try them live in the app.</div></div>`;
   $('#results').classList.remove('hidden');
 }
 $('#file').addEventListener('change', async e=>{
@@ -128,10 +128,10 @@ $('#file').addEventListener('change', async e=>{
     await img.decode();
     statusEl.textContent='Measuring…';
     const res=kit.detect(img);
-    if(!res||!res.faceLandmarks||!res.faceLandmarks.length){ statusEl.textContent='No face detected — try a clearer, front-on photo.'; return; }
+    if(!res||!res.faceLandmarks||!res.faceLandmarks.length){ statusEl.textContent='No face detected, try a clearer, front-on photo.'; return; }
     render(analyze(res.faceLandmarks[0], img.naturalWidth, img.naturalHeight));
-    statusEl.textContent='Done — measured on your device.';
-  }catch(err){ console.warn(err); statusEl.textContent='Something went wrong — try another photo.'; }
+    statusEl.textContent='Done, measured on your device.';
+  }catch(err){ console.warn(err); statusEl.textContent='Something went wrong, try another photo.'; }
 });
 </script>
 </body>

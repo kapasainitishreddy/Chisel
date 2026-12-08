@@ -16,7 +16,7 @@ try{
  await page.setRequestInterception(true);
  page.on('request',r=>r.url().startsWith(process.argv[2]||'http://127.0.0.1:4173')?r.continue():r.abort());
  await Promise.all([page.waitForNavigation({waitUntil:'load'}),page.click('a[href="privacy-policy.html"]')]);
- checks.offlinePolicy=await page.evaluate(()=>document.title==='Chisel — Privacy Policy'&&document.body.textContent.includes('Live app storage is not encrypted')&&document.body.textContent.includes('Notifications (optional)'));
+ checks.offlinePolicy=await page.evaluate(()=>document.title==='Chisel, Privacy Policy'&&document.body.textContent.includes('Live app storage is not encrypted')&&document.body.textContent.includes('Notifications (optional)'));
  assert.ok(checks.offlinePolicy);
  await page.goBack({waitUntil:'load'});
  checks.returnToApp=await page.evaluate(()=>typeof go==='function'&&document.title.startsWith('Chisel'));
