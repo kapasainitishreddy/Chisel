@@ -128,3 +128,11 @@ html[data-chisel-design="v3"] [data-screen] h2.section::before{content:"";displa
 .hero>div>.cps-reel,.hero .cps-reel{order:3!important;margin-top:16px}
 html[data-chisel-design="v3"]:not(#_):not(#__) #arCoachHud .ctv2-actions{display:grid!important;grid-template-columns:1.3fr 1fr 1fr!important;gap:10px!important}
 html[data-chisel-design="v3"] #arCoachHud .ctv2-actions button{min-height:50px!important;padding:0 8px!important;width:auto!important;margin:0!important}
+html[data-chisel-design="v3"]:not(#_):not(#__) #arCoachHud #arCoachRep{display:inline-block;transform:translateY(-10px)}
+/* flat layout: no boxed cards, hairline dividers, underline chips */
+html[data-chisel-design="v3"]:not(#_):not(#__) [data-screen] :is(.card,details.cs-disclosure,.cs-card,.row){background:transparent!important;border-left:0!important;border-right:0!important;border-radius:0!important;box-shadow:none!important}
+html[data-chisel-design="v3"]:not(#_):not(#__) [data-screen] .card{border-top:0!important;border-bottom:0!important;padding-left:0!important;padding-right:0!important}
+html[data-chisel-design="v3"]:not(#_):not(#__) [data-screen] :is(details.cs-disclosure,.row){border-top:1px solid #3A2646!important;border-bottom:0!important}
+html[data-chisel-design="v3"]:not(#_):not(#__) [data-screen] :is(.chip,.cps-chip,.filter-chip,[data-filter],[data-dur]){background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;padding:8px 4px!important;box-shadow:none!important}
+html[data-chisel-design="v3"]:not(#_):not(#__) [data-screen] :is(.chip.on,.chip[aria-pressed="true"],[data-dur].on,[data-filter].on,[data-filter][aria-pressed="true"]){border-bottom-color:#FF6A3D!important}
+html[data-chisel-design="v3"]:not(#_):not(#__) [data-screen] select{background:transparent!important;border:0!important;border-bottom:1px solid #3A2646!important;border-radius:0!important}

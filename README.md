@@ -42,6 +42,40 @@ synthetic identity and deterministically reject the gallery read until its
 retry UI is ready. The corrected main run passed; earlier failed runs are
 recorded in [test status](docs/TEST_STATUS.md).
 
+## Progress on branch feat/face-structure-neck-trainer
+
+Done
+- Ember design: dark cinematic theme, Sora only, one ember accent, distinct lit portrait per screen, bold type, jaw-arc signature, Sessions reel on Today and Routines.
+- Motion: title card, word-by-word headline reveal, parallax, cross-fades. Respects reduced motion.
+- Light mode: cream palette, follows the phone setting when Theme is System. Camera and trainer stay dark. Source for the generated sheet is `chisel-android/tools/light.src.css`.
+- Flat layout: no boxed cards, hairline dividers, underline chips, in both modes.
+- Camera trainer: MediaPipe face tracking, jaw landmark overlay, HUD (pill, form, phase, reps, Pause/Skip/End), exercise guides with safety copy.
+- Sound cues: synthesized with Web Audio (rep tick, next-exercise cue, finish chime). They play only when the trainer Voice toggle is on.
+- Tests: 360 pass. Build validates.
+
+Checked
+- Real renders in headless Chrome for every main screen in dark, most in light.
+- The live camera screen was run with a fake webcam feed (a stock portrait). The model tracked the face and drew the overlay.
+
+Not done or not verified
+- No test on a real phone or Android build. Rep counting and form feedback on a moving person are untested.
+- Sound has not been listened to.
+- Motion has been seen only as captured frames.
+- Portraits are Pexels stock photos (free-use licence, not open source). They are placeholders.
+- No filmed exercise video.
+- Exercise evidence for face and neck work is weak. Copy must not promise changes in how a face looks.
+
+Next
+1. Replace the stock portraits with licensed images or a shoot of your own, and add credits to NOTICE.
+2. Run on a real phone (front camera, daylight and indoor light) and tune form thresholds.
+3. Listen to the sound cues and adjust volume.
+4. Decide on opening a PR to main. None is open.
+
+Needs Sai
+- Licensed photos or his own shoot (and permission for any person shown).
+- A phone test, or a go-ahead for a debug APK.
+- The decision to open a PR to main.
+
 ## Privacy and release limits
 
 Live WebView records and saved looks are not encrypted at rest. Encrypted

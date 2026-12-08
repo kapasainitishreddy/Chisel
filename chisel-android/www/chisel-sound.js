@@ -12,5 +12,6 @@
     new MutationObserver(function(){var v=el.textContent;if(v!==last){var o=last;last=v;fn(v,o);}}).observe(el,{childList:true,characterData:true,subtree:true});return true;}
   var n=0;(function mount(){var a=watch('ctv2CleanReps',function(v,o){if(Number(v)>Number(o))play('rep');}),b=watch('arCoachRep',function(){play('next');});
     if(++n<40)setTimeout(mount,1000);})();
+  var doneKey='';window.addEventListener('chisel:coach-state',function(e){var st=e&&e.detail&&e.detail.state;if(st&&st.completed){var k=st.sessionId+':'+st.startedAt;if(k!==doneKey){doneKey=k;play('done');}}});
   window.ChiselSound={play:play};
 })();
