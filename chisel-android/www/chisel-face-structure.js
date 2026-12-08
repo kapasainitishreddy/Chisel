@@ -147,6 +147,19 @@
     return result(true,'Position reached. Hold it, breathe, shoulders down',score,neutral);
   }
 
+  /*
+   * Cue shown when the face is lost. Tracking drops at deep turns (about 45 degrees and beyond) and with a
+   * very wide open mouth, so tell the user how to recover instead of leaving a silent dropout.
+   * lastPose is the last good pose in the display frame; null when unknown.
+   */
+  function trackingLostCue(lastPose){
+    const p=lastPose;
+    if(p&&Math.abs(p.yaw)>=28)return{big:'TURN BACK A LITTLE',sub:`Ease your head back toward the ${p.yaw>0?'left':'right'} until your face is visible`,reason:'turn'};
+    if(p&&Math.abs(p.roll)>=22)return{big:'TILT BACK A LITTLE',sub:'Bring your head a little more upright so your face is visible',reason:'tilt'};
+    if(p&&Math.abs(p.pitch)>=22)return{big:p.pitch>0?'LOWER YOUR CHIN':'LIFT YOUR CHIN',sub:'Keep your face in view of the camera',reason:'pitch'};
+    return{big:'FACE NOT FOUND',sub:'Face the camera, close your mouth a little and keep your face in the guide',reason:'lost'};
+  }
+
   /* ---------- Live canvas overlay ---------- */
   function drawStructure(ctx,pts,w,h,opts={}){
     if(!ctx||!Array.isArray(pts)||!pts.length)return false;
@@ -274,5 +287,5 @@
     const L=demoLayers(exercise,options),name=esc(exercise&&exercise.name||'Face structure demonstration');
     return `<svg class="fs-demo" viewBox="0 0 240 210" role="img" aria-label="${name} face structure demonstration" data-region="${esc(L.key)}" data-reduced-motion="${L.reduced?'true':'false'}">${L.scene}<text class="fs-label" x="120" y="207" text-anchor="middle">${L.label}</text></svg>`;
   }
-  return{GROUPS,REGION_GROUPS,REGION_LABEL,regionKey,groupsFor,neckGeometry,headPose,evaluateNeck,drawStructure,demoSvg,demoLayers,loadedCount};
+  return{GROUPS,REGION_GROUPS,REGION_LABEL,regionKey,groupsFor,neckGeometry,headPose,evaluateNeck,drawStructure,demoSvg,demoLayers,loadedCount,trackingLostCue};
 });

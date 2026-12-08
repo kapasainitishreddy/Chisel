@@ -104,3 +104,10 @@ test('pitch baseline is subtracted so a phone held high or low still reads neutr
   const adj = fs.headPose(p, { mirrored: false, pitchBaseline: raw.pitch });
   assert.ok(Math.abs(adj.pitch) <= 0.1, String(adj.pitch));
 });
+
+test('tracking-lost cue tells the user how to recover', () => {
+  assert.match(fs.trackingLostCue({ yaw: -40, roll: 0, pitch: 0 }).sub, /right/);
+  assert.match(fs.trackingLostCue({ yaw: 40, roll: 0, pitch: 0 }).sub, /left/);
+  assert.equal(fs.trackingLostCue({ yaw: 0, roll: 30, pitch: 0 }).reason, 'tilt');
+  assert.equal(fs.trackingLostCue(null).reason, 'lost');
+});

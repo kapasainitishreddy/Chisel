@@ -1377,7 +1377,7 @@ function renderARCoachHud(now){
   $('#arCoachProgress').style.width=Math.round(arCoachProgress(ex,now)*100)+'%';
   $('#camMeta').textContent=`${ex.name} · AR coach`;
 }
-let _neckPitchSamples=[];
+let _neckPitchSamples=[], _lastNeckPose=null;
 function neckPitchBaseline(d){
   /* Resting pitch depends on how the phone is held: use the median of the first neutral frames of the session. */
   if(_neckPitchSamples.length<12&&window.ChiselFaceStructure){const p=window.ChiselFaceStructure.headPose(d.pts,{aspect:(cam&&cam.videoWidth>0)?cam.videoHeight/cam.videoWidth:1,mirrored:facing==='user'});if(p)_neckPitchSamples.push(p.pitch);}
@@ -1391,6 +1391,7 @@ function trainStep(d){
   if(_arDemoUntil>now){renderARCoachHud(now);setGuideMsg('','WATCH THE TECHNIQUE');return;}
   const ex=AR_COACH.currentExercise(before);
   const signals=AR_COACH.signalsFromLandmarks(d.pts,(cam&&cam.videoWidth>0)?{width:cam.videoWidth,height:cam.videoHeight}:undefined,{mirrored:facing==='user',pitchBaseline:neckPitchBaseline(d)});
+  _lastNeckPose=signals&&signals.pose||_lastNeckPose;
   const pose=(ex&&ex.kind==='neck')?{frontal:true,msg:''}:quickPose(d); signals.frontal=pose.frontal;
   const hands=massageMode?readHands():null;
   if(ex&&ex.tracking==='hand-guided'){
@@ -1997,7 +1998,8 @@ function meshLoop(){
   } else {
     if(active){
       _miss++;
-      if(_miss>10){ _lockAt=0; setGuideMsg('', trainMode?'CENTER YOUR FACE — JAW TRAINING':'CENTER YOUR FACE IN THE OVAL'); }
+      if(trainMode&&_miss>4&&window.ChiselFaceStructure){const cue=window.ChiselFaceStructure.trackingLostCue(_lastNeckPose);setGuideMsg(cue.big,cue.sub);}
+      else if(_miss>10){ _lockAt=0; setGuideMsg('', trainMode?'CENTER YOUR FACE — JAW TRAINING':'CENTER YOUR FACE IN THE OVAL'); }
     }
     if(!inAffirm) drawGuide();
   }
