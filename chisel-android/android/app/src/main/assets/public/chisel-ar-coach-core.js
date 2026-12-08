@@ -329,7 +329,50 @@
     return finish(next,{accepted:false,score:null,correction:next.correction,tracking:'guided'});
   }
   const sessionRequiresHand=id=>!!(SESSIONS[id]&&SESSIONS[id].exerciseIds.some(key=>{const item=exerciseById(key);return item&&item.tracking===FORM_TRACKING.HAND;}));
-  return{SAFETY_COPY,NECK_SAFETY,FORM_TRACKING,EXERCISES,SESSIONS,ROUTINES,MASSAGE_REGIONS,exerciseById,signalsFromLandmarks,scoreForm,evaluateForm,createState,currentExercise,advanceState,skipExercise,handPathForExercise,evaluateHandMovement,loadHandLandmarker,sessionRequiresHand};
+
+  /*
+   * Muscle guide: which muscles each movement asks to contract, in plain
+   * names, plus the face region used for the camera highlight. Engagement is
+   * ESTIMATED from landmark movement only. It is not a medical measurement.
+   */
+  const MUSCLE_GUIDE = {
+    'chin-tuck':{muscles:['Deep neck flexors'],region:'neck'},
+    'deep-neck-nod':{muscles:['Deep neck flexors'],region:'neck'},
+    'neutral-head':{muscles:['Deep neck flexors','Neck extensors'],region:'neck'},
+    'neck-length':{muscles:['Neck extensors'],region:'neck'},
+    'cheek-raise':{muscles:['Zygomaticus major','Levator labii'],region:'cheek'},
+    'happy-cheeks':{muscles:['Zygomaticus major','Orbicularis oculi'],region:'cheek'},
+    'relaxed-smile':{muscles:['Zygomaticus major','Risorius'],region:'cheek'},
+    'brow-release':{muscles:['Frontalis'],region:'brow'},
+    'jaw-release':{muscles:['Masseter','Temporalis'],region:'jaw'},
+    'neck-turn-left':{muscles:['Sternocleidomastoid','Scalenes'],region:'neck'},
+    'neck-turn-right':{muscles:['Sternocleidomastoid','Scalenes'],region:'neck'},
+    'neck-tilt-left':{muscles:['Upper trapezius','Scalenes'],region:'neck'},
+    'neck-tilt-right':{muscles:['Upper trapezius','Scalenes'],region:'neck'}
+  };
+  EXERCISES.forEach(ex=>{
+    const guide=MUSCLE_GUIDE[ex.id];
+    if(guide){ ex.muscles=guide.muscles.slice(); ex.muscleRegion=guide.region; }
+    else if(ex.faceRegion){ ex.muscles=['Surface facial muscles']; ex.muscleRegion=ex.faceRegion==='eye-area'||ex.faceRegion==='under-eye'?'brow':ex.faceRegion; }
+  });
+  /*
+   * estimateContraction: 0..1 engagement ESTIMATE from landmark movement.
+   * Position-based moves (align, neck) report kind 'position' instead of a
+   * contraction level; hand-guided moves report kind 'touch'.
+   */
+  function estimateContraction(exercise,signals){
+    if(!exercise)return{level:0,kind:'muscle'};
+    if(exercise.tracking===FORM_TRACKING.HAND)return{level:0,kind:'touch'};
+    if(exercise.kind==='neck')return{level:signals&&signals.pose?1:0,kind:'position'};
+    if(!validSignals(signals))return{level:0,kind:exercise.kind==='align'?'position':'muscle'};
+    if(exercise.kind==='smile'){
+      const lo=exercise.minLift||.05,hi=exercise.maxLift||.3;
+      return{level:clamp((signals.cornerLift-lo)/Math.max(.01,hi-lo),0,1),kind:'muscle'};
+    }
+    if(exercise.kind==='release')return{level:clamp(signals.mouthOpen/.12,0,1),kind:'muscle'};
+    return{level:signals.frontal?.5:0,kind:'position'};
+  }
+  return{SAFETY_COPY,NECK_SAFETY,FORM_TRACKING,EXERCISES,SESSIONS,ROUTINES,MASSAGE_REGIONS,exerciseById,signalsFromLandmarks,scoreForm,evaluateForm,estimateContraction,createState,currentExercise,advanceState,skipExercise,handPathForExercise,evaluateHandMovement,loadHandLandmarker,sessionRequiresHand};
 });
 
 if(typeof window!=='undefined'&&typeof document!=='undefined'){
