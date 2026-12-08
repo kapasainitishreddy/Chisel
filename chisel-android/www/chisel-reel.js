@@ -28,8 +28,7 @@
       var r=build();if(!r)return;
       if(p[0]==='home'){
         var hd=scr.querySelector('.hero'),tgt=null;
-        if(hd){var hs=[].slice.call(hd.querySelectorAll('*')).filter(function(e){return /^Start today$/i.test((e.textContent||'').trim())}).pop();
-          if(hs){var up=hs;while(up&&up.parentNode!==hd)up=up.parentNode;tgt=up;}}
+        var st=scr.querySelector('.cps-start');if(st){st.parentNode.insertBefore(r,st);return;}
         if(tgt)hd.insertBefore(r,tgt);else scr.insertBefore(r,hd?hd.nextSibling:null);
       }else{var first=scr.querySelector('.card');scr.insertBefore(r,first);}
     });
