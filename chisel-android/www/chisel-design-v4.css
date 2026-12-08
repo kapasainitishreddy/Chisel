@@ -1,0 +1,163 @@
+/* Chisel design v4: flat studio layout. One ink primary, outlined secondary, text tertiary.
+   No boxed sections. Primary actions sit at the bottom of the thumb zone. Loaded after v3. */
+html[data-chisel-design="v3"]{--k-bg:#f6f2ea;--k-ink:#1a1713;--k-mute:#675e52;--k-line:#d9d0c2;--k-accent:#a8321a;--k-r:14px}
+html[data-chisel-design="v3"] body,html[data-chisel-design="v3"] #arCoachModal,html[data-chisel-design="v3"] #arCoachModal .panel{background:var(--k-bg)!important;color:var(--k-ink)!important}
+
+/* ---------- buttons: one system ---------- */
+html[data-chisel-design="v3"] :is(.btn,.cps-primary,.cps-secondary,.cxp-focus-btn,.cxp-done-btn,.cxp-action,.cx-studio-btn,.cs-secondary,#cpsTryStyle,#cpsStartSession,.ctv2-start-routine){
+  min-height:56px!important;border-radius:var(--k-r)!important;padding:0 20px!important;font-size:16px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;width:100%!important;box-sizing:border-box;
+  background:transparent!important;color:var(--k-ink)!important;border:1.5px solid var(--k-ink)!important;box-shadow:none!important;background-image:none!important}
+html[data-chisel-design="v3"] :is(.btn.solid,.cps-primary,.cxp-focus-btn,#cpsTryStyle,#cpsStartSession,.ctv2-start-routine,#arCoachModal .ctv2-start-routine){background:var(--k-ink)!important;color:#fff!important;border-color:var(--k-ink)!important}
+html[data-chisel-design="v3"] :is(.btn.solid,.cps-primary,.cxp-focus-btn,#cpsStartSession,.ctv2-start-routine) *{color:#fff!important}
+html[data-chisel-design="v3"] :is(.btn.ghost,.cxp-done-btn){border-color:transparent!important;min-height:48px!important;width:auto!important;justify-content:flex-start!important;padding:0 2px!important;color:var(--k-accent)!important;text-decoration:underline;text-underline-offset:4px}
+html[data-chisel-design="v3"] .btn-row,html[data-chisel-design="v3"] .cxp-focus-actions,html[data-chisel-design="v3"] .analyze-primary{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;grid-template-columns:none!important}
+html[data-chisel-design="v3"] .btn:active,html[data-chisel-design="v3"] .cps-primary:active{transform:scale(.985)}
+html[data-chisel-design="v3"] :is(button,a,summary):focus-visible{outline:2px solid var(--k-accent)!important;outline-offset:3px}
+html[data-chisel-design="v3"] .cps-icon-btn,html[data-chisel-design="v3"] .cps-edit-photo{background:transparent!important;color:var(--k-ink)!important;border:1.5px solid var(--k-line)!important;border-radius:50%!important;width:48px!important;min-height:48px!important;padding:0!important}
+
+/* ---------- flat sections: hairlines instead of boxes ---------- */
+html[data-chisel-design="v3"] :is(.card,.card.gold,.analyze-start,.cx-studio-card,.cxp-hub,.cxp-focus,.cps-home-hero,.cps-start,.cls-panel,.cxp-trust,.cxp-loop,.cxp-value-strip){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+html[data-chisel-design="v3"] :is(.card,.cxp-hub,.cx-studio-card,.cps-start){border-top:1px solid var(--k-line)!important;margin-top:28px!important;padding-top:24px!important}
+html[data-chisel-design="v3"] .hero{padding-top:8px!important}
+html[data-chisel-design="v3"] :is(h1,h2.section){font-size:30px!important;line-height:1.12!important;letter-spacing:-.02em!important;margin:0 0 12px!important}
+html[data-chisel-design="v3"] :is(.card h3,.cxp-title,.cx-studio-title,.cps-start h2){font-size:20px!important;margin:0 0 6px!important}
+html[data-chisel-design="v3"] :is(.lede,.cx-studio-copy,.cps-hero-sub,.v3-hero-sub){font-size:15px!important;line-height:1.5!important;color:var(--k-mute)!important;margin:0 0 16px!important}
+html[data-chisel-design="v3"] .eyebrow{font-size:12px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--k-mute)!important;margin:0 0 8px!important}
+html[data-chisel-design="v3"] details.cs-disclosure{border-top:1px solid var(--k-line)!important;margin-top:20px!important}
+html[data-chisel-design="v3"] details>summary{min-height:56px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;font-size:16px!important;font-weight:600!important;color:var(--k-ink)!important;cursor:pointer;list-style:none}
+html[data-chisel-design="v3"] details>summary::-webkit-details-marker{display:none}
+
+/* ---------- tab bar: flat, no pill ---------- */
+html[data-chisel-design="v3"] nav.tabs{background:var(--k-bg)!important;border:0!important;border-top:1px solid var(--k-line)!important;border-radius:0!important;box-shadow:none!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;transform:none!important;margin:0!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}
+html[data-chisel-design="v3"] nav.tabs .pill{display:none!important}
+html[data-chisel-design="v3"] nav.tabs a{color:var(--k-mute)!important;background:transparent!important;border-radius:0!important;position:relative;min-height:56px!important;font-size:12px!important;font-weight:600!important}
+html[data-chisel-design="v3"] nav.tabs a.active{color:var(--k-ink)!important;background:transparent!important}
+html[data-chisel-design="v3"] nav.tabs a.active::before{content:"";position:absolute;top:-7px;left:22%;right:22%;height:3px;background:var(--k-accent);border-radius:0 0 3px 3px}
+html[data-chisel-design="v3"] nav.tabs a .ico{font-size:18px;color:inherit!important}
+
+/* ---------- Today ---------- */
+html[data-chisel-design="v3"] .cps-home-hero{display:flex!important;flex-direction:column!important;padding:0!important;min-height:0!important;position:relative!important}
+html[data-chisel-design="v3"] .cps-home-hero .cps-add-photo{order:9}
+html[data-chisel-design="v3"] .cps-home-hero h1{font-size:32px!important;margin:6px 0 10px!important}
+html[data-chisel-design="v3"] .cps-home-hero .cps-add-photo{position:static!important;width:auto!important;min-height:48px!important;padding:0!important;border:0!important;background:transparent!important;color:var(--k-accent)!important;text-decoration:underline;text-underline-offset:4px;justify-content:flex-start!important;margin-top:0}
+html[data-chisel-design="v3"] .cps-home-hero .cps-edit-photo{display:none!important}
+html[data-chisel-design="v3"] .cps-start{margin-top:20px!important}
+html[data-chisel-design="v3"] .cs-direct-tools{display:flex!important;flex-direction:column!important;gap:0!important}
+html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row{text-decoration:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;min-height:64px!important;width:100%!important;border:0!important;border-bottom:1px solid var(--k-line)!important;border-radius:0!important;background:transparent!important;color:var(--k-ink)!important;padding:0 2px!important;font-size:17px!important;font-weight:600!important;text-align:left!important}
+html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row *{color:var(--k-ink)!important;background:none!important}
+html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--k-mute);border-top:2px solid var(--k-mute);transform:rotate(45deg)}
+html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row svg{width:22px;height:22px;flex:none}
+html[data-chisel-design="v3"] .cxp-focus{display:flex!important;flex-direction:column!important;gap:12px!important}
+html[data-chisel-design="v3"] .cxp-focus-copy b{font-size:22px!important}
+html[data-chisel-design="v3"] .cxp-actions{display:flex!important;flex-direction:column!important;gap:10px!important}
+
+/* ---------- Scan ---------- */
+html[data-chisel-design="v3"] .analyze-start>div:first-child{display:none!important}
+html[data-chisel-design="v3"] .analyze-start{border-top:0!important;margin-top:8px!important;padding-top:0!important}
+html[data-chisel-design="v3"] .analyze-start h3.display{font-size:22px!important}
+html[data-chisel-design="v3"] #openTrain,html[data-chisel-design="v3"] #csOpenSkin{border-color:var(--k-line)!important}
+html[data-chisel-design="v3"] .cps-style-tabs{display:flex!important;gap:22px!important;border-bottom:1px solid var(--k-line)!important;background:none!important;padding:0!important;border-radius:0!important}
+html[data-chisel-design="v3"] .cps-style-tabs button{min-height:48px!important;width:auto!important;border:0!important;background:transparent!important;color:var(--k-mute)!important;padding:0!important;border-radius:0!important;font-size:15px!important;font-weight:600!important}
+html[data-chisel-design="v3"] .cps-style-tabs button[aria-pressed="true"]{color:var(--k-ink)!important;box-shadow:inset 0 -3px 0 var(--k-accent)!important}
+html[data-chisel-design="v3"] .cps-style-hero{height:auto!important;min-height:0!important;aspect-ratio:auto!important;background:transparent!important;border:0!important;margin:14px 0!important}
+html[data-chisel-design="v3"] .cps-style-hero :is(.cps-photo-empty,.cps-image-label){position:static!important;display:block!important;width:auto!important;height:auto!important;background:none!important;color:var(--k-mute)!important;font-size:14px!important}
+html[data-chisel-design="v3"] .cx-studio-grid{display:flex!important;flex-direction:column!important;gap:10px!important}
+html[data-chisel-design="v3"] .cx-studio-btn{border-color:var(--k-line)!important}
+html[data-chisel-design="v3"] .cx-studio-btn[style*="0"],html[data-chisel-design="v3"] .cx-studio-btn:not(:has(b)){display:none!important}
+
+/* ---------- Routines ---------- */
+html[data-chisel-design="v3"] #openStyle{width:100%!important}
+html[data-chisel-design="v3"] #openMakeupTry{background:var(--k-ink)!important;color:#fff!important}
+html[data-chisel-design="v3"] #openBeautyGuide,html[data-chisel-design="v3"] #openSuggest,html[data-chisel-design="v3"] #openCoach,html[data-chisel-design="v3"] #openRoutine{border-color:transparent!important;min-height:48px!important;width:auto!important;justify-content:flex-start!important;padding:0 2px!important;color:var(--k-accent)!important;text-decoration:underline;text-underline-offset:4px}
+html[data-chisel-design="v3"] #openStyle{background:transparent!important;color:var(--k-ink)!important}
+html[data-chisel-design="v3"] .groom-grid{display:flex!important;flex-direction:column!important;gap:0!important;margin-top:28px!important;border-top:1px solid var(--k-line)}
+html[data-chisel-design="v3"] .groom-grid .card.groom{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;min-height:64px!important;margin:0!important;padding:0 2px!important;border:0!important;border-bottom:1px solid var(--k-line)!important}
+html[data-chisel-design="v3"] .groom-grid .card.groom .icon{display:none!important}
+html[data-chisel-design="v3"] .groom-grid .card.groom>div:first-child{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:14px!important}
+html[data-chisel-design="v3"] .groom-grid .card.groom .num{font-size:12px!important;color:var(--k-mute)!important}
+html[data-chisel-design="v3"] .groom-grid .card.groom .name{font-size:18px!important;font-weight:600!important;color:var(--k-ink)!important}
+html[data-chisel-design="v3"] .groom-grid .card.groom::after{content:"";width:8px;height:8px;border-right:2px solid var(--k-mute);border-top:2px solid var(--k-mute);transform:rotate(45deg)}
+
+/* ---------- trainer picker ---------- */
+html[data-chisel-design="v3"] #arCoachModal .cps-trainer-hero{background:transparent!important;border:0!important;padding:4px 0 0!important;border-radius:0!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-trainer-hero .cps-trainer-demo{height:170px!important;max-width:210px;margin:0 auto 14px!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-feature-caption h3{font-size:30px!important;margin:4px 0 6px!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-feature-kicker{font-size:12px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--k-accent)!important}
+html[data-chisel-design="v3"] #arCoachModal #cpsStartSession{margin-top:14px;background:var(--k-ink)!important;color:#fff!important}
+html[data-chisel-design="v3"] #arCoachModal #cpsStartSession *{color:#fff!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-routine-library{padding:22px 0 0!important;margin-top:8px}
+html[data-chisel-design="v3"] #arCoachModal .cps-routine-head{margin-bottom:6px}
+html[data-chisel-design="v3"] #arCoachModal .ar-session-grid{display:flex!important;flex-direction:column!important;gap:0!important;max-height:none!important;overflow:visible!important;padding:0!important;border-top:1px solid var(--k-line)}
+html[data-chisel-design="v3"] #arCoachModal .ar-session[data-v3-keep="1"]{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;min-height:68px!important;width:100%!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--k-line)!important;border-radius:0!important;padding:10px 2px!important;position:relative}
+html[data-chisel-design="v3"] #arCoachModal .ar-session>*{margin:0!important}
+html[data-chisel-design="v3"] #arCoachModal .ar-session{font-size:17px!important}
+html[data-chisel-design="v3"] #arCoachModal .ar-session :is(small,span):not(:first-child){font-size:13px!important;color:var(--k-mute)!important}
+html[data-chisel-design="v3"] #arCoachModal .ar-session::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--k-mute);border-top:2px solid var(--k-mute);transform:rotate(45deg);margin-left:12px!important}
+html[data-chisel-design="v3"] #arCoachModal .ar-session>svg,html[data-chisel-design="v3"] #arCoachModal .ar-session .ctv2-chevron{display:none!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-screen-head{background:var(--k-bg)!important;padding:14px 22px!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-screen-head h3{font-size:17px!important}
+html[data-chisel-design="v3"] #arCoachModal .x{background:transparent!important;border:1.5px solid var(--k-line)!important;width:48px!important;height:48px!important;border-radius:50%!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-trainer-body{padding:0 22px 40px!important}
+
+/* ---------- routine preview: action pinned at the bottom ---------- */
+html[data-chisel-design="v3"] #arCoachModal #ctv2Preview{padding:0 22px 140px!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-stage{background:transparent!important;border:0!important;min-height:0!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-demo{width:200px!important;height:190px!important;margin:0 auto!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{width:auto!important;min-height:48px!important;padding:0 4px!important;margin:0 0 4px -4px!important;border:0!important;border-radius:0!important;background:var(--k-bg)!important;color:var(--k-ink)!important;position:sticky!important;top:0!important;z-index:5;font-size:15px!important;font-weight:600!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-head h4{font-size:30px!important;margin:6px 0!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-footer{position:fixed!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;z-index:20;background:var(--k-bg)!important;border-top:1px solid var(--k-line)!important;padding:12px 22px calc(14px + env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;gap:6px}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-footer button{width:100%!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-footer p,html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-footer small{margin:0!important;font-size:12px!important;line-height:1.4!important;color:var(--k-mute)!important;text-align:center}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-voice-toggle{width:auto!important;min-height:48px!important;border:0!important;padding:0 2px!important;color:var(--k-accent)!important;text-decoration:underline;text-underline-offset:4px;justify-content:flex-start!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-skin-note{border:0!important;background:none!important;padding:0!important}
+html[data-chisel-design="v3"] #arCoachModal .v3-move summary{min-height:56px!important;font-size:16px!important}
+html[data-chisel-design="v3"] #arCoachModal .v3-move summary::before{content:attr(data-n);color:var(--k-accent);margin-right:12px;font-weight:700}
+
+html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row,html[data-chisel-design="v3"] .cs-direct-tools .cs-tool-row *{font-size:17px!important;font-weight:600!important;text-decoration:none!important;text-transform:none!important;letter-spacing:0!important}
+html[data-chisel-design="v3"] .cps-style-tabs{border:0!important;border-bottom:1px solid var(--k-line)!important;gap:18px!important;overflow:visible!important;box-shadow:none!important}
+html[data-chisel-design="v3"] .cps-style-tabs button{border:0!important;box-shadow:none!important;width:auto!important;padding:0 2px!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-trainer-body{padding-top:88px!important}
+html[data-chisel-design="v3"] #arCoachModal .ar-session[data-v3-keep="1"]{display:grid!important;grid-template-columns:1fr auto!important;grid-template-rows:auto auto!important;column-gap:12px!important;row-gap:2px!important;align-content:center!important;text-align:left!important}
+html[data-chisel-design="v3"] #arCoachModal .ar-session>strong{grid-column:1;grid-row:1;font-size:17px!important;font-weight:600!important;color:var(--k-ink)!important}
+html[data-chisel-design="v3"] #arCoachModal .ar-session>span:not(.cps-photo-empty){grid-column:1;grid-row:2;font-size:13px!important;color:var(--k-mute)!important}
+html[data-chisel-design="v3"] #arCoachModal .ar-session::after{grid-column:2!important;grid-row:1 / span 2!important;align-self:center}
+html[data-chisel-design="v3"] #arCoachModal .ar-session>*{align-self:start!important;margin:0!important}
+html[data-chisel-design="v3"] #arCoachModal #ctv2Preview .ctv2-preview-footer{background:var(--k-bg)!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-footer *{background:none!important}
+/* round 2 */
+html[data-chisel-design="v3"] .hero{display:flex!important;flex-direction:column!important}
+html[data-chisel-design="v3"] .hero>div{display:contents!important}
+html[data-chisel-design="v3"] .cps-home-hero{order:1}
+html[data-chisel-design="v3"] #cxpHomeHub{order:2;margin-top:8px!important}
+html[data-chisel-design="v3"] .cps-start{order:3;margin-top:28px!important}
+html[data-chisel-design="v3"] .cps-home-hero .v3-hero-sub{margin-bottom:4px!important}
+html[data-chisel-design="v3"] .cps-start{padding-left:0!important;padding-right:0!important}
+html[data-chisel-design="v3"] .cps-start h2{padding-left:0!important}
+html[data-chisel-design="v3"] .cxp-hub{border-top:1px solid var(--k-line)!important;padding-top:20px!important}
+html[data-chisel-design="v3"] .cxp-focus-copy b{display:block;font-size:20px!important;margin-bottom:2px}
+html[data-chisel-design="v3"] .cxp-title{font-size:12px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--k-mute)!important;margin-bottom:6px!important}
+html[data-chisel-design="v3"] .cps-style-hero .cps-photo-empty{display:none!important}
+html[data-chisel-design="v3"] #arCoachModal #ctv2Preview .ctv2-start-routine,html[data-chisel-design="v3"] #arCoachModal #ctv2StartRoutine{background:var(--k-ink)!important;color:#fff!important;border-color:var(--k-ink)!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-pressure-note{display:none!important}
+html[data-chisel-design="v3"] #arCoachModal .ctv2-preview-back{width:calc(100% + 44px)!important;margin:0 -22px 4px!important;padding:0 22px!important;border-bottom:1px solid var(--k-line)!important;justify-content:flex-start!important}
+html[data-chisel-design="v3"] #arCoachModal .cps-routine-library>p,html[data-chisel-design="v3"] #arCoachModal .cps-trainer-body>p,html[data-chisel-design="v3"] #arCoachModal [class*="note"]:not(.ctv2-frequency-note){border:0!important;background:none!important;box-shadow:none!important;padding:12px 0!important;font-size:13px!important;color:var(--k-mute)!important;border-radius:0!important}
+html[data-chisel-design="v3"] #arCoachModal :is(.ctv2-live-item,.ctv2-tracking){background:none!important;border:0!important}
+/* round 3: Today order and widths */
+html[data-chisel-design="v3"] .hero>*,html[data-chisel-design="v3"] .hero .cps-home-hero{align-self:stretch!important;width:100%!important;box-sizing:border-box}
+html[data-chisel-design="v3"] #cxpHomeHub{display:contents!important}
+html[data-chisel-design="v3"] h3#cxpHomeHubTitle{order:2;font-size:12px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--k-mute)!important;margin:28px 0 8px!important;padding-top:20px;border-top:1px solid var(--k-line)}
+html[data-chisel-design="v3"] .cxp-hub .cxp-focus{order:2;display:flex!important;flex-direction:column!important;width:100%!important;gap:12px!important;margin:0 0 4px!important}
+html[data-chisel-design="v3"] .cxp-hub>details{order:4;width:100%}
+html[data-chisel-design="v3"] .cxp-hub .cxp-daily-status{order:2}
+html[data-chisel-design="v3"] .cxp-hub .cxp-focus-actions{display:flex!important;flex-direction:column!important;gap:6px!important}
+html[data-chisel-design="v3"] body .cxp-done-btn{border:0!important;background:none!important;width:auto!important;min-height:48px!important;padding:0 2px!important;color:var(--k-accent)!important;text-decoration:underline;text-underline-offset:4px;justify-content:flex-start!important}
+html[data-chisel-design="v3"] .cps-start{order:3}
+/* round 4 */
+html[data-chisel-design="v3"] .hero .cps-start,html[data-chisel-design="v3"] .hero h3#cxpHomeHubTitle,html[data-chisel-design="v3"] .hero .cps-home-hero{align-self:stretch!important;width:100%!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important}
+html[data-chisel-design="v3"] #cxpHomeHub .cxp-done-btn,html[data-chisel-design="v3"] #cxpHomeHub button.cxp-done-btn{border:0!important;background:none!important;box-shadow:none!important;width:auto!important;min-height:48px!important;padding:0 2px!important;color:var(--k-accent)!important;justify-content:flex-start!important;text-decoration:underline;text-underline-offset:4px}
+html[data-chisel-design="v3"] .cps-home-hero .cps-add-photo{margin-top:-6px!important}
+html[data-chisel-design="v3"] .cps-home-hero{padding-left:0!important}
+html[data-chisel-design="v3"] .hero h3#cxpHomeHubTitle{margin-top:22px!important}
+html[data-chisel-design="v3"] #arCoachModal .x{outline:none!important;box-shadow:none!important}
+html[data-chisel-design="v3"] #arCoachModal .x:focus-visible{outline:2px solid var(--k-accent)!important}
