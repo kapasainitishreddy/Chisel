@@ -112,3 +112,16 @@ html[data-chisel-design="v3"] [data-screen] :is(.eyebrow,.kicker,h1+h2){font-siz
 html[data-chisel-design="v3"] #cpsHomeHero.cps-home-hero{margin-top:185px!important}
 html[data-chisel-design="v3"] #cpsHomeHero.cps-home-hero .cps-personal-image{top:-445px!important}
 html[data-chisel-design="v3"] [data-screen="home"]::before,html[data-chisel-design="v3"] [data-screen="home"]::after{top:-250px!important}
+/* session reel */
+@keyframes cpsCardIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.cps-reel{margin:8px -16px 24px;padding:0}
+.cps-reel h2{margin:0 16px 14px!important}
+.cps-reel-row{display:flex;gap:12px;overflow-x:auto;padding:0 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cps-reel-row::-webkit-scrollbar{display:none}
+html .cps-card{flex:0 0 62%;max-width:250px;height:300px;scroll-snap-align:start;position:relative;border:0!important;border-radius:22px!important;padding:16px!important;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;color:#F6ECE6!important;background:linear-gradient(180deg,rgba(10,6,15,0) 35%,rgba(10,6,15,.92)),var(--img) 50% 12%/cover!important;box-shadow:0 18px 40px -18px rgba(255,106,61,.35)!important;animation:cpsCardIn .7s cubic-bezier(.2,.7,.2,1) var(--d,0s) both;font-family:Sora,sans-serif!important}
+html .cps-card strong{font-size:21px;line-height:1.1;letter-spacing:-.02em;font-weight:700;margin-top:8px}
+html .cps-card em{font-style:normal;font-size:13px;color:#C7B4C4;margin-top:6px}
+html .cps-card .cps-card-meta{position:absolute;top:14px;left:14px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:rgba(10,6,15,.55);backdrop-filter:blur(6px);color:#FF8A63}
+@media (prefers-reduced-motion:reduce){html .cps-card{animation:none}}
+html[data-chisel-design="v3"] [data-screen] h2.section{font-size:40px!important;line-height:1.02!important;letter-spacing:-.035em!important;font-weight:700!important}
+html[data-chisel-design="v3"] [data-screen] h2.section::before{content:"";display:block;width:96px;height:22px;margin:0 0 14px;background:url(img/arc.svg) no-repeat;animation:cpsArc 1.2s cubic-bezier(.5,0,.2,1) .4s both}
