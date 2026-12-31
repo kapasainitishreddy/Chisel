@@ -196,3 +196,16 @@ bash gradlew assembleDebug
 - [Current handoff](docs/AI_HANDOFF.md)
 - [Native vault contract](docs/NATIVE_VAULT_CONTRACT.md)
 - [User guide](docs/USER_GUIDE.md)
+
+
+## Security, testing, compliance and cryptographic readiness — Dec 31, 2026
+
+**Status: engineering release gate, not a certification or claim of quantum-safe production.** No new functional change is asserted by this documentation pass.
+
+- Reviewed source pin: [262da6a0bd67](https://github.com/kapasainitishreddy/Chisel/commit/262da6a0bd6714e9a7e841b43c2cd749e2fdbd48); earlier release gate: Test capture quality, retention and billing restore. Existing test/visual claims are historical unless explicitly labeled fresh.
+- Existing README test evidence (not rerun here): `npm test`: **351/351 passed**, sequential Node test execution; Capacitor
+
+- **Data and trust scope:** Camera/photo grooming records and private cosmetic estimates.
+- **Required security and regression evidence:** Test permission/consent/revocation/deletion, no covert image transfers and accessibility; no medical or attractiveness claims. Additionally check dependency vulnerabilities, secrets/configuration, malformed inputs, authorization/permissions where applicable, safe error handling, retention and recovery; record exact commit, actual tests, failed/skipped checks and device/production limitations. [OWASP ASVS 5.0](https://owasp.org/projects/ASVS/) and [MASVS](https://mas.owasp.org/MASVS/) provide relevant verification checklists, not automatic compliance.
+- **Post-quantum readiness:** Inventory optional cloud/send and host TLS; no claim of quantum-safe face processing. [NIST's Dec 30 accelerated transition](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition) prioritizes quantum-vulnerable public-key uses. Inventory managed TLS, signatures, public-key exchange and long-lived sensitive data first; choose supported standardized ML-KEM (FIPS 203) or ML-DSA/SLH-DSA (FIPS 204/205) only where appropriate. Do not replace sound symmetric encryption arbitrarily, roll custom crypto, break backup compatibility, or claim quantum resistance until interoperability, key lifecycle, rollback, tamper and recovery tests are independently verified. No cryptographic migration performed by this README change.
+- **Release/compliance:** verify privacy disclosures, consent and scope, retention/export/deletion, age and specialist limitations where applicable, accessibility, third-party licenses, actual seller/tax/payment authorization and platform testing. [Apple review](https://developer.apple.com/app-store/review/guidelines/) and [Google Play user data](https://support.google.com/googleplay/android-developer/answer/10144311) apply when distributing there; account deletion if accounts are created. Verify exact production configuration and any relevant jurisdictional obligations before release; no blanket legal, HIPAA, store or security certification. No new deployment, paid service, or account setting changed.
